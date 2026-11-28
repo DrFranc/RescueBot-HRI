@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "map_frame": "map",
+  "bounds_xy": {
+    "min_x": -8.0,
+    "max_x": 8.0,
+    "min_y": -6.0,
+    "max_y": 6.0
+  },
+  "home": {
+    "name": "起始安全区",
+    "x": -2.0,
+    "y": -0.5,
+    "yaw": 0.0
+  },
+  "zones": {
+    "zone_A": {
+      "aliases": ["A区", "东侧A区", "东区"],
+      "waypoints": [
+        { "x": 2.5, "y": 1.2, "yaw": 0.0 },
+        { "x": 4.0, "y": 1.2, "yaw": 1.57 }
+      ]
+    },
+    "zone_B": {
+      "aliases": ["B区", "通道B区", "北侧区域"],
+      "waypoints": [
+        { "x": 1.0, "y": 3.5, "yaw": 1.57 }
+      ]
+    },
+    "zone_C": {
+      "aliases": ["C区", "西侧废墟", "南侧区域"],
+      "waypoints": [
+        { "x": -1.5, "y": -3.0, "yaw": -1.57 }
+      ]
+    }
+  }
+}

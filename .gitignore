@@ -1,0 +1,47 @@
+# EXP-001 本地资产与依赖
+/probes/exp001/.venv/
+/probes/exp001/.cuda-runtime/
+/probes/exp001/.pip-cache/
+/probes/exp001/models/
+/probes/exp001/wheels/
+/probes/exp001/audio/
+
+# ROS 2 构建与运行产物
+/build/
+/install/
+/log/
+/ros2_ws/build/
+/ros2_ws/install/
+/ros2_ws/log/
+
+# Python、IDE 与系统缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 大体积模型、数据与媒体
+*.pt
+*.pth
+*.onnx
+*.task
+*.bin
+*.safetensors
+*.db3
+*.mcap
+*.wav
+*.mp3
+*.mp4
+*.avi
+*.zip
+
+# 密钥与本地配置
+.env
+.env.*
+*.key
+secrets.*
