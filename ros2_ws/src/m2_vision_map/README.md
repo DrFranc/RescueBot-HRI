@@ -1,10 +1,46 @@
-# M2 机载视觉与语义地图
+# M2 机载视觉检测、姿态线索与二维语义地图（个人任务书）
 
-负责人 **胡子云**。负责目标检测、RGB-D 像素反投影、TF2 到 `map` 的变换、多帧去重及语义标注。主闭环先用标志物/ArUco，倒地外观线索用独立素材测试。
+## 1. 模块身份、运行环境与目录边界
+- **负责人**：成员 2 胡子云
+- **Git 分支**：`feat/m2-vision`（禁止直推 `main`）
+- **写权限边界**：仅允许修改 `ros2_ws/src/m2_vision_map/` 及个人实验目录 `experiments/m2_vision_map/`。
+- **运行环境**：WSL2 Ubuntu 22.04 + ROS 2 Humble（`use_sim_time:=true`，`ROS_DOMAIN_ID=41`，`ROS_LOCALHOST_ONLY=1`）。Windows 侧共享资产目录 `C:\rescuebot_assets\` 在 WSL2 内通过 `/mnt/c/rescuebot_assets/` 访问（`export RESCUEBOT_ASSETS_DIR=/mnt/c/rescuebot_assets`，下含 `models/`、`bags/`、`evidence/`），避免中文路径问题。
 
-- 依赖 `/camera/image_raw`、`/camera/depth/image_raw`、`/camera/camera_info`、`/tf`、`/tf_static`、`/clock`、`/map` 和 `/robot_pose`。
-- 发布 `/hazard/detections` 给 M5 和 M6。深度无效、TF 缺失或置信度低时输出 `needs_review` 和 `map_xy=null`。
+## 2. 必读上游文档与接口引用
+- 必读：[AGENTS.md](../../../AGENTS.md) ｜ [COLLABORATION.md](../../../COLLABORATION.md) ｜ [DECISIONS.md](../../../DECISIONS.md)
+- 接口契约：[interfaces/CONTRACT.md](../../../interfaces/CONTRACT.md) §2.3–2.4、§3、§4.1
+- 契约校验工具：[interfaces/validate_contract.py](../../../interfaces/validate_contract.py)
+- 方案细则：若本地工作区存在 `docs/01_产品设计技术方案与研发计划报告.md`，同步查阅 §2.5、§2.11、§2.12。
 
-独立单测用已知内参与 TF 的 RGB-D 样本核对 `map` 坐标，再用 M1 的 rosbag2 回放验证时间对齐。注入无效深度、缺失 TF 和低置信度，检查待核查标注并用契约工具校验发布消息。
+## 3. 阶段 1：独立开发任务清单与 DoD（11/30 – 12/03）
+1. **低占用 RGB-D 订阅与检测（5–10 Hz 降频）**：
+   - 订阅 `/camera/image_raw`、`/camera/depth/image_raw`、`/camera/camera_info`（QoS 强制 `BestEffort, depth=1` 丢弃陈旧帧防积压）。
+   - 优先实现**语义标志物 / ArUco 标志**（或轻量 ONNX 目标检测）识别，输出唯一事件 ID、目标编号（`V01`/`H01`）、类别与图像证据保存路径。
+2. **RGB-D 像素反投影 + TF2 + 空间多帧去重**：
+   - 利用内参 $(f_x, f_y, c_x, c_y)$ 与有效深度 $Z$ 计算相机系三维坐标，按对应时间戳查 `TF2(map <- camera_optical_frame)` 投影至 `map` 坐标。
+   - 实现同类别空间距离门限 + 多帧关联去重，抑制同一目标重复标注。
+3. **强制对齐 `validate_contract.py` 校验硬规则**：
+   - 仅当深度有效、TF 存在且置信度达标时，发布 `status="confirmed"`、`review_reason=null`、`map_xy=[x, y]`；
+   - **当深度无效（`NaN`/`Inf`/超量程）、TF 缺失或置信度不足时，必须设 `status="needs_review"`、`map_xy=null` 及对应 `review_reason`**（`invalid_depth` / `tf_missing` / `low_confidence`）；
+   - 非人员类别（非 `victim_marker` / `victim_person`）必须设 `victim_audio_id=null`；
+   - `pose_cue` 仅作外观姿态线索（`standing`/`crouching`/`fallen`/`unknown`），**严禁推断伤情或生命体征**。
+4. **倒地姿态线索专项模块**：基于轻量化 YOLO-pose / MediaPipe Pose 在授权或合成图像素材上开发并完成离线评估。
+5. **DoD 自检**：将模块输出的 JSON 样本喂入 `python -X utf8 interfaces/validate_contract.py --topic /hazard/detections` 通过校验，并编写单元单测覆盖无效深度/缺失 TF 分支。
 
-[接口契约 §3、§4.1](../../../interfaces/CONTRACT.md)
+## 4. 关键阻塞点与上下游交接协议
+- **阻塞 B1（12/01 前）**：缺少真实仿真 RGB-D 与 TF2 时，先完成数学反投影单测与合成素材姿态脚本。
+- **破阻接收（12/01 晚）**：从 **M1 冯维翰** 接收 `rosbag2` 数据包放到 `C:\rescuebot_assets\bags\`，用 `ros2 bag play <bag> --loop` 离线回放（无需启动 Gazebo）调通真实反投影与 `/hazard/detections` 发布。
+- **对外交付（12/06 晚前）**：提交 PR 至 `main`，确保 **M5、M6** 能稳定收到带 `V01`（`victim_audio_id="V01"`）与 `needs_review` 的真实检测消息。
+
+## 5. Gate 1 / Gate 2 联调接入指南
+- **Gate 2（12/07 – 12/08）**：在主力机已跑通的 `M1 + M6 + M3 + M5` 骨架上接入 M2 节点，验证场景 A（正确标注语义地图）与场景 D（发现 `V01` 并满足停稳条件后触发 M6 进入 `INTERACTING` 发起主动询问）。
+
+## 6. W15 独立消融对比实验与个人报告交付（12/10 – 12/13）
+- 对照报告 §2.11 与 §2.12 节目标（目标召回率 ≥ 85%、平均定位误差 ≤ 0.5 m），在 `experiments/m2_vision_map/` 留存真实日志与图表：
+  - **对比实验条件**：输入分辨率（`640` vs `320` 帧率与精确率/召回率对照，ADR-002）；单帧直出 vs 多帧空间去重（重复标记率对比）；不同遮挡条件下的姿态线索 F1；RGB-D 反投影 `map` 坐标定位误差。
+  - **必出指标**：检测**精确率（Precision）与召回率（Recall）**、姿态 F1、地图定位误差、重复标记率、FPS。
+  - **红线重申**：所有精度、召回、定位误差与 FPS 必须来自实测运行，严禁使用 Mock 填充报表。
+
+## 7. 基础保底交付 vs. 进阶可裁剪止损线
+- **基础保底（必做）**：ArUco/语义标志物 + RGB-D 反投影 + 多帧去重 + “待核查”机制稳定接入主闭环；倒地姿态在合成/授权素材上完成专项对照实验。
+- **进阶止损（ADR-003）**：Gazebo 虚拟人实时多帧融合姿态估计与回环重投影仅作进阶；仅当 W14 在仿真中实测姿态 F1 ≥ 0.80 且不拖垮 RTF 时才并入主闭环。

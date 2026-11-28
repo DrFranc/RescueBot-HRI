@@ -2,27 +2,30 @@
 
 北京邮电大学《智能交互机器人技术与应用》课程小组项目。仿真移动机器人在废墟场景中完成航点巡检、灾情标注和模拟被困人员询问，指挥官可通过手势、语音或 GUI 介入。中央仲裁器以 7 态状态机和 4 级安全互锁管理导航与底盘控制。
 
+> **必读文档导航（人机双读，开始开发前必看）**：
+> [协作约束 AGENTS.md](AGENTS.md) ｜ [团队推进与阻塞破除 COLLABORATION.md](COLLABORATION.md) ｜ [统一接口契约 interfaces/CONTRACT.md](interfaces/CONTRACT.md) ｜ [架构决策 DECISIONS.md](DECISIONS.md)
+
 ## 架构与分工
 
 1. **端 · WSL2 仿真机器人**运行 Gazebo、SLAM、Nav2、RGB-D 灾情检测与中央仲裁器。M6 独占底盘速度入口 `/cmd_vel_safe`。
 2. **边 · Windows 宿主机**直接读取摄像头和麦克风，运行手势、流式语音、任务大脑客户端与指挥 GUI。通过本机 rosbridge 收发业务消息。
 3. **云 · LLM API**提供工具调用。M5 在本地维护 SOP 检索、会话权限及任务校验，通过后才交由 M6 仲裁。
 
-| 成员 | 职责 | 工作目录 |
-|---|---|---|
-| M1 冯维翰 | 废墟仿真、SLAM、Nav2、地图区域 | [ros2_ws/src/m1_sim_nav](ros2_ws/src/m1_sim_nav/) |
-| M2 胡子云 | 机载视觉检测、RGB-D 反投影、语义地图 | [ros2_ws/src/m2_vision_map](ros2_ws/src/m2_vision_map/) |
-| M3 郭佳祺 | `640×480` MediaPipe 手势与三态迟滞 | [host_app/m3_gesture](host_app/m3_gesture/) |
-| M4 李昊睿 | VAD、FunASR、流式 TTS 和双对象音频 | [host_app/m4_speech](host_app/m4_speech/) |
-| M5 刘芷仪 | 云 LLM 工具调用、SOP RAG 和双对象会话 | [host_app/m5_brain](host_app/m5_brain/) |
-| M6 谷青原 | 仲裁与互锁、rosbridge、四宫格 GUI 和遥测 | [ros2_ws/src/m6_arbitrator](ros2_ws/src/m6_arbitrator/)、[host_app/m6_gui](host_app/m6_gui/) |
+| 成员 | 职责 | 推荐分支 | 工作目录（含个人任务书） |
+|---|---|---|---|
+| M1 冯维翰 | 废墟仿真、SLAM、Nav2、地图区域 | `feat/m1-sim-nav` | [ros2_ws/src/m1_sim_nav](ros2_ws/src/m1_sim_nav/README.md) |
+| M2 胡子云 | 机载视觉检测、RGB-D 反投影、语义地图 | `feat/m2-vision` | [ros2_ws/src/m2_vision_map](ros2_ws/src/m2_vision_map/README.md) |
+| M3 郭佳祺 | `640×480` MediaPipe 手势与三态迟滞 | `feat/m3-gesture` | [host_app/m3_gesture](host_app/m3_gesture/README.md) |
+| M4 李昊睿 | VAD、FunASR、流式 TTS 和双对象音频 | `feat/m4-speech` | [host_app/m4_speech](host_app/m4_speech/README.md) |
+| M5 刘芷仪 | 云 LLM 工具调用、SOP RAG 和双对象会话 | `feat/m5-brain` | [host_app/m5_brain](host_app/m5_brain/README.md) |
+| M6 谷青原 | 仲裁与互锁、rosbridge、四宫格 GUI 和遥测 | `feat/m6-arb-gui` | [ros2_ws/src/m6_arbitrator](ros2_ws/src/m6_arbitrator/README.md)、[host_app/m6_gui](host_app/m6_gui/README.md) |
 
 各成员在自己的目录独立开发。公共 Topic、ROS 2 Action、JSON 字段和冻结流程以 [接口契约](interfaces/CONTRACT.md) 为准。M1、M5、M6 共享 [区域配置](interfaces/zones.json)，当前坐标为占位值，待 M1 导出废墟地图后按实测坐标更新。
 
 ## 开发环境
 
 - **Windows** 上的 M3、M4、M5 使用纯 Python 开发，无需安装 WSL2 或 ROS 2。M6 GUI 同样运行在 Windows。各模块先用契约样例跑独立测试，整机联调时在主力机 Windows 端连接本机 WSL2 rosbridge。
-- **本地资产**统一放在纯英文路径 `C:\rescuebot_assets`。Windows 中文路径可能导致 MediaPipe 模型加载失败。目录下按用途放入 `models`、`victim_audio`、`evidence` 和 `sop_kb`。
+- **本地资产**统一放在纯英文路径 `C:\rescuebot_assets`（WSL2 侧通过 `/mnt/c/rescuebot_assets` 访问同一目录）。Windows 中文路径可能导致 MediaPipe 模型加载失败。目录下按用途放入 `models`、`bags`、`victim_audio`、`evidence` 和 `sop_kb`。
 
   ```powershell
   $env:RESCUEBOT_ASSETS_DIR = 'C:\rescuebot_assets'

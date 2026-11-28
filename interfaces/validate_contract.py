@@ -19,6 +19,7 @@ class Field(NamedTuple):
 
 
 STRING = Field("a string", lambda value: isinstance(value, str))
+NON_EMPTY_STRING = Field("a non-empty string", lambda value: isinstance(value, str) and bool(value))
 INTEGER = Field("an integer", lambda value: type(value) is int)
 NUMBER = Field(
     "a finite number",
@@ -30,6 +31,10 @@ CONFIDENCE = Field("a number in [0, 1]", lambda value: NUMBER.matches(value) and
 XY = Field(
     "an array of two finite numbers",
     lambda value: isinstance(value, list) and len(value) == 2 and all(map(NUMBER.matches, value)),
+)
+GOAL_XY = Field(
+    "an array of two or three finite numbers",
+    lambda value: isinstance(value, list) and len(value) in (2, 3) and all(map(NUMBER.matches, value)),
 )
 
 
@@ -52,6 +57,7 @@ SCHEMA = enum(SCHEMA_VERSION)
 ROLES = enum("commander", "victim_sim")
 STATES = enum("IDLE", "EXPLORING", "NAVIGATING", "INTERACTING", "PAUSED", "RETURNING", "ESTOP")
 INTERACTION_STATES = enum("unvisited", "interacting", "responded", "no_response")
+VICTIM_TERMINAL_STATES = enum("responded", "no_response")
 STRING_ARRAY = array_of(STRING)
 NULLABLE_STRING = nullable(STRING)
 NULLABLE_NUMBER = nullable(NUMBER)
@@ -108,7 +114,7 @@ TOPIC_FIELDS = {
     "/hri/task_cmd": {
         "task_id": STRING,
         "trace_id": STRING,
-        "source_role": enum("commander"),
+        "source_role": ROLES,
         "action": enum(
             "navigate_to", "start_patrol", "pause", "resume", "return_home",
             "query_status", "query_sop", "update_victim_record", "reject",
@@ -199,18 +205,28 @@ def validate_asr(payload):
 def validate_task(payload):
     action = payload["action"]
     params = payload["params"]
+    if action == "update_victim_record":
+        require(payload["source_role"] == "victim_sim", "source_role must be victim_sim for update_victim_record")
+        require(bool(payload["trace_id"]), "trace_id must carry the active inquiry session_id")
+        check_fields(
+            params,
+            {"target_id": NON_EMPTY_STRING, "clues": STRING_ARRAY, "interaction_state": VICTIM_TERMINAL_STATES},
+            "params",
+            allow_extra=True,
+        )
+        return
+
+    require(payload["source_role"] == "commander", f"source_role must be commander for {action}")
     if action == "navigate_to":
         require("zone_id" in params or "goal_xy" in params, "params needs zone_id or goal_xy for navigate_to")
         check_fields(
-            params, {"zone_id": STRING, "goal_xy": array_of(NUMBER)}, "params",
+            params, {"zone_id": STRING, "goal_xy": GOAL_XY}, "params",
             optional=("zone_id", "goal_xy"), allow_extra=True,
         )
     elif action == "start_patrol":
-        check_fields(params, {"zones": STRING_ARRAY}, "params", allow_extra=True)
-    elif action == "update_victim_record":
-        require("clues" in params, "params.clues: missing required field")
         check_fields(
-            params, {"target_id": STRING, "interaction_state": INTERACTION_STATES}, "params", allow_extra=True
+            params, {"zones": STRING_ARRAY, "goal_xy": GOAL_XY}, "params",
+            optional=("goal_xy",), allow_extra=True,
         )
 
 
@@ -252,13 +268,29 @@ def validate_zones(payload):
     )
     pose_fields = {key: NUMBER for key in ("x", "y", "yaw")}
     bounds_fields = {key: NUMBER for key in ("min_x", "max_x", "min_y", "max_y")}
-    check_fields(payload["bounds_xy"], bounds_fields, "bounds_xy")
+    bounds = payload["bounds_xy"]
+    check_fields(bounds, bounds_fields, "bounds_xy")
+    require(
+        bounds["min_x"] < bounds["max_x"] and bounds["min_y"] < bounds["max_y"],
+        "bounds_xy: min_x < max_x and min_y < max_y required",
+    )
+
+    def require_in_bounds(pose, path):
+        require(
+            bounds["min_x"] <= pose["x"] <= bounds["max_x"] and bounds["min_y"] <= pose["y"] <= bounds["max_y"],
+            f"{path}: coordinates ({pose['x']}, {pose['y']}) fall outside bounds_xy",
+        )
+
     check_fields(payload["home"], {"name": STRING, **pose_fields}, "home")
+    require_in_bounds(payload["home"], "home")
+    require(bool(payload["zones"]), "zones: must contain at least one zone")
     for zone_id, zone in payload["zones"].items():
         path = f"zones.{zone_id}"
         check_fields(zone, {"aliases": STRING_ARRAY, "waypoints": array_of(OBJECT)}, path)
+        require(bool(zone["waypoints"]), f"{path}.waypoints: must contain at least one waypoint")
         for index, waypoint in enumerate(zone["waypoints"]):
             check_fields(waypoint, pose_fields, f"{path}.waypoints[{index}]")
+            require_in_bounds(waypoint, f"{path}.waypoints[{index}]")
 
 
 def parse_json(text):
