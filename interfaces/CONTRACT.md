@@ -10,11 +10,12 @@
 ## 一、契约冻结与变更铁律
 
 1. **契约先行（Contract-First）**：第 14 周周一～周四各模块完全独立并行开发，**任何节点不得私自发明未写入本文件的 Topic、Action 或 JSON 字段**。
-2. **冻结后变更流程**：`v1.0-frozen` 冻结后，如需修改 Topic 名称、JSON 字段名、枚举值、坐标系或默认参数：
+2. **实现唯一准绳（覆盖早期报告简写）**：若 `docs/01_产品设计技术方案与研发计划报告.md` §2.10 的概览表存在字段简写（如 `params_json`、`/camera/depth` 或将 ASR/TTS 合并为一行），**所有工程实现一律以本文件及 `interfaces/validate_contract.py` 为准**（即 `params` 为 JSON 对象、深度话题为 `/camera/depth/image_raw`、ASR 与 TTS 为两套独立 Schema）。
+3. **冻结后变更流程**：`v1.0-frozen` 冻结后，如需修改 Topic 名称、JSON 字段名、枚举值、坐标系或默认参数：
    - 必须先提交修改本文件 `interfaces/CONTRACT.md` 的 Pull Request（PR）；
    - 在项目群 `@所有人` 说明变更原因与影响方；
    - 经 **M1（冯维翰）与 M6（谷青原）共同确认**并合并后，各模块方可同步修改代码。
-3. **Mock 对齐原则**：单模块单元测试使用的 Mock 数据必须严格遵循第 4 节给出的 JSON Schema 与第 6 节的 `zones.json` 格式。
+4. **Mock 对齐原则**：单模块单元测试使用的 Mock 数据必须严格遵循第 4 节给出的 JSON Schema 与第 6 节的 `zones.json` 格式。
 
 ---
 
@@ -40,23 +41,29 @@
   ```
   *设计目的*：Windows 宿主机（M3、M4、M5、M6-GUI）无需安装 WSL2 或编译自定义 ROS 2 `.msg` 接口包，通过 `rosbridge_websocket` 即可直接收发全部业务消息。
 
-### 2.3 时间同步与坐标系
-- **仿真时钟**：WSL2 内全部 ROS 2 节点必须开启 `use_sim_time:=true`，对齐 Gazebo `/clock`。
-- **JSON 时间戳与版本**：所有自定义业务 JSON 必须包含以下两个公共字段：
-  - `schema_version` (`string`)：固定 `"1.0"`
-  - `ts_ms` (`integer`)：发送端采样/生成的 UTC Epoch 毫秒整数（`int(time.time() * 1000)`）
+### 2.3 时间同步、三套时钟口径与坐标系
+- **三套时钟严格分工**（避免 Gazebo 暂停或 `rosbag2` 回放跳时影响安全看门狗）：
+  1. **仿真感知与导航时钟（ROS `/clock`，`use_sim_time:=true`）**：WSL2 内全部 ROS 2 节点必须开启 `use_sim_time:=true`，用于 TF2 对齐、SLAM、Nav2、RGB-D 时间戳同步与 `rosbag2` 回放。
+  2. **安全看门狗与保护超时时钟（本地单调时钟 `time.monotonic()` / ROS `STEADY_TIME`）**：M6 对 `host_bridge` 心跳超时（`> 1000 ms`）、`node_fault`（`/scan` 或 `/odom` 超时 `> 1000 ms`）以及 `INTERACTING` 保护退出超时（`timeout_ms + 5000 ms`）的计时**一律使用本地单调时钟**，不受 Gazebo 暂停或回放跳时影响。
+  3. **跨端事件时间戳与任务 TTL 时钟（UTC Epoch 毫秒）**：所有自定义业务 JSON 必须包含：
+     - `schema_version` (`string`)：固定 `"1.0"`
+     - `ts_ms` (`integer`)：发送端采样/生成的 UTC Epoch 毫秒整数（`int(time.time() * 1000)`）；M6 判定任务过期（`now_ms - ts_ms > ttl_ms`）时 `now_ms` 同样取 UTC Epoch 毫秒。
 - **统一坐标系链与单位**：
   - TF2 变换链：`map → odom → base_link → {base_scan, camera_link, camera_optical_frame}`
   - 长度单位：米（`m`）；航向角 `yaw` 单位：弧度（`rad`，右手坐标系，逆时针为正）。
   - 坐标映射规则：M2 像素反投影必须通过对应时间戳（或安全容差内最近邻）的 `TF2(map ← camera_optical_frame)` 变换至 `map` 系；TF 缺失或深度无效时严禁写入虚假坐标。
 
-### 2.4 纯 ASCII 资产路径规范
+### 2.4 纯 ASCII 资产路径规范（Windows 与 WSL2 跨端映射）
 - `EXP-001` 已验证 Windows 中文路径会导致 MediaPipe 模型加载失败。
-- 所有本地模型权重、模拟被困人员预录音频、RAG 知识库索引及视觉证据图**统一存放于纯英文路径**，通过环境变量 `RESCUEBOT_ASSETS_DIR` 指定（默认 `C:\rescuebot_assets`）。目录结构建议：
-  - `%RESCUEBOT_ASSETS_DIR%\models\`（MediaPipe `.task`、FunASR、YOLO/ONNX 权重）
-  - `%RESCUEBOT_ASSETS_DIR%\victim_audio\`（与目标 ID 绑定的预录回应音频，如 `V01.wav`）
-  - `%RESCUEBOT_ASSETS_DIR%\evidence\`（M2 保存的目标图像证据，如 `V01_20261207_143012.jpg`）
-  - `%RESCUEBOT_ASSETS_DIR%\sop_kb\`（M5 民用应急 SOP 文档与向量索引）
+- 所有本地模型权重、模拟被困人员预录音频、RAG 知识库索引及视觉证据图**统一存放于纯英文路径**：
+  - **Windows 宿主机（M3/M4/M5/M6-GUI）**：通过 `$env:RESCUEBOT_ASSETS_DIR` 指定，默认 `C:\rescuebot_assets`；
+  - **WSL2 ROS 2 节点（M1/M2/M6-仲裁器）**：通过 `export RESCUEBOT_ASSETS_DIR=/mnt/c/rescuebot_assets` 读写同一共享物理目录。
+- 统一子目录结构：
+  - `<ASSETS_DIR>/models/`（MediaPipe `.task`、FunASR、YOLO/ONNX 权重）
+  - `<ASSETS_DIR>/bags/`（M1 录制交付给 M2/M6 的 `rosbag2` 离线测试包）
+  - `<ASSETS_DIR>/victim_audio/`（与目标 ID 绑定的预录回应音频，如 `V01.wav`）
+  - `<ASSETS_DIR>/evidence/`（M2 保存的目标图像证据，如 `V01_20261207_143012.jpg`）
+  - `<ASSETS_DIR>/sop_kb/`（M5 民用应急 SOP 文档与向量索引）
 
 ---
 
@@ -249,6 +256,9 @@ M4 通过 `session_id` 与 `source_role` 严格区分双对象输入，复用同
 
 当 M2 发现待交互人员目标（如 `V01`）且 M6 确认机器人进入 `INTERACTING` 停稳状态后，由 M6 发布本消息通知 M4：先播报主动询问语，随后读取与 `target_id` 绑定的模拟被困人员预录音频送入 ASR 并通过 `/hri/asr_text`（`source_role="victim_sim"`）回传。
 
+- **会话回传**：M4 发布本次询问的每条 `/hri/asr_text` 时，必须原样复制请求中的 `session_id` 和 `target_id`。正常回复（`ok`）、低信噪比拒绝（`low_snr_rejected`）和超时（`timeout_no_response`）均须发布 `is_final=true` 的结束报文。超时的 `text` 为 `""`。
+- **台账关联**：M5 处理该结束报文时，将 `/hri/asr_text.session_id` 写入 `/hri/task_cmd.trace_id`，将 `target_id` 写入 `params.target_id`，供 M6 按 §5.2 匹配本次询问。
+
 | 字段 | 类型 | 必填 | 取值 / 约束说明 |
 |---|---|---|---|
 | `schema_version` | string | 是 | `"1.0"` |
@@ -275,17 +285,21 @@ M4 通过 `session_id` 与 `source_role` 严格区分双对象输入，复用同
 
 M5 将指挥官自然语言（或被困人员回传解析）经云端 LLM Tool Calling + **双层强校验（Schema 校验 + 业务/地图边界校验）**后发布给 M6 执行。
 - **硬性安全规则**：M5 严禁发布 `/cmd_vel_safe`，且 `action` 不允许用于解除 L0 `ESTOP`（L0 仅允许 GUI 人工显式复位）。
+- **运行时过滤规则**：`validate_contract.py` 允许 `validated=false` 用于记录被拒或查询类报文，但 **M6 仲裁器在运行时必须拒绝执行任何 `validated == false` 或已过期（`now_ms - ts_ms > ttl_ms`）的运动控制指令**。
+- **`goal_xy` 与双对象台账回传约束**：
+  - `params.goal_xy` 必须为 2 维 `[x, y]` 或 3 维 `[x, y, yaw]` 有限数值数组（且落在 `zones.json` `bounds_xy` 内）；
+  - **`source_role` 与 `action` 强绑定**：`action="update_victim_record"` 时 `source_role` **必须为 `"victim_sim"`**（严禁触发任何运动），`trace_id` **必须回传本次 `/hri/victim_audio_req` 的 `session_id`**（用于防旧回包串台），`params.target_id` 必须为非空字符串，`params.clues` 必须为字符串数组（`string[]`，无有效线索时为 `[]`），`params.interaction_state` 仅允许终态 `"responded"` 或 `"no_response"`；其余所有动作 `source_role` **必须为 `"commander"`**。
 
 | 字段 | 类型 | 必填 | 取值 / 约束说明 |
 |---|---|---|---|
 | `schema_version` | string | 是 | `"1.0"` |
 | `task_id` | string | 是 | 全局唯一任务 ID |
-| `trace_id` | string | 是 | 对应触发该任务的语音/对话追踪 ID |
-| `source_role` | string | 是 | 固定 `"commander"`（或台账更新由 M5 内部记录，不触发运动） |
+| `trace_id` | string | 是 | 指挥官指令填指挥会话追踪 ID；`update_victim_record` **必须回传本次 `/hri/victim_audio_req` 的 `session_id`** |
+| `source_role` | string | 是 | 枚举：`commander`（指挥官任务/查询/拒绝）/ `victim_sim`（**仅限 `action="update_victim_record"`**） |
 | `action` | string | 是 | 枚举：`navigate_to` / `start_patrol` / `pause` / `resume` / `return_home` / `query_status` / `query_sop` / `update_victim_record` / `reject` |
-| `params` | object | 是 | 各动作参数对象（`navigate_to` 含 `zone_id` 或 `goal_xy`；`start_patrol` 含 `zones` 列表；`update_victim_record` 含 `target_id`, `clues`, `interaction_state`） |
-| `validated` | boolean | 是 | 是否通过双层强校验；M6 拒绝执行 `validated=false` 的运动指令 |
-| `ttl_ms` | integer | 是 | 指令有效期（ms，建议 `10000`），M6 拒收过期指令 |
+| `params` | object | 是 | 各动作参数对象（`navigate_to` 含 `zone_id` 或 `goal_xy`；`start_patrol` 含 `zones` 列表；`update_victim_record` 必含非空 `target_id`、`clues` (`string[]`)、`interaction_state` (`responded` / `no_response`)） |
+| `validated` | boolean | 是 | 是否通过双层强校验；M6 运行时拒绝执行 `validated=false` 的运动指令，GUI 仅按 `validated=true` 的台账回传更新状态 |
+| `ttl_ms` | integer | 是 | 指令有效期（ms，建议 `10000`），M6 按 UTC Epoch 毫秒拒收过期指令 |
 | `reply_text` | string | 是 | 同步给 GUI/日志的助手回复文本 |
 | `sop_citations` | string[] | 是 | 命中的民用应急 SOP 出处列表，无则 `[]` |
 | `ts_ms` | integer | 是 | UTC Epoch 毫秒时间戳 |
@@ -307,6 +321,26 @@ M5 将指挥官自然语言（或被困人员回传解析）经云端 LLM Tool C
   "reply_text": "已校验任务：依次巡检A区、B区，发现目标后汇报，完成后自动返航。",
   "sop_citations": ["民用建筑坍塌应急搜救指南-第3.2节"],
   "ts_ms": 1764912021450
+}
+```
+
+```json
+{
+  "schema_version": "1.0",
+  "task_id": "task-20261205-009",
+  "trace_id": "vic-V01-01",
+  "source_role": "victim_sim",
+  "action": "update_victim_record",
+  "params": {
+    "target_id": "V01",
+    "clues": ["听到呼救回应", "左腿被轻物压住，请求协助"],
+    "interaction_state": "responded"
+  },
+  "validated": true,
+  "ttl_ms": 10000,
+  "reply_text": "目标V01已回传求助线索，已更新语义台账（待人工核查）。",
+  "sop_citations": ["民用建筑坍塌应急搜救指南-第4.1节"],
+  "ts_ms": 1764912049200
 }
 ```
 
@@ -340,7 +374,7 @@ M5 将指挥官自然语言（或被困人员回传解析）经云端 LLM Tool C
 
 ### 4.8 `/system/heartbeat`（宿主机端 → M6）
 
-宿主机端桥接守护进程以 **5 Hz**（每 200 ms）发布心跳。M6 监控到连续超过 **1000 ms** 未收到有效心跳时，自动触发 **L0 `ESTOP`**。
+宿主机端桥接守护进程以 **5 Hz**（每 200 ms）发布心跳。**M6 仲裁器以 `client_id="host_bridge"` 连续超过 1000 ms 未收到有效心跳作为触发 L0 `ESTOP` 的唯一心跳判据**；其余枚举值（`m3_gesture` / `m4_speech` / `m5_brain` / `m6_gui`）可选发送，仅用于 `/system/metrics.node_health` 在线状态观测，不直接触发 L0 断连急停。
 
 | 字段 | 类型 | 必填 | 取值 / 约束说明 |
 |---|---|---|---|
@@ -448,14 +482,21 @@ M6 作为系统唯一状态权威，以 5 Hz 周期及每次状态跃迁即时�
 
 | 优先级 | 触发来源 | 仲裁器强制动作 |
 |---|---|---|
-| **L0（最高急停）** | M3 `Open_Palm` / M4 语音急停口令 / M6 GUI `estop` / `/system/heartbeat` 超时 > 1000 ms | 绕过 M5 立即置 `state="ESTOP"`, `estop_locked=true`；立即 Cancel Nav2 Goal；持续向 `/cmd_vel_safe` 发布全零速度；**普通手势/语音/任务指令一律不可解除** |
+| **L0（最高急停）** | M3 `Open_Palm` / M4 `commander` 最终句急停口令 / M6 GUI `estop` / `host_bridge` 心跳超时 `> 1000 ms`（本地单调时钟）/ 关键节点异常 `node_fault`（`/scan` 或 `/odom` 连续超时 `> 1000 ms`（本地单调时钟），或 `/navigate_to_pose` Action Server 不可用） | 绕过 M5 立即置 `state="ESTOP"`, `estop_locked=true`；立即 Cancel Nav2 Goal；持续向 `/cmd_vel_safe` 发布全零速度；**普通手势/语音/任务指令一律不可解除** |
 | **L1（近距防撞）** | `/scan` 前向扇区（默认 $\pm 35^\circ$）最小距离 `< 0.25 m` | 强制截断 `/cmd_vel_safe` 正向线速度（`linear.x = 0.0`），仅允许零速或原地安全转向脱离 |
 | **L2（人工干预）** | 指挥官有效 `pause` / `resume` / `return_home` / `navigate_to`（来自 M3 手势、M5 校验后任务或 M6 GUI） | 抢占当前自主探索或导航，取消旧 Nav2 Goal 并切换目标状态 |
 | **L3（自主执行）** | 已批准的 `NAVIGATING` / `EXPLORING` / `RETURNING` 任务 | 转发 `/cmd_vel_nav` 至 `/cmd_vel_safe`（仍受 L0 与 L1 实时兜底裁剪） |
 
 ### 5.2 关键状态约束
-1. **L0 急停复位条件**：仅当 `estop_locked == true` 且收到 `/hri/gui_cmd` 中 `cmd == "reset_estop"` **且** `operator_confirm == true` **且** `can_reset_estop == true`（心跳恢复且激光雷达前向无贴脸障碍）时，方可解除锁定并回到 `IDLE`。
-2. **进入 `INTERACTING`（双对象询问）前置条件**：必须同时满足 ① 收到 M2 有效发现事件（`status == "confirmed"` 且 `victim_audio_id != null` 且 `interaction_state == "unvisited"`），② 机器人已到达安全观察点并满足 `robot_stopped == true`（持续零速 ≥ 0.5 s，由 M6 确认）。
+1. **L0 急停复位条件**：仅当 `estop_locked == true` 且收到 `/hri/gui_cmd` 中 `cmd == "reset_estop"` **且** `operator_confirm == true` **且** `can_reset_estop == true`（`host_bridge` 心跳恢复、关键节点无 `node_fault` 且激光雷达前向无贴脸障碍）时，方可解除锁定并回到 `IDLE`。
+2. **进入 `INTERACTING`（双对象询问）前置条件**：必须同时满足 ① 收到 M2 有效发现事件（`status == "confirmed"` 且 `victim_audio_id != null` 且 `interaction_state == "unvisited"`），② 机器人已到达安全观察点并满足 `robot_stopped == true`（持续零速 **≥ 0.5 s**，由 M6 确认）。进入后 M6 发布 `/hri/victim_audio_req`。
+3. **退出 `INTERACTING` 与台账回传（防旧回包串台）**：M4 播报询问并读取绑定音频回传 `/hri/asr_text`（`source_role="victim_sim"`）后，由 M5 解析并发布 `/hri/task_cmd`。M6 **仅在同时满足以下 5 项条件**时按台账回包退出 `INTERACTING`：
+   - ① 当前系统状态为 `INTERACTING`；
+   - ② 收到 `/hri/task_cmd` 且 `action == "update_victim_record"`、`source_role == "victim_sim"`、`validated == true`；
+   - ③ `params.target_id == active_target_id` **且 `trace_id == active_session_id`**（匹配本次 `/hri/victim_audio_req` 发出的 `session_id`）；
+   - ④ 未过期（UTC Epoch `now_ms - ts_ms <= ttl_ms`）；
+   - ⑤ `params.interaction_state` 为终态 `"responded"` 或 `"no_response"`。
+   - 若超过**本地单调时钟**保护超时 `timeout_ms + 5000 ms` 仍未收到有效匹配回包，M6 亦安全退出 `INTERACTING`（按原任务队列恢复 `NAVIGATING`/`RETURNING` 或回到 `IDLE`）；M6 GUI 仅响应 `validated == true` 的 `update_victim_record`，按 `string[]` 读取 `params.clues` 并同步更新对应目标的 `interaction_state`。
 
 ---
 
@@ -463,7 +504,13 @@ M6 作为系统唯一状态权威，以 5 Hz 周期及每次状态跃迁即时�
 
 为防止 M5（自然语言槽位校验“去东侧 A 区”）与 M1（Nav2 地图坐标）脱节，M1 与 M5/M6 共用仓库内 `interfaces/zones.json`。
 
-> **注意**：下方 JSON 中的坐标与边界为**占位示例（Placeholder）**，待第 14 周初 M1 搭建废墟 Gazebo 地图并导出 `/map` 后，必须第一时间用实测世界坐标替换并提交 Git。
+- **结构与几何强校验规则（由 `validate_contract.py` 强制执行）**：
+  1. `bounds_xy` 必须严格递增：`min_x < max_x` 且 `min_y < max_y`；
+  2. `zones` 至少包含 1 个区域，且每个区域的 `waypoints` 至少包含 1 个航点；
+  3. `home` 与全部 `waypoints` 的 `(x, y)` 必须落在 `bounds_xy` 闭区间 `[min_x, max_x] × [min_y, max_y]` 内；
+  4. **实际可达性核验**：第 14 周初 M1 搭建废墟 Gazebo 地图并导出 `/map` 后，须用 Nav2 实地验证 `home` 与各区航点可达，更新本文件后经 M1 与 M6 共同审定 PR 合入 `main`。
+
+> **注意**：下方 JSON 中的坐标与边界为**占位示例（Placeholder）**，待 M1 实测更新。
 
 ```json
 {
@@ -570,9 +617,9 @@ if __name__ == "__main__":
 - [ ] **全局传输参数**：确认 `ROS_DOMAIN_ID=41`、`ws://127.0.0.1:9090`、`RESCUEBOT_ASSETS_DIR=C:\rescuebot_assets` 无冲突。
 - [ ] **关键可调阈值（M1 + M6 确认）**：
   - `L1` 前向防撞距离阈值（当前拟定 `0.25 m`，前向扇区 $\pm 35^\circ$）；
-  - `/hri/victim_audio_req` 等待被困人员回应超时 `timeout_ms`（当前拟定 `8000 ms`）；
-  - `/system/heartbeat` 断连超时触发 L0 急停阈值（当前拟定 `1000 ms`）；
-  - `interfaces/zones.json` 占位坐标待 M1 周一～周二废墟地图落盘后实测更新。
+  - `/hri/victim_audio_req` 等待被困人员回应超时 `timeout_ms`（当前拟定 `8000 ms`，M6 保护退出超时 `timeout_ms + 5000 ms`）；
+  - `/system/heartbeat`（限定 `client_id="host_bridge"`）与关键节点异常 `node_fault`（`/scan`、`/odom`）断连触发 L0 急停阈值（当前拟定 `1000 ms`）；
+  - `interfaces/zones.json` 占位坐标待 M1 周一～周二废墟地图落盘并经 Nav2 核验后，由 M1 与 M6 共同审定更新。
 - [ ] **全员签署确认**：
   - [ ] M1 冯维翰（仿真 / SLAM / Nav2 / `zones.json` / `rosbag2` 供给）
   - [ ] M2 胡子云（`/hazard/detections` 发布与 RGB-D 反投影）
