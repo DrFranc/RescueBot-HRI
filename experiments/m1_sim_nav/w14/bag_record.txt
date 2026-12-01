@@ -1,0 +1,50 @@
+Recording on the native filesystem at /tmp/m1-rosbag2.e1jOZ9my/m1_ruins_sample
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796124739.501502036] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[INFO] [1796124739.506873037] [rosbag2_storage]: Opened database '/tmp/m1-rosbag2.e1jOZ9my/m1_ruins_sample/m1_ruins_sample_0.db3' for READ_WRITE.
+[INFO] [1796124739.508860320] [rosbag2_recorder]: Listening for topics...
+[INFO] [1796124739.508900219] [rosbag2_recorder]: Event publisher thread: Starting
+[INFO] [1796124739.509174856] [rosbag2_recorder]: Recording...
+[INFO] [1796124739.509339522] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[INFO] [1796124739.942968016] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[INFO] [1796124739.954711034] [rosbag2_recorder]: Subscribed to topic '/camera/camera_info'
+[INFO] [1796124739.959010945] [rosbag2_recorder]: Subscribed to topic '/robot_pose'
+[INFO] [1796124739.966175887] [rosbag2_recorder]: Subscribed to topic '/camera/depth/image_raw'
+[INFO] [1796124739.967475887] [rosbag2_recorder]: Subscribed to topic '/camera/image_raw'
+[INFO] [1796124739.969694239] [rosbag2_recorder]: Subscribed to topic '/clock'
+[INFO] [1796124739.972577340] [rosbag2_recorder]: Subscribed to topic '/tf'
+[INFO] [1796124739.974168975] [rosbag2_recorder]: Subscribed to topic '/scan'
+[INFO] [1796124739.974563223] [rosbag2_recorder]: Overriding subscription profile for /tf_static
+[INFO] [1796124739.975785747] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[INFO] [1796124740.080181544] [rosbag2_recorder]: Subscribed to topic '/odom'
+[INFO] [1796124740.006097286] [rosbag2_recorder]: Overriding subscription profile for /map
+[INFO] [1796124740.019166441] [rosbag2_recorder]: Subscribed to topic '/map'
+[INFO] [1796124740.019387590] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+0.00–2.00 sim s  vx=0.00 wz=0.00
+2.00–6.00 sim s  vx=0.13 wz=0.00
+6.00–20.00 sim s  vx=0.00 wz=0.45
+20.00–25.00 sim s  vx=-0.12 wz=0.00
+25.00–41.00 sim s  vx=0.00 wz=-0.40
+41.00–45.00 sim s  vx=0.00 wz=0.00
+Completed 45.00 simulated seconds
+[INFO] [1796124790.385236547] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[INFO] [1796124790.431612642] [rosbag2_recorder]: Event publisher thread: Exiting
+[INFO] [1796124790.432263727] [rosbag2_recorder]: Recording stopped
+
+Files:             m1_ruins_sample_0.db3
+Bag size:          730.2 MiB
+Storage id:        sqlite3
+Duration:          46.780000000s
+Start:             Jan  1 1970 08:00:02.560000000 (2.560000000)
+End:               Jan  1 1970 08:00:49.340000000 (49.340000000)
+Messages:          12502
+Topic information: Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 468 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 6637 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 2340 | Serialization Format: cdr
+                   Topic: /camera/image_raw | Type: sensor_msgs/msg/Image | Count: 356 | Serialization Format: cdr
+                   Topic: /map | Type: nav_msgs/msg/OccupancyGrid | Count: 53 | Serialization Format: cdr
+                   Topic: /camera/depth/image_raw | Type: sensor_msgs/msg/Image | Count: 350 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 1373 | Serialization Format: cdr
+                   Topic: /robot_pose | Type: geometry_msgs/msg/PoseStamped | Count: 468 | Serialization Format: cdr
+                   Topic: /camera/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 456 | Serialization Format: cdr
+

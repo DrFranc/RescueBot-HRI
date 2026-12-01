@@ -1,0 +1,19 @@
+
+Files:             m1_ruins_sample_0.db3
+Bag size:          730.2 MiB
+Storage id:        sqlite3
+Duration:          46.780000000s
+Start:             Jan  1 1970 08:00:02.560000000 (2.560000000)
+End:               Jan  1 1970 08:00:49.340000000 (49.340000000)
+Messages:          12502
+Topic information: Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 468 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 6637 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 2340 | Serialization Format: cdr
+                   Topic: /camera/image_raw | Type: sensor_msgs/msg/Image | Count: 356 | Serialization Format: cdr
+                   Topic: /map | Type: nav_msgs/msg/OccupancyGrid | Count: 53 | Serialization Format: cdr
+                   Topic: /camera/depth/image_raw | Type: sensor_msgs/msg/Image | Count: 350 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 1373 | Serialization Format: cdr
+                   Topic: /robot_pose | Type: geometry_msgs/msg/PoseStamped | Count: 468 | Serialization Format: cdr
+                   Topic: /camera/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 456 | Serialization Format: cdr
+

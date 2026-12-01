@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dds xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <profiles>
+    <!-- Humble Nav2 requests system-default QoS on this subscription. -->
+    <subscriber profile_name="/odom">
+      <qos>
+        <reliability><kind>BEST_EFFORT</kind></reliability>
+      </qos>
+    </subscriber>
+  </profiles>
+</dds>

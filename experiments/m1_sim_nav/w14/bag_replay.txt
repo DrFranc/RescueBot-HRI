@@ -1,0 +1,160 @@
+
+Files:             m1_ruins_sample_0.db3
+Bag size:          730.2 MiB
+Storage id:        sqlite3
+Duration:          46.780000000s
+Start:             Jan  1 1970 08:00:02.560000000 (2.560000000)
+End:               Jan  1 1970 08:00:49.340000000 (49.340000000)
+Messages:          12502
+Topic information: Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 468 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 6637 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 2340 | Serialization Format: cdr
+                   Topic: /camera/image_raw | Type: sensor_msgs/msg/Image | Count: 356 | Serialization Format: cdr
+                   Topic: /map | Type: nav_msgs/msg/OccupancyGrid | Count: 53 | Serialization Format: cdr
+                   Topic: /camera/depth/image_raw | Type: sensor_msgs/msg/Image | Count: 350 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 1373 | Serialization Format: cdr
+                   Topic: /robot_pose | Type: geometry_msgs/msg/PoseStamped | Count: 468 | Serialization Format: cdr
+                   Topic: /camera/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 456 | Serialization Format: cdr
+
+All 10 required topics are nonempty (46.780 simulated seconds).
+stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796124795.764258616] [rosbag2_storage]: Opened database '/root/m1-w14-runtime/delivery/m1_ruins_sample/m1_ruins_sample_0.db3' for READ_ONLY.
+[INFO] [1796124795.764466632] [rosbag2_player]: Set rate to 1
+[INFO] [1796124795.766710620] [rosbag2_player]: Overriding QoS profile for topic /tf_static
+[INFO] [1796124795.774144252] [rosbag2_player]: Overriding QoS profile for topic /map
+[INFO] [1796124795.789561962] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1796124795.789714536] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1796124795.789737264] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1796124795.789749551] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1796124795.789760882] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1796124795.790100242] [rosbag2_player]: Sleep 2000000000 ns
+[INFO] [1796124797.792327618] [rosbag2_storage]: Opened database '/root/m1-w14-runtime/delivery/m1_ruins_sample/m1_ruins_sample_0.db3' for READ_ONLY.
+{
+  "streams": {
+    "camera_info": {
+      "frames": {
+        "camera_optical_frame": 433
+      },
+      "wall_hz": 9.304,
+      "header_hz": 9.271
+    },
+    "robot_pose": {
+      "frames": {
+        "map": 468
+      },
+      "wall_hz": 10.036,
+      "header_hz": 10.004
+    },
+    "depth": {
+      "frames": {
+        "camera_optical_frame": 274
+      },
+      "wall_hz": 5.884,
+      "header_hz": 5.884
+    },
+    "rgb": {
+      "frames": {
+        "camera_optical_frame": 257
+      },
+      "wall_hz": 5.517,
+      "header_hz": 5.517
+    }
+  },
+  "other_topic_message_count": {
+    "/clock": 1792,
+    "/tf_static": 1,
+    "/tf": 6619,
+    "/scan": 463,
+    "/odom": 1365,
+    "/map": 53
+  },
+  "static_tf_edges": [
+    [
+      "base_footprint",
+      "base_link"
+    ],
+    [
+      "base_link",
+      "base_scan"
+    ],
+    [
+      "base_link",
+      "camera_link"
+    ],
+    [
+      "base_link",
+      "imu_link"
+    ],
+    [
+      "camera_link",
+      "camera_optical_frame"
+    ]
+  ],
+  "dynamic_tf_edges": [
+    [
+      "base_link",
+      "wheel_left_link"
+    ],
+    [
+      "base_link",
+      "wheel_right_link"
+    ],
+    [
+      "map",
+      "odom"
+    ],
+    [
+      "odom",
+      "base_footprint"
+    ]
+  ],
+  "map_to_optical_latest": true,
+  "map_to_optical_at_image_stamp": 166,
+  "rgb_depth_info_equal_stamp_count": 172,
+  "paired_stamp_tf_fraction": 0.9651,
+  "intrinsics_fx_fy_cx_cy": [
+    502.3016092350805,
+    502.3016092350805,
+    320.5,
+    240.5
+  ],
+  "rgb_nonblack_frames": 257,
+  "rgb_flat_frames": 0,
+  "depth_valid_pixel_fraction_min_median_max": [
+    0.6596,
+    0.7355,
+    0.777
+  ],
+  "marker_frames": {
+    "1": 116,
+    "2": 24,
+    "10": 26,
+    "11": 27
+  },
+  "marker_valid_depth_count_min_m_median_m_max_m": {
+    "1": [
+      75,
+      1.828,
+      2.49,
+      2.609
+    ],
+    "2": [
+      13,
+      2.223,
+      2.519,
+      2.678
+    ],
+    "10": [
+      19,
+      2.17,
+      2.407,
+      3.028
+    ],
+    "11": [
+      19,
+      2.128,
+      2.269,
+      2.399
+    ]
+  }
+}

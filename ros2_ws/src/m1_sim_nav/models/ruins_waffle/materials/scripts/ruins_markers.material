@@ -1,0 +1,71 @@
+material RescueBot/V01
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      cull_hardware none
+      cull_software none
+      texture_unit
+      {
+        texture V01.png
+        filtering none
+      }
+    }
+  }
+}
+
+material RescueBot/V02
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      cull_hardware none
+      cull_software none
+      texture_unit
+      {
+        texture V02.png
+        filtering none
+      }
+    }
+  }
+}
+
+material RescueBot/H01
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      cull_hardware none
+      cull_software none
+      texture_unit
+      {
+        texture H01.png
+        filtering none
+      }
+    }
+  }
+}
+
+material RescueBot/H02
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      cull_hardware none
+      cull_software none
+      texture_unit
+      {
+        texture H02.png
+        filtering none
+      }
+    }
+  }
+}

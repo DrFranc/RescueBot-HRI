@@ -1,0 +1,19 @@
+{"mapping_viewpoint": 1, "target_xy": [0.55, 0.0], "observed_xy_yaw": [0.6075820696937441, -4.303498760493007e-06, 1.4222010472494607e-05]}
+{"mapping_viewpoint": 2, "target_xy": [1.8, 1.1], "observed_xy_yaw": [1.8588004463363044, 1.1257132431005412, 0.7319367050705751]}
+{"mapping_viewpoint": 3, "target_xy": [2.525, 1.28], "observed_xy_yaw": [2.576961804625488, 1.2719422636534483, 0.20514533048390307]}
+{"mapping_viewpoint": 4, "target_xy": [2.525, 2.5], "observed_xy_yaw": [2.524169905351559, 2.5537430344714935, 1.6196950835665394]}
+{"mapping_viewpoint": 5, "target_xy": [2.525, 1.28], "observed_xy_yaw": [2.5089307291685303, 1.2346200280128485, -1.5685784781218048]}
+{"mapping_viewpoint": 6, "target_xy": [3.55, 1.15], "observed_xy_yaw": [3.607886170771746, 1.1217247729173723, -0.0862075306647533]}
+{"mapping_viewpoint": 7, "target_xy": [2.525, 1.28], "observed_xy_yaw": [2.4742679725323966, 1.3025891433554728, 2.996438732715535]}
+{"mapping_viewpoint": 8, "target_xy": [1.8, 1.1], "observed_xy_yaw": [1.736231686742627, 1.08802433405157, -2.8571174269848867]}
+{"mapping_viewpoint": 9, "target_xy": [0.0, 0.0], "observed_xy_yaw": [-0.03940071398285803, -0.025447284241340795, -2.5784073275614436]}
+{"mapping_viewpoint": 10, "target_xy": [-1.25, -1.0], "observed_xy_yaw": [-1.281964247650673, -1.0351374976230292, -2.455059008293168]}
+{"mapping_viewpoint": 11, "target_xy": [-2.4, -1.75], "observed_xy_yaw": [-2.4456751961866305, -1.7416331296651373, -2.5950552674687737]}
+{"goal": "home_start", "requested_xy_yaw": [0.0, 0.0, 0.0], "observed_xy_yaw": [-0.0675, 0.1303, -0.1241], "xy_error_m": 0.1468, "yaw_error_rad": 0.1241, "action_status": 4, "wall_seconds_including_settle": 20.243}
+{"goal": "zone_A", "requested_xy_yaw": [3.85, 0.8, 0.0], "observed_xy_yaw": [3.7312, 0.8711, -0.1382], "xy_error_m": 0.1385, "yaw_error_rad": 0.1382, "action_status": 4, "wall_seconds_including_settle": 19.264}
+{"goal": "zone_B", "requested_xy_yaw": [2.525, 3.3, 1.5708], "observed_xy_yaw": [2.52, 3.1565, 1.555], "xy_error_m": 0.1436, "yaw_error_rad": 0.0158, "action_status": 4, "wall_seconds_including_settle": 13.815}
+{"goal": "zone_C", "requested_xy_yaw": [-2.6, -2.0, -1.5708], "observed_xy_yaw": [-2.4923, -1.9151, -1.7031], "xy_error_m": 0.1371, "yaw_error_rad": 0.1323, "action_status": 4, "wall_seconds_including_settle": 34.366}
+{"goal": "home_return", "requested_xy_yaw": [0.0, 0.0, 0.0], "observed_xy_yaw": [-0.0999, -0.0949, 0.1466], "xy_error_m": 0.1378, "yaw_error_rad": 0.1466, "action_status": 4, "wall_seconds_including_settle": 16.824}
+{"goal": "cancel_toward_A", "action_status": 5, "cancel_accepted": true, "pre_cancel_cmd_vel_nav": [0.35, 0.0, 0.0, 0.0, 0.0, 0.21831584008962518], "cancel_request_to_response_ms": 1.58, "cancel_request_to_first_zero_ms": 48.98, "nonzero_commands_after_first_zero": 0, "observed_odom_vx_wz_at_end": [2.1167332407805555e-05, 1.5524626745837685e-05]}
+{"map": {"bounds_xy": {"min_x": -4.904131, "max_x": 4.895869, "min_y": -4.166871, "max_y": 4.183129}, "width": 196, "height": 167, "resolution": 0.05000000074505806, "free_goal_cells_col_row": {"home": [98, 83], "zone_A": [175, 99], "zone_B": [148, 149], "zone_C": [46, 43]}}}
+OK interfaces/validate_contract.py::validate_zones
