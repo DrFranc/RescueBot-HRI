@@ -25,6 +25,7 @@ from bridge_client import (  # noqa: E402
     RosbridgeClient,
     compact_json,
 )
+from host_monitor import HostResourceMonitor  # noqa: E402
 
 
 STATE_COLORS = {
@@ -51,6 +52,8 @@ class RescueBotCommanderGUI:
         self.client = client
         self.metrics_log_path = metrics_log_path
         self.ledger = DisasterLedger()
+        self.host_monitor = HostResourceMonitor()
+        self.host_monitor.sample()  # prime CPU delta baseline
 
         self.root.title("RescueBot-HRI · M6 四宫格指挥控制台")
         self.root.geometry("1280x820")
@@ -199,9 +202,10 @@ class RescueBotCommanderGUI:
         self.metrics_var = tk.StringVar(
             value="RTF: -- | RTT: -- ms | Host RAM: --% | Host CPU: --% | WSL RAM: -- MiB"
         )
-        ttk.Label(br, textvariable=self.metrics_var, font=("Consolas", 9)).grid(
-            row=3, column=0, sticky="ew", padx=4, pady=4
+        self.metrics_label = tk.Label(
+            br, textvariable=self.metrics_var, font=("Consolas", 9), anchor="w"
         )
+        self.metrics_label.grid(row=3, column=0, sticky="ew", padx=4, pady=4)
 
     # ------------------------------------------------------------------
     # Button Handlers
@@ -326,26 +330,39 @@ class RescueBotCommanderGUI:
             self._last_logged_state = state
 
     def _update_metrics(self, data: dict) -> None:
-        rtf = data.get("gazebo_rtf")
-        rtt = data.get("bridge_rtt_ms")
-        ram = data.get("host_ram_pct")
-        cpu = data.get("host_cpu_pct")
-        wsl = data.get("wsl_ram_mb")
-        health = data.get("node_health") or {}
+        sample = self.host_monitor.sample()
+        enriched = dict(data)
+        if enriched.get("host_ram_pct") is None and sample.ram_pct is not None:
+            enriched["host_ram_pct"] = sample.ram_pct
+        if enriched.get("host_cpu_pct") is None and sample.cpu_pct is not None:
+            enriched["host_cpu_pct"] = sample.cpu_pct
+
+        rtf = enriched.get("gazebo_rtf")
+        rtt = enriched.get("bridge_rtt_ms")
+        ram = enriched.get("host_ram_pct")
+        cpu = enriched.get("host_cpu_pct")
+        wsl = enriched.get("wsl_ram_mb")
+        health = enriched.get("node_health") or {}
         ok_cnt = sum(1 for v in health.values() if v)
+
+        ram_alert = isinstance(ram, (int, float)) and ram > 92.0
+        rtf_alert = isinstance(rtf, (int, float)) and rtf < 0.7
+        alert_tag = " [ADR-002 告警!]" if (ram_alert or rtf_alert) else ""
         self.metrics_var.set(
             f"RTF: {rtf if rtf is not None else '--'} | "
             f"RTT: {rtt if rtt is not None else '--'} ms | "
             f"Host RAM: {ram if ram is not None else '--'}% | "
             f"CPU: {cpu if cpu is not None else '--'}% | "
             f"WSL: {wsl if wsl is not None else '--'} MiB | "
-            f"Nodes: {ok_cnt}/{len(health)}"
+            f"Nodes: {ok_cnt}/{len(health)}{alert_tag}"
         )
+        self.metrics_label.config(fg="#dc2626" if (ram_alert or rtf_alert) else "#111827")
+
         if self.metrics_log_path is not None:
             try:
                 self.metrics_log_path.parent.mkdir(parents=True, exist_ok=True)
                 with self.metrics_log_path.open("a", encoding="utf-8") as fh:
-                    fh.write(compact_json(data) + "\n")
+                    fh.write(compact_json(enriched) + "\n")
             except OSError:
                 pass
 
