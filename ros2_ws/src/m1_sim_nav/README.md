@@ -1,5 +1,71 @@
 # M1 废墟仿真、SLAM 与 Nav2 导航（个人任务书）
 
+## W14 运行与交接
+
+在 WSL2 的 Ubuntu 22.04 终端里执行下列命令。使用 ASCII 构建路径，方便 Gazebo 读取已安装的世界和材质。
+
+```bash
+source /opt/ros/humble/setup.bash
+export ROS_DOMAIN_ID=41 ROS_LOCALHOST_ONLY=1
+export GALLIUM_DRIVER=d3d12 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+export RESCUEBOT_ASSETS_DIR=/mnt/c/rescuebot_assets
+
+cd /root/rescuebot_repo/ros2_ws
+build_root="$HOME/m1-w14-build"
+mkdir -p "$build_root"
+colcon --log-base "$build_root/log" build --base-paths src/m1_sim_nav \
+  --build-base "$build_root/build" --install-base "$build_root/install" \
+  --packages-select m1_sim_nav
+source "$build_root/install/setup.bash"
+```
+
+**正式联调**。启动 Nav2、SLAM Toolbox、Gazebo 和位姿发布。M6 负责向底盘发布 `/cmd_vel_safe`。要打开 Gazebo 窗口可加 `gui:=true`，要打开 RViz 可加 `rviz:=true`。
+
+```bash
+ros2 launch m1_sim_nav ruins.launch.py
+```
+
+**仅 M1 独立导航自测**。先退出正式仿真及 M6，再显式开启临时速度转发。在另一终端加载相同环境后运行验收命令，给候选和轨迹指定新的输出路径。脚本先沿固定观测路线补扫，使用 Nav2 的本地碰撞检查执行短距转向和直行，再回到 home 开始 `NavigateToPose` 逐点验收。全局规划始终禁止穿越未知区。正式联调前可按同样路线补扫，直至待访问航点在 `/map` 中为已知自由区。
+
+```bash
+ros2 launch m1_sim_nav ruins.launch.py enable_local_relay:=true
+# 另一终端，加载相同环境后执行
+cd /root/rescuebot_repo
+verify_dir="$(mktemp -d)"
+python3 experiments/m1_sim_nav/nav_check.py \
+  --candidate "$verify_dir/zones_verified.json" --trace "$verify_dir/nav_trace.csv"
+```
+
+`/scan` 和契约的 `/odom` 使用 BestEffort。Humble Nav2 的里程计读者使用系统默认 QoS，Controller 和 BT Navigator 通过按话题加载的 Fast DDS 配置直接以 BestEffort 订阅 `/odom`。差速插件使用编码器里程计，SLAM Toolbox 估算 `map → odom`。Nav2 Controller 和 Behavior Server 的速度都在 `/cmd_vel_nav`，Controller 在取消控制目标时发布零速度。[Gazebo ROS 差速插件](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/src/gazebo_ros_diff_drive.cpp) · [Nav2 Humble Controller](https://api.nav2.org/nav2-humble/html/controller__server_8cpp_source.html) · [Humble Fast DDS 按话题配置](https://github.com/ros2/rmw_fastrtps/tree/humble#applying-different-profiles-to-different-entities)
+
+**M2 录包与回放**。录包流程使用仅仿真启动，确保 M6、Nav2 和本地速度转发均已退出。采集脚本核对底盘订阅者后执行 45 秒仿真时间的局部巡回，在 WSL 原生磁盘写入 SQLite，再复制到交付路径。录包命令拒绝覆盖已有路径。回放前先停止采集用 Gazebo。如果数据包在 `/mnt/c`，验证脚本先顺序复制到 WSL 临时目录，再执行 `ros2 bag play --clock`，避免共享盘随机读取拖慢回放。验证还会核对原始 `/clock` 的录包计数，回放时只使用播放器生成的时钟。
+
+```bash
+ros2 launch m1_sim_nav ruins.launch.py enable_nav:=false
+# 另一终端，加载相同环境后执行
+cd /root/rescuebot_repo
+bash experiments/m1_sim_nav/record_sample.sh
+# 停止仿真后
+bash experiments/m1_sim_nav/verify_sample.sh
+```
+
+### ArUco 标志板真值
+
+字典为 OpenCV `DICT_4X4_50`。坐标是 Gazebo `world` 中标志面中心（单位 m），朝向指板面朝外的法向。黑色编码方形边长约 0.341 m，含白边的纹理面边长为 0.54 m。相机 RGB、Depth 和内参共用 `camera_optical_frame`。用图像时间戳查 `map ← camera_optical_frame`，将反投影结果落在 SLAM 地图中。真值表始终以 Gazebo 世界系为准，SLAM 优化后的地图坐标可能出现小幅漂移。
+
+| 标志 | ID | world x | world y | world z | 板面朝向 |
+|---|---:|---:|---:|---:|---|
+| V01 | 1 | 2.60 | 0.45 | 0.34 | −X |
+| V02 | 2 | −0.90 | 2.40 | 0.34 | −Y |
+| H01 | 10 | −2.60 | −0.25 | 0.34 | +X |
+| H02 | 11 | 0.60 | −2.45 | 0.34 | +Y |
+
+场景 B 的北侧两道隔墙内缘相距 0.94 m。可用 `python3 scripts/generate_ruins.py` 重新生成废墟世界和 PNG 纹理。
+
+阶段 1 的构建、速度隔离、传感器、RTF、录包和导航原始输出见 [W14 实测记录](../../../experiments/m1_sim_nav/w14/README.md)。供 M5/M6 审核的候选位于 [config/zones_verified.json](config/zones_verified.json)。
+
+---
+
 ## 1. 模块身份、运行环境与目录边界
 - **负责人**：成员 1 冯维翰（组长）
 - **Git 分支**：`feat/m1-sim-nav`（禁止直推 `main`）

@@ -1,0 +1,11 @@
+{
+  "recorded_unique_header_stamps": {
+    "/camera/image_raw": 356,
+    "/camera/depth/image_raw": 350,
+    "/camera/camera_info": 456
+  },
+  "exact_rgb_depth_info_triplets": 278,
+  "robot_pose_samples": 468,
+  "map_xy_trace_length_m": 1.151,
+  "absolute_yaw_change_rad": 12.702
+}

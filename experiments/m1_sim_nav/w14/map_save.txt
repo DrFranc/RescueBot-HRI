@@ -1,0 +1,16 @@
+[INFO] [1796126229.257591408] [map_saver]: 
+	map_saver lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796126229.257878126] [map_saver]: Creating
+[INFO] [1796126229.258008765] [map_saver]: Configuring
+[INFO] [1796126229.268260961] [map_saver]: Saving map from '/map' topic to '/root/m1-w14-runtime/nav.AhaKV7YC/ruins_nav_map' file
+[WARN] [1796126229.268331696] [map_saver]: Free threshold unspecified. Setting it to default value: 0.250000
+[WARN] [1796126229.268343701] [map_saver]: Occupied threshold unspecified. Setting it to default value: 0.650000
+[WARN] [1796126230.274874328] [map_io]: Image format unspecified. Setting it to: pgm
+[INFO] [1796126230.275056381] [map_io]: Received a 196 X 167 map @ 0.05 m/pix
+[INFO] [1796126230.333861409] [map_io]: Writing map occupancy data to /root/m1-w14-runtime/nav.AhaKV7YC/ruins_nav_map.pgm
+[INFO] [1796126230.334938089] [map_io]: Writing map metadata to /root/m1-w14-runtime/nav.AhaKV7YC/ruins_nav_map.yaml
+[INFO] [1796126230.335132331] [map_io]: Map saved
+[INFO] [1796126230.335146322] [map_saver]: Map saved successfully
+[INFO] [1796126230.338706461] [map_saver]: Destroying

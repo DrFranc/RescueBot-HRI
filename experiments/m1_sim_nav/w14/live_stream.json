@@ -1,0 +1,108 @@
+{
+  "streams": {
+    "camera_info": {
+      "frames": {
+        "camera_optical_frame": 105
+      },
+      "wall_hz": 6.545,
+      "header_hz": 9.812
+    },
+    "robot_pose": {
+      "frames": {
+        "map": 107
+      },
+      "wall_hz": 6.684,
+      "header_hz": 9.992
+    },
+    "rgb": {
+      "frames": {
+        "camera_optical_frame": 90
+      },
+      "wall_hz": 5.635,
+      "header_hz": 8.475
+    },
+    "depth": {
+      "frames": {
+        "camera_optical_frame": 73
+      },
+      "wall_hz": 4.561,
+      "header_hz": 6.857
+    }
+  },
+  "other_topic_message_count": {
+    "/tf_static": 1,
+    "/tf": 1707,
+    "/clock": 537,
+    "/scan": 108,
+    "/odom": 315,
+    "/map": 16
+  },
+  "static_tf_edges": [
+    [
+      "base_footprint",
+      "base_link"
+    ],
+    [
+      "base_link",
+      "base_scan"
+    ],
+    [
+      "base_link",
+      "camera_link"
+    ],
+    [
+      "base_link",
+      "imu_link"
+    ],
+    [
+      "camera_link",
+      "camera_optical_frame"
+    ]
+  ],
+  "dynamic_tf_edges": [
+    [
+      "base_link",
+      "wheel_left_link"
+    ],
+    [
+      "base_link",
+      "wheel_right_link"
+    ],
+    [
+      "map",
+      "odom"
+    ],
+    [
+      "odom",
+      "base_footprint"
+    ]
+  ],
+  "map_to_optical_latest": true,
+  "map_to_optical_at_image_stamp": 62,
+  "rgb_depth_info_equal_stamp_count": 63,
+  "paired_stamp_tf_fraction": 0.9841,
+  "intrinsics_fx_fy_cx_cy": [
+    502.3016092350805,
+    502.3016092350805,
+    320.5,
+    240.5
+  ],
+  "rgb_nonblack_frames": 90,
+  "rgb_flat_frames": 0,
+  "depth_valid_pixel_fraction_min_median_max": [
+    0.735,
+    0.737,
+    0.7371
+  ],
+  "marker_frames": {
+    "1": 90
+  },
+  "marker_valid_depth_count_min_m_median_m_max_m": {
+    "1": [
+      63,
+      2.495,
+      2.496,
+      2.496
+    ]
+  }
+}
