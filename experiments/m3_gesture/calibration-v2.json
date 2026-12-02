@@ -1,0 +1,31 @@
+{
+  "status": "development_parameters_confirmed_by_user",
+  "entry_thresholds": {
+    "Open_Palm": 0.63,
+    "Closed_Fist": 0.75,
+    "Thumb_Up": 0.63,
+    "Victory": 0.75,
+    "Thumb_Down": 0.68
+  },
+  "low_threshold": 0.5,
+  "normal_hold_ms": 400,
+  "open_palm_hold_ms": 120,
+  "release_cooldown_ms": 300,
+  "validation_record": "recognition-d44defb7477f415d90f03c9e00132ed8.jsonl",
+  "observed_events": [
+    "Open_Palm",
+    "Closed_Fist",
+    "Thumb_Up",
+    "Victory",
+    "Thumb_Down"
+  ],
+  "notes": [
+    "User approved Open_Palm=0.63, Thumb_Up=0.63, Thumb_Down=0.68; other thresholds unchanged.",
+    "Validation record produced five events, one per gesture, in order.",
+    "A later run (recognition-006e1a12dba14736b494eec66afdca2b.jsonl) produced four events; Thumb_Up did not trigger, peak confidence 0.5864.",
+    "That later run recorded 813 frames over 27.36 seconds: camera-read-to-model P50=29.76 ms, P95=50.25 ms, max=116.70 ms.",
+    "User reported no events in a separate no-command run; its file was not identified.",
+    "No final F1 or false-trigger-rate conclusion; real rosbridge/Gazebo integration remains unverified.",
+    "Historical recordings must be interpreted with their original parameter versions."
+  ]
+}

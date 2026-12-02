@@ -1,0 +1,28 @@
+{
+  "status": "development_parameters_confirmed_by_user",
+  "entry_thresholds": {
+    "Open_Palm": 0.63,
+    "Closed_Fist": 0.75,
+    "Thumb_Up": 0.63,
+    "Victory": 0.75,
+    "Thumb_Down": 0.68
+  },
+  "low_threshold": 0.5,
+  "normal_hold_ms": 400,
+  "open_palm_hold_ms": 120,
+  "release_cooldown_ms": 300,
+  "validation_record": "recognition-d44defb7477f415d90f03c9e00132ed8.jsonl",
+  "observed_events": [
+    "Open_Palm",
+    "Closed_Fist",
+    "Thumb_Up",
+    "Victory",
+    "Thumb_Down"
+  ],
+  "notes": [
+    "One five-gesture run produced one event per gesture in order.",
+    "User reported no events in a separate no-command run; its file was not identified.",
+    "Not a final accuracy, latency, or false-trigger-rate evaluation.",
+    "Real rosbridge and Gazebo integration remains unverified."
+  ]
+}
