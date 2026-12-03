@@ -53,3 +53,23 @@
 ## 7. 基础保底交付 vs. 进阶可裁剪止损线
 - **基础保底（必做）**：单步/多区域航点 JSON Schema + 双层校验、混合检索 SOP、跨轮目标指代、模拟被困人员单轮线索提取、断网关键词兜底。
 - **进阶止损（§1.4）**：多步骤复杂自动重规划与多轮动态追问作为进阶扩展，不阻塞主闭环验收。
+
+## 8. 本地实现与运行（阶段 1）
+
+在仓库根目录、Windows Python 环境运行：
+
+```powershell
+python host_app/m5_brain/main.py --cli-text
+python -m unittest discover -s experiments/m5_brain -v
+python -X utf8 interfaces/validate_contract.py --self-test
+```
+
+CLI 可输入「去东侧A区」「巡检A区和B区」「暂停」「返航」等指挥官文本；也可输入一整行 `/hri/asr_text` JSON。模拟被困人员前，先输入 `{"kind":"inquiry","session_id":"vic-V01-01","target_id":"V01"}` 绑定本次询问，再输入同一 `session_id` 的最终 ASR JSON。每条输出均调用共享契约校验器。
+
+Gate 1 使用 `python host_app/m5_brain/main.py --bridge`；需在 Windows Python 中安装 `websockets`，并由 M6 启动本机 `ws://127.0.0.1:9090` rosbridge。客户端显式设置 `proxy=None, compression=None`。当前离线 CLI 不需要 API Key；若启用云端 Tool Calling，将 `.env.example` 复制为同目录 `.env`，填入 `RESCUEBOT_API_KEY`、`RESCUEBOT_MODEL` 与服务地址。密钥不得提交。断网或 API 超时时回退到本地高频关键词规则。
+
+SOP 文本 `.txt` / `.md` 放在 `%RESCUEBOT_ASSETS_DIR%\sop_kb\`（默认 `C:\rescuebot_assets\sop_kb\`）。本地检索使用稀疏文本向量相似度和关键词命中混合排序，回复附文件段落出处。未提供语料时只会提示人工核查，不能报告 RAG 效果。
+
+模块内 `sop_seed/` 包含两份来自应急管理部门公开科普页面的**简短转述**，供无外部资产时演示出处标注；正式 RAG 评测仍需团队审定语料，并保留原始来源和实测记录。
+
+`RESCUEBOT_MIN_ASR_CONFIDENCE=0.5` 是**待团队审定的暂定实现参数**，只用于本地低置信度分支演练；第 15 周评测前必须冻结口径，不得为通过测试临时调整。`interfaces/zones.json` 已从 2026-12-03 收到的新版仓库 ZIP 同步为 M1 实测坐标；本模块每条指令都会重新读取，后续更新无需修改 M5 代码。
