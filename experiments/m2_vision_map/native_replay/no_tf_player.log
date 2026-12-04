@@ -1,0 +1,8 @@
+[INFO] [1796379681.348816300] [rosbag2_storage]: Opened database 'C:\rescuebot_assets\bags\m1_ruins_sample\m1_ruins_sample_0.db3' for READ_ONLY.
+[INFO] [1796379681.349028600] [rosbag2_player]: Set rate to 1
+[INFO] [1796379681.395310700] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1796379681.395418400] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1796379681.395447600] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1796379681.395474400] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1796379681.395498800] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1796379681.402359400] [rosbag2_storage]: Opened database 'C:\rescuebot_assets\bags\m1_ruins_sample\m1_ruins_sample_0.db3' for READ_ONLY.

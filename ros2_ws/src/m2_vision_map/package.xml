@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>m2_vision_map</name>
+  <version>0.1.0</version>
+  <description>RescueBot RGB-D marker detection and map localization.</description>
+  <maintainer email="m2@rescuebot.invalid">Ziyun Hu</maintainer>
+  <license>Apache-2.0</license>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>message_filters</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>tf2_ros_py</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
