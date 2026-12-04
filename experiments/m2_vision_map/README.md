@@ -19,12 +19,22 @@ Windows 上从原始 bag 解码并用录制的 TF 对时间戳插值。8 Hz 限�
 
 在便携 Windows Humble（Python 3.10 / OpenCV 4.11.0 / Fast DDS）上运行 M2 节点，用 `ros2 bag play` 以原速回放实包。M2 使用仿真时钟、640 px、BEST_EFFORT depth=1，独立 DDS 订阅者对收到的 `std_msgs/msg/String` 做契约校验，并检查消息指向的抓拍文件。
 
+`colcon build --packages-select m2_vision_map` 在同一环境成功。安装后 `ros2 pkg executables m2_vision_map` 找到节点入口，`ros2 launch m2_vision_map vision.launch.py --show-args` 成功读取 launch，确认 `use_sim_time` 默认值为 `true`。
+
 | 回放条件 | `confirmed` | `needs_review` | 契约通过 |
 | --- | --- | --- | --- |
 | 相机三话题和完整 TF | V01、V02、H01、H02 各 1 条 | 1 条 `tf_missing` | 5/5 |
 | 同包仅播放相机三话题 | 0 条 | 四个目标各 1 条 `tf_missing`，`map_xy` 均为 `null` | 4/4 |
 
-正常回放 4 条确认事件的 `map` XY 对 M1 `world` 真值偏差分别为 V01 0.45 cm、V02 1.64 cm、H01 1.02 cm、H02 1.97 cm。这里每个目标只有一个去重后发布点，与前面的逐帧偏差使用不同分母。原始输出见 [正常回放](native_replay/normal_events.jsonl) 和 [缺 TF 回放](native_replay/no_tf_events.jsonl)。团队 WSL2 主力机仍需执行 A/D 场景联调。
+正常回放 4 条确认事件的 `map` XY 对 M1 `world` 真值偏差分别为 V01 0.45 cm、V02 1.64 cm、H01 1.02 cm、H02 1.97 cm。这里每个目标只有一个去重后发布点，与前面的逐帧偏差使用不同分母。原始输出见 [正常回放](native_replay/normal_events.jsonl) 和 [缺 TF 回放](native_replay/no_tf_events.jsonl)。
+
+## A / D 场景接口联调
+
+用 M5 `a8e496c` 和 M6 `0561c19` 的实际实现消费上面的 ROS 捕获消息。地图取自同一个 M1 bag 的最后一帧 `/map`，尺寸 196 × 166。
+
+- **A 场景语义点**在 M6 实际 Tk 界面的图层内出现 4 个确认标记，4 条缺 TF 记录只进台账。M5 接收了 4 个确认坐标，缺 TF 记录没有产生坐标。
+- **D 场景 V01 交接**用受控单调时钟和里程计检查 0.5 秒停稳条件。移动中和停稳不足 0.5 秒时均为 0 条询问。停稳后发出 1 条 `victim_audio_req`。旧会话的模拟 ASR 被丢弃，匹配会话分别验证 `responded` 和 `no_response`。两种回包都通过契约，M6 均回到 `IDLE`，重复检测未再次触发询问。
+- 正常与缺 TF 检测、以及地图来自实包。里程计停稳时序与最终 ASR 是受控输入。主力机上的 Gazebo 实时运行、在线语音、Nav2 与 RTF 仍由团队在 Gate 2 联合验收。[下游联调原始结果](native_replay/downstream_smoke.json)
 
 ## 姿态专项
 
@@ -53,6 +63,7 @@ python -m pip install opencv-contrib-python==5.1.0.95 rosbags==0.11.11 scipy==1.
 python experiments/m2_vision_map/evaluate_bag.py <bag目录> <输出目录> --labels experiments/m2_vision_map/visible_markers.csv
 python experiments/m2_vision_map/evaluate_pose.py <模型.task> <四张原图目录> <输出目录>
 python experiments/m2_vision_map/plot_metrics.py experiments/m2_vision_map/offline <对照图.png>
+python experiments/m2_vision_map/check_downstream.py <M5工作区> <M6工作区> <bag目录> <联调输出.json>
 ```
 
-[离线记录](offline/) 保存原始指标、有效点位、契约消息和姿态逐图结果。图表脚本使用 Matplotlib。运行时抓拍留在本地资产目录。主力机按 [M2 运行说明](../../ros2_ws/src/m2_vision_map/README.md#8-m2-构建运行与回放自检) 采样 `/hazard/detections`，在 Gate 2 核验 A 场景语义地图，并在 D 场景用 V01 验证 M6 停稳后发起询问。
+[离线记录](offline/) 保存原始指标、有效点位、契约消息和姿态逐图结果。生成图表需要 Matplotlib。下游复验另外使用 Windows Tk、Pillow 和 M6 的 `websockets` 依赖。运行时抓拍留在本地资产目录。主力机按 [M2 运行说明](../../ros2_ws/src/m2_vision_map/README.md#8-m2-构建运行与回放自检) 采样 `/hazard/detections`，在 Gate 2 核验 A 场景语义地图，并在 D 场景用 V01 验证 M6 停稳后发起询问。
