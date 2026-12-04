@@ -1,0 +1,13 @@
+{
+  "launch": "m2_vision_map vision.launch.py",
+  "confirmed": {
+    "V01": 1,
+    "H01": 1,
+    "H02": 1,
+    "V02": 1
+  },
+  "review": {
+    "tf_missing": 1
+  },
+  "validated_events": 5
+}

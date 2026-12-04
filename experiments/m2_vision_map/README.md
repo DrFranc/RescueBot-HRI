@@ -11,15 +11,20 @@ Windows 上从原始 bag 解码并用录制的 TF 对时间戳插值。8 Hz 限�
 | 640 | 21/21 / 21/21 | 149.1 | 10.31 ms | 127 → 4 | 4.74 cm |
 | 320 | 21/21 / 21/21 | 326.1 | 4.98 ms | 126 → 4 | 4.84 cm |
 
+[消融实验对照图](offline/m2_ablation.png)
+
 - 从限频后画面按处理顺序每隔 6 帧等距抽一帧，人工看图标注完整可见的 ArUco 编码方形及 ID，截断的方形标为不可见。30 帧里有 21 个可见标志、9 帧没有完整标志。以检测 ID 集合与该标注比对。320 档在全集比 640 档少一次有效 H01 定位，等距标注子集没有覆盖该帧。
 - 两档都各确认 V01、V02、H01、H02 一次，各另产生一条早期 `tf_missing` 事件，坐标为 `null`。5 条事件都通过原仓库校验器。按每目标首条保留计，640/320 档单帧输出的重复比例分别为 123/127 与 122/126，去重后均为 0/4。
 - 距离按有效反投影的逐帧 `map` XY 与 M1 提供的 Gazebo `world` 真值求欧氏差再按帧平均，包含两坐标系的对齐差和 SLAM 漂移。640 档各目标平均偏差为 V01 5.94 cm、V02 3.61 cm、H01 3.17 cm、H02 2.01 cm。样本来自同一 bag，验收主力机的导航、交互与实时性能仍需 Gate 2 实测。
+- 复验重复了 640/320 两档和姿态实验。检测计数、反投影偏差、重复率和各遮挡级别的 F1 均与首轮一致。核心 FPS 有跑次波动，复验分别测得 475.0 和 1134.8，表中保留首轮同次对照的计时。
 
 ## ROS 2 Humble 话题回放
 
 在便携 Windows Humble（Python 3.10 / OpenCV 4.11.0 / Fast DDS）上运行 M2 节点，用 `ros2 bag play` 以原速回放实包。M2 使用仿真时钟、640 px、BEST_EFFORT depth=1，独立 DDS 订阅者对收到的 `std_msgs/msg/String` 做契约校验，并检查消息指向的抓拍文件。
 
 `colcon build --packages-select m2_vision_map` 在同一环境成功。安装后 `ros2 pkg executables m2_vision_map` 找到节点入口，`ros2 launch m2_vision_map vision.launch.py --show-args` 成功读取 launch，确认 `use_sim_time` 默认值为 `true`。
+
+复验从安装产物执行 `ros2 launch m2_vision_map vision.launch.py`，观察到 1 个检测发布端和 3 个相机订阅端，再按原速播放实包。四个目标各出 1 条确认，另有 1 条早期 `tf_missing`，5 条事件通过契约并指向实际抓拍。Windows 便携版用同一盘的纯英文源代码、Python、构建和安装路径启动。[安装后启动复验](native_replay/installed_launch_check.json)
 
 | 回放条件 | `confirmed` | `needs_review` | 契约通过 |
 | --- | --- | --- | --- |
