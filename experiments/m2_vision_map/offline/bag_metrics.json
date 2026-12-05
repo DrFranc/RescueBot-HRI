@@ -1,0 +1,126 @@
+{
+  "message_counts": {
+    "/tf_static": 1,
+    "/scan": 468,
+    "/tf": 6637,
+    "/clock": 2340,
+    "/camera/image_raw": 356,
+    "/map": 53,
+    "/camera/depth/image_raw": 350,
+    "/odom": 1373,
+    "/robot_pose": 468,
+    "/camera/camera_info": 456
+  },
+  "exact_triplets": 278,
+  "processed_triplets_with_tf": 171,
+  "trials": {
+    "640": {
+      "processed_frames": 176,
+      "core_fps": 149.10225195230763,
+      "core_p95_ms": 10.3117,
+      "single_frame_confirmed": {
+        "V01": 76,
+        "V02": 17,
+        "H01": 18,
+        "H02": 16
+      },
+      "dedup_confirmed": {
+        "V01": 1,
+        "V02": 1,
+        "H01": 1,
+        "H02": 1
+      },
+      "needs_review_by_reason": {
+        "tf_missing": 1
+      },
+      "localization": {
+        "H01": {
+          "n": 18,
+          "map_to_world_xy_mean_m": 0.0316652177602488,
+          "map_to_world_xyz_mean_m": 0.03299840698403601
+        },
+        "H02": {
+          "n": 16,
+          "map_to_world_xy_mean_m": 0.020094447359576984,
+          "map_to_world_xyz_mean_m": 0.021124492228864672
+        },
+        "V01": {
+          "n": 76,
+          "map_to_world_xy_mean_m": 0.05941383418193645,
+          "map_to_world_xyz_mean_m": 0.06126337778702588
+        },
+        "V02": {
+          "n": 17,
+          "map_to_world_xy_mean_m": 0.036095451204646384,
+          "map_to_world_xyz_mean_m": 0.037260810819828336
+        }
+      },
+      "map_to_world_xy_mean_m": 0.04740597752554227,
+      "unique_confirmed_over_4": 4,
+      "single_frame_duplicate_fraction": 0.968503937007874,
+      "dedup_duplicate_fraction": 0.0,
+      "labeled_detection": {
+        "labeled_frames": 30,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "320": {
+      "processed_frames": 176,
+      "core_fps": 326.07453137439114,
+      "core_p95_ms": 4.9849749999999995,
+      "single_frame_confirmed": {
+        "V01": 76,
+        "V02": 17,
+        "H01": 17,
+        "H02": 16
+      },
+      "dedup_confirmed": {
+        "V01": 1,
+        "V02": 1,
+        "H01": 1,
+        "H02": 1
+      },
+      "needs_review_by_reason": {
+        "tf_missing": 1
+      },
+      "localization": {
+        "H01": {
+          "n": 17,
+          "map_to_world_xy_mean_m": 0.032302474065041484,
+          "map_to_world_xyz_mean_m": 0.03468476998597579
+        },
+        "H02": {
+          "n": 16,
+          "map_to_world_xy_mean_m": 0.02003933451895932,
+          "map_to_world_xyz_mean_m": 0.021938307783838765
+        },
+        "V01": {
+          "n": 76,
+          "map_to_world_xy_mean_m": 0.060189742982204884,
+          "map_to_world_xyz_mean_m": 0.06254946168879771
+        },
+        "V02": {
+          "n": 17,
+          "map_to_world_xy_mean_m": 0.03826811411616258,
+          "map_to_world_xyz_mean_m": 0.039982976389825155
+        }
+      },
+      "map_to_world_xy_mean_m": 0.04837103030183642,
+      "unique_confirmed_over_4": 4,
+      "single_frame_duplicate_fraction": 0.9682539682539683,
+      "dedup_duplicate_fraction": 0.0,
+      "labeled_detection": {
+        "labeled_frames": 30,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    }
+  }
+}

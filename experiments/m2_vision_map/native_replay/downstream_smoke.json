@@ -1,0 +1,125 @@
+{
+  "input": "captured native ROS M2 events and last recorded /map",
+  "controlled_inputs": "monotonic clock, odometry and final victim ASR",
+  "scenario_a_map": {
+    "grid_size_cells": [
+      196,
+      166
+    ],
+    "review_entries": 4,
+    "review_map_markers": 0,
+    "confirmed_markers": {
+      "V01": {
+        "map_xy": [
+          2.598420460994467,
+          0.45421844872867345
+        ],
+        "canvas_xy_px": [
+          484.4183693368235,
+          143.1154918607103
+        ]
+      },
+      "V02": {
+        "map_xy": [
+          -0.9103592378916325,
+          2.3873239150106897
+        ],
+        "canvas_xy_px": [
+          257.7798472655414,
+          68.12031705740512
+        ]
+      },
+      "H01": {
+        "map_xy": [
+          -2.591864670937179,
+          -0.25612831334334407
+        ],
+        "canvas_xy_px": [
+          149.16832448420053,
+          170.67352246056842
+        ]
+      },
+      "H02": {
+        "map_xy": [
+          0.5824061876065554,
+          -2.4588277979445277
+        ],
+        "canvas_xy_px": [
+          354.2003064757394,
+          256.1276457705258
+        ]
+      }
+    }
+  },
+  "scenario_d_handoff": {
+    "confirmed_targets_in_m5": [
+      "H01",
+      "H02",
+      "V01",
+      "V02"
+    ],
+    "review_only_targets_in_m5": 0,
+    "inquiries_before_stop": 0,
+    "inquiries_for_review_or_hazard": 0,
+    "completion": {
+      "responded": {
+        "inquiry": {
+          "schema_version": "1.0",
+          "session_id": "vic-V01-01",
+          "target_id": "V01",
+          "inquiry_text": "这里是救援探测机器人，请问您能听到吗？需要什么帮助，周围环境是否安全？",
+          "timeout_ms": 8000,
+          "ts_ms": 1796380594554
+        },
+        "update": {
+          "schema_version": "1.0",
+          "task_id": "task-3c931a0a44cd48c698b646fdf2015c89",
+          "trace_id": "vic-V01-01",
+          "source_role": "victim_sim",
+          "action": "update_victim_record",
+          "params": {
+            "target_id": "V01",
+            "clues": [
+              "我在入口旁"
+            ],
+            "interaction_state": "responded"
+          },
+          "validated": true,
+          "ttl_ms": 10000,
+          "reply_text": "目标V01已记录求助线索，待人工核查",
+          "sop_citations": [],
+          "ts_ms": 1796380594554
+        },
+        "final_state": "IDLE"
+      },
+      "no_response": {
+        "inquiry": {
+          "schema_version": "1.0",
+          "session_id": "vic-V01-01",
+          "target_id": "V01",
+          "inquiry_text": "这里是救援探测机器人，请问您能听到吗？需要什么帮助，周围环境是否安全？",
+          "timeout_ms": 8000,
+          "ts_ms": 1796380594556
+        },
+        "update": {
+          "schema_version": "1.0",
+          "task_id": "task-d419061ac88846db9c5b5db463b7b974",
+          "trace_id": "vic-V01-01",
+          "source_role": "victim_sim",
+          "action": "update_victim_record",
+          "params": {
+            "target_id": "V01",
+            "clues": [],
+            "interaction_state": "no_response"
+          },
+          "validated": true,
+          "ttl_ms": 10000,
+          "reply_text": "目标V01未检测到有效回应，待核查",
+          "sop_citations": [],
+          "ts_ms": 1796380594556
+        },
+        "final_state": "IDLE"
+      }
+    }
+  }
+}

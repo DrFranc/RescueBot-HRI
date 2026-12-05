@@ -44,3 +44,41 @@
 ## 7. 基础保底交付 vs. 进阶可裁剪止损线
 - **基础保底（必做）**：ArUco/语义标志物 + RGB-D 反投影 + 多帧去重 + “待核查”机制稳定接入主闭环；倒地姿态在合成/授权素材上完成专项对照实验。
 - **进阶止损（ADR-003）**：Gazebo 虚拟人实时多帧融合姿态估计与回环重投影仅作进阶；仅当 W14 在仿真中实测姿态 F1 ≥ 0.80 且不拖垮 RTF 时才并入主闭环。
+
+## 8. M2 构建、运行与回放自检
+
+在 Ubuntu 22.04 / ROS 2 Humble 的仓库根目录用 Bash 执行：
+
+```bash
+source /opt/ros/humble/setup.bash
+export ROS_DOMAIN_ID=41 ROS_LOCALHOST_ONLY=1
+export RESCUEBOT_ASSETS_DIR=/mnt/c/rescuebot_assets
+sudo apt install ros-humble-message-filters ros-humble-tf2-ros-py python3-numpy python3-opencv
+python3 -c 'import cv2; assert hasattr(cv2, "aruco")'
+python3 -m unittest discover -s ros2_ws/src/m2_vision_map/test -v
+python3 -X utf8 interfaces/validate_contract.py --self-test
+(cd ros2_ws && colcon build --packages-select m2_vision_map --symlink-install)
+source ros2_ws/install/setup.bash
+ros2 launch m2_vision_map vision.launch.py
+```
+
+在同一 ROS 域的第二个终端启动订阅，在第三个终端播放包。两端均先加载 ROS 环境并设置上述 ROS 环境变量。播放时由 `--clock` 提供时钟，因此话题列表省略包内的 `/clock`。
+
+```bash
+# 第二个终端，仓库根目录
+python3 experiments/m2_vision_map/capture_topic.py /tmp/m2-detections.jsonl --seconds 65
+
+# 第三个终端，仓库根目录。第一次将 bag 拷到 WSL2 自己的磁盘。
+cp -an /mnt/c/rescuebot_assets/bags/m1_ruins_sample /tmp/
+ros2 bag play /tmp/m1_ruins_sample --clock 40 \
+  --qos-profile-overrides-path experiments/m1_sim_nav/bag_qos.yaml \
+  --topics /tf_static /tf /camera/image_raw /camera/depth/image_raw /camera/camera_info
+```
+
+另起干净的 M2 节点和采集进程，回放时把 `/tf` 和 `/tf_static` 从 `--topics` 列表移除，即可核对 `tf_missing` 且 `map_xy=null`。正式联调启动 M1 的实时相机与 TF，使用同一个 M2 launch。停止回放再启动现场节点，避免同时存在两组相机和 TF 发布者。
+
+- 相机端严格匹配三条消息的 header 时间戳。使用 8 Hz 的处理上限和 BestEffort depth=1。TF2 使用图像时间戳，最长等待 0.35 秒。`ts_ms` 为发送时的 UTC Epoch 毫秒。
+- 默认定位需要两帧在 1 秒内、同一已知标志 ID 的地图位置相距不超过 0.35 m。相对上次事件位置在半径内的重复观测会被抑制，状态变化会发布新事件。检测分数是最短边像素与 18 像素的比值上限 1.0，取值反映图像几何清晰度。
+- V01/V02 音频 ID 与标志 ID 相同。H01/H02 使用 `unknown` 类别和空音频 ID，等待上游提供具体危险类别。证据路径相对 `RESCUEBOT_ASSETS_DIR`，例如 `evidence/V01_<event_id>.jpg`。M2 只发布初始 `unvisited` 状态，交互台账由下游管理。
+- `ros2 run m2_vision_map vision_map --ros-args -p use_sim_time:=true -p detector_width:=320` 可切换低分辨率。ArUco 事件的 `pose_cue` 固定为 `unknown`，姿态模型和试验在独立离线流程中运行。
+- 已测数据、标注口径和离线复跑方法见 [M2 实验记录](../../../experiments/m2_vision_map/README.md)。
