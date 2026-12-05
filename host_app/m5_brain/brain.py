@@ -50,10 +50,13 @@ class Zones:
 
     def resolve(self, phrase: str, data: dict) -> list[str]:
         hits = []
+        phrase_lower = phrase.lower()
         for zone_id, zone in data["zones"].items():
-            if zone_id.lower() in phrase.lower() or any(alias in phrase for alias in zone["aliases"]):
-                hits.append(zone_id)
-        return hits
+            matches = [phrase_lower.find(value.lower()) for value in [zone_id, *zone["aliases"]]]
+            positions = [position for position in matches if position >= 0]
+            if positions:
+                hits.append((min(positions), zone_id))
+        return [zone_id for _, zone_id in sorted(hits)]
 
     def check(self, action: str, params: dict) -> dict:
         data = self.read()  # Reload for every command; M1's merged file takes effect immediately.
@@ -98,18 +101,22 @@ class SopIndex:
         self.seed_directory = Path(__file__).with_name("sop_seed")
 
     def search(self, query: str, limit: int = 3) -> list[tuple[str, str]]:
-        directory = self.directory if self.directory.is_dir() else self.seed_directory
+        files = sorted(path for path in self.directory.rglob("*")
+                       if path.is_file() and path.suffix.lower() in (".txt", ".md")) if self.directory.is_dir() else []
+        if not files:
+            files = sorted(path for path in self.seed_directory.rglob("*")
+                           if path.is_file() and path.suffix.lower() in (".txt", ".md"))
         q = _ngrams(query)
         scored = []
-        for path in sorted(directory.rglob("*")):
-            if path.suffix.lower() not in (".txt", ".md") or not path.is_file():
-                continue
+        for path in files:
             text = path.read_text(encoding="utf-8", errors="replace")
             source_url = next((line.strip() for line in text.splitlines() if line.strip().startswith("https://")), "")
             chunks = re.split(r"\n\s*\n", text)
             for i, chunk in enumerate(chunks, 1):
                 chunk = chunk.strip()
-                if not chunk:
+                if not chunk or not re.search(r"[\u4e00-\u9fff]", chunk) or chunk.startswith("https://"):
+                    continue
+                if all(line.startswith(("#", "来源：", "https://")) for line in chunk.splitlines()):
                     continue
                 v = _ngrams(chunk)
                 overlap = len(q & v)
@@ -138,9 +145,12 @@ class CloudTools:
                   "parameters": {"type": "object", "properties": {
                       "zone_id": {"type": "string"}, "zones": {"type": "array", "items": {"type": "string"}},
                       "goal_xy": {"type": "array", "items": {"type": "number"}},
-                      "reason": {"type": "string"}}, "additionalProperties": False}}} for name in ACTIONS if name != "update_victim_record"]
+                      "reason": {"type": "string"}, "return_after": {"type": "boolean"}},
+                      "additionalProperties": False}}} for name in ACTIONS if name != "update_victim_record"]
+        zone_guide = "; ".join(f"{zone_id}: {', '.join(zone['aliases'])}"
+                               for zone_id, zone in zones["zones"].items())
         body = {"model": model, "messages": [
-            {"role": "system", "content": "Choose exactly one high-level tool. Known zone IDs: " + ", ".join(zones["zones"]) + ". Never claim to reset ESTOP. Do not invent coordinates."},
+            {"role": "system", "content": "Choose exactly one high-level tool. Zone IDs and aliases: " + zone_guide + ". Never claim to reset ESTOP. Do not invent coordinates."},
             {"role": "user", "content": text}], "tools": tools, "tool_choice": "required", "temperature": 0}
         req = request.Request(url, data=json.dumps(body).encode(), headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
         try:
@@ -160,8 +170,9 @@ class Brain:
         self.zones = zones or Zones()
         self.cloud = cloud or CloudTools()
         self.sop = sop or SopIndex()
-        self.last_target: str | None = None
+        self.last_victim_target: str | None = None
         self.targets: dict[str, dict] = {}
+        self.system_state: dict | None = None
         self.events: list[dict] = []
         self.active_inquiry: dict[str, str] = {}
         # Provisional local threshold; team must freeze the evaluation value before Gate 2.
@@ -171,9 +182,10 @@ class Brain:
 
     def command(self, text: str, trace_id: str | None = None) -> dict:
         data = self.zones.read()
+        text = text.strip()
         # Safety words must bypass a slow or misleading cloud response.
-        safety_text = any(x in text for x in ("解除急停", "复位急停", "急停", "紧急停止"))
-        proposal = (self._fallback(text, data) if safety_text else
+        safety_text = any(x in text.lower() for x in ("解除急停", "复位急停", "急停", "紧急停止", "reset_estop", "estop"))
+        proposal = (self._fallback(text, data) if safety_text or not text else
                     self.cloud.choose(text, data) or self._fallback(text, data))
         action, params = proposal["action"], proposal.get("params", {})
         try:
@@ -181,8 +193,10 @@ class Brain:
                 raise ValueError("非法动作或参数")
             if action in MOTION and safety_text:
                 raise ValueError("急停及复位由安全仲裁器处理，任务大脑不能操作")
-            if action == "navigate_to" and not params and self.last_target and "刚才" in text:
-                point = self.targets.get(self.last_target, {}).get("map_xy")
+            if action in MOTION and self.system_state and self.system_state["estop_locked"]:
+                raise ValueError("系统急停已锁定，请先通过 GUI 确认复位")
+            if action == "navigate_to" and "zone_id" not in params and "goal_xy" not in params and self.last_victim_target and "刚才" in text:
+                point = self.targets.get(self.last_victim_target, {}).get("map_xy")
                 if point:
                     candidates = [(math.dist(point, [wp["x"], wp["y"]]), zone_id)
                                   for zone_id, zone in data["zones"].items()
@@ -200,17 +214,18 @@ class Brain:
             reply = ("仅供辅助参考，不作医疗诊断。" + " ".join(f"[{src}] {chunk}" for src, chunk in hits)
                      if hits else "本地没有可引用的 SOP 资料，请人工核查；不作医疗诊断。")
         elif action == "query_status":
-            reply = (f"已记录目标 {', '.join(sorted(self.targets)) or '无'}。"
-                     "区域完成状态和机器人实时状态以 M6 /system/state 为准。")
+            status = (f"当前系统状态 {self.system_state['state']}，急停锁定 {self.system_state['estop_locked']}。"
+                      if self.system_state else "尚未收到 M6 /system/state。")
+            reply = f"已记录目标 {', '.join(sorted(self.targets)) or '无'}。" + status
         return self._packet(trace_id or f"cmd-{uuid.uuid4().hex[:12]}", "commander", action,
                             params, validated, reply, citations)
 
     def _fallback(self, text: str, data: dict) -> dict:
-        if any(x in text for x in ("解除急停", "复位急停", "急停", "紧急停止")):
+        if any(x in text.lower() for x in ("解除急停", "复位急停", "急停", "紧急停止", "reset_estop", "estop")):
             return {"action": "reject", "params": {}}
         for words, action in [(('暂停', '停下'), 'pause'), (('继续', '恢复'), 'resume'),
                               (('状态', '进度'), 'query_status'), (('SOP', '处置建议', '救援指南'), 'query_sop')]:
-            if any(word in text for word in words):
+            if any(word.lower() in text.lower() for word in words):
                 return {"action": action, "params": {}}
         zones = self.zones.resolve(text, data)
         if any(word in text for word in ('巡检', '巡逻')) and zones:
@@ -220,7 +235,7 @@ class Brain:
             return {"action": "start_patrol", "params": params}
         if any(word in text for word in ('去', '前往', '导航')) and len(zones) == 1:
             return {"action": "navigate_to", "params": {"zone_id": zones[0]}}
-        if "刚才" in text and self.last_target:
+        if "刚才" in text and self.last_victim_target:
             return {"action": "navigate_to", "params": {}}
         if any(word in text for word in ('返航', '回家', '返回起点')):
             return {"action": "return_home", "params": {}}
@@ -231,7 +246,8 @@ class Brain:
         if payload["status"] == "confirmed" and payload["map_xy"] is not None:
             target = payload["target_id"]
             self.targets.setdefault(target, {}).update({"map_xy": payload["map_xy"]})
-            self.last_target = target
+            if payload["class_id"] in ("victim_marker", "victim_person"):
+                self.last_victim_target = target
 
     def handle_asr(self, payload: dict) -> dict | None:
         contract.validate("/hri/asr_text", payload)
@@ -251,7 +267,7 @@ class Brain:
         clues = [payload["text"].strip()] if good else []
         state = "responded" if good else "no_response"
         self.targets.setdefault(target, {}).update({"clues": clues, "interaction_state": state})
-        self.last_target = target
+        self.last_victim_target = target
         self.active_inquiry.pop(target, None)
         reply = f"目标{target}已记录求助线索，待人工核查" if good else f"目标{target}未检测到有效回应，待核查"
         return self._packet(payload["session_id"], "victim_sim", "update_victim_record",
@@ -261,6 +277,10 @@ class Brain:
         if not session_id or not target_id:
             raise ValueError("session_id and target_id are required")
         self.active_inquiry[target_id] = session_id
+
+    def handle_system_state(self, payload: dict) -> None:
+        contract.validate("/system/state", payload)
+        self.system_state = payload
 
     def _packet(self, trace_id: str, role: str, action: str, params: dict,
                 validated: bool, reply: str, citations: list[str]) -> dict:

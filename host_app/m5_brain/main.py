@@ -36,7 +36,7 @@ def cli(brain: Brain) -> None:
                 brain.register_inquiry(payload["session_id"], payload["target_id"])
                 print("inquiry registered")
                 continue
-            result = brain.handle_asr(payload) if payload else brain.command(line)
+            result = brain.handle_asr(payload) if payload is not None else brain.command(line)
             print(json.dumps(result, ensure_ascii=False, indent=2) if result else "ignored: non-final or stale input")
         except (ValueError, KeyError, TypeError) as error:
             print(f"input error: {error}")
@@ -45,35 +45,42 @@ def cli(brain: Brain) -> None:
 async def bridge(brain: Brain, url: str) -> None:
     try:
         from websockets.asyncio.client import connect
+        from websockets.exceptions import WebSocketException
     except ImportError as error:
         raise SystemExit("Install websockets in a Windows Python environment to use --bridge") from error
     while True:
         try:
             async with connect(url, open_timeout=5, proxy=None, compression=None) as ws:
-                for topic in ("/hri/asr_text", "/hri/victim_audio_req", "/hazard/detections"):
+                for topic in ("/hri/asr_text", "/hri/victim_audio_req", "/hazard/detections", "/system/state"):
                     await ws.send(json.dumps({"op": "subscribe", "topic": topic, "type": "std_msgs/msg/String"}))
                 for topic in ("/hri/task_cmd", "/hri/tts_text"):
                     await ws.send(json.dumps({"op": "advertise", "topic": topic, "type": "std_msgs/msg/String"}))
                 async for raw in ws:
                     try:
                         frame = json.loads(raw)
+                        if not isinstance(frame, dict):
+                            continue
                         if frame.get("op") != "publish":
                             continue
                         topic = frame.get("topic")
                         payload = json.loads(frame["msg"]["data"])
+                        if not isinstance(payload, dict):
+                            continue
                         if topic == "/hri/victim_audio_req":
                             contract.validate(topic, payload)
                             brain.register_inquiry(payload["session_id"], payload["target_id"])
                         elif topic == "/hri/asr_text":
-                            result = brain.handle_asr(payload)
-                            if result:
+                            result = await asyncio.to_thread(brain.handle_asr, payload)
+                            if result is not None:
                                 await ws.send(encode("/hri/task_cmd", result))
                                 await ws.send(encode("/hri/tts_text", tts(result)))
                         elif topic == "/hazard/detections":
                             brain.handle_detection(payload)
+                        elif topic == "/system/state":
+                            brain.handle_system_state(payload)
                     except (ValueError, KeyError, TypeError) as error:
                         print(f"Ignored invalid incoming message: {error}")
-        except (OSError, TimeoutError) as error:
+        except (OSError, TimeoutError, WebSocketException) as error:
             print(f"Bridge disconnected: {error}; retrying")
             await asyncio.sleep(2)
 
