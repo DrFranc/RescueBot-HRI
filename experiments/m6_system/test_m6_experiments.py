@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -75,8 +76,13 @@ class TestM6ExperimentScripts(unittest.TestCase):
                     optimized_metrics_path=opt_jsonl,
                 )
                 self.assertTrue(md_path.is_file())
-                self.assertTrue((out_dir / "latency_waterfall.svg").is_file())
-                self.assertTrue((out_dir / "resource_comparison.svg").is_file())
+                lat_svg = out_dir / "latency_waterfall.svg"
+                res_svg = out_dir / "resource_comparison.svg"
+                self.assertTrue(lat_svg.is_file())
+                self.assertTrue(res_svg.is_file())
+                # Strictly verify generated SVGs are well-formed XML
+                ET.fromstring(lat_svg.read_text(encoding="utf-8"))
+                ET.fromstring(res_svg.read_text(encoding="utf-8"))
                 self.assertIn("100.0%", md_path.read_text(encoding="utf-8"))
         finally:
             stub.stop()

@@ -12,7 +12,7 @@ import time
 from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Deque, Dict, List, Optional, Tuple
+from typing import Any, Callable, Deque, Dict, List, Optional, Tuple
 
 SCHEMA_VERSION = "1.0"
 
@@ -25,6 +25,8 @@ VALID_STATES = (
     "RETURNING",
     "ESTOP",
 )
+
+MOTION_STATES = ("EXPLORING", "NAVIGATING", "RETURNING")
 
 ESTOP_VOICE_KEYWORDS = (
     "急停",
@@ -59,21 +61,100 @@ def compute_forward_min_lidar_dist(
     range_max: float = 30.0,
     half_angle_deg: float = 35.0,
 ) -> Optional[float]:
-    """Compute minimum valid range within forward sector [-half_angle_deg, +half_angle_deg]."""
+    """Compute minimum valid range within forward sector [-half_angle_deg, +half_angle_deg].
+
+    In open Gazebo areas where all forward rays are +inf or > range_max, clamp to
+    range_max so reset readiness does not falsely mark an open space as unsafe.
+    """
     if not ranges:
         return None
     half_rad = math.radians(half_angle_deg)
     best: Optional[float] = None
+    saw_far_clear = False
     for idx, dist in enumerate(ranges):
-        if not isinstance(dist, (int, float)) or not math.isfinite(dist):
-            continue
-        if dist < range_min or dist > range_max:
-            continue
         angle = _wrap_angle_rad(angle_min + idx * angle_increment)
-        if -half_rad <= angle <= half_rad:
-            if best is None or dist < best:
-                best = float(dist)
-    return best
+        if not (-half_rad <= angle <= half_rad):
+            continue
+        if isinstance(dist, bool) or not isinstance(dist, (int, float)):
+            continue
+        if math.isnan(dist):
+            continue
+        if (math.isinf(dist) and dist > 0) or dist > range_max:
+            saw_far_clear = True
+            continue
+        if dist < range_min:
+            continue
+        if best is None or dist < best:
+            best = float(dist)
+    if best is not None:
+        return best
+    if saw_far_clear and math.isfinite(range_max) and range_max > 0:
+        return float(range_max)
+    return None
+
+
+class NavGoalTracker:
+    """Sequence-numbered Nav2 goal lifecycle tracker preventing stale-callback races."""
+
+    STATUS_SUCCEEDED = 4
+    STATUS_CANCELED = 5
+
+    def __init__(self) -> None:
+        self.goal_seq: int = 0
+        self.active_goal_handle: Any = None
+        self.active_goal_seq: int = 0
+
+    def begin_cancel(self) -> Any:
+        """Invalidate any in-flight goal and return active handle to cancel (if any)."""
+        self.goal_seq += 1
+        handle = self.active_goal_handle
+        self.active_goal_handle = None
+        self.active_goal_seq = 0
+        return handle
+
+    def begin_send_goal(self) -> Tuple[Any, int]:
+        """Return (previous_handle_to_cancel, new_goal_seq)."""
+        prev_handle = self.active_goal_handle
+        self.active_goal_handle = None
+        self.active_goal_seq = 0
+        self.goal_seq += 1
+        return prev_handle, self.goal_seq
+
+    def on_goal_response(
+        self,
+        seq: int,
+        goal_handle: Any,
+        accepted: bool,
+        estop_locked: bool,
+        state: str,
+    ) -> str:
+        """Evaluate send_goal_async response.
+
+        Returns:
+          - 'accepted': handle stored as active; caller should attach result callback
+          - 'cancel_stale_or_unsafe': caller MUST immediately cancel goal_handle
+          - 'rejected': current goal was rejected; caller should fall back cleanly
+          - 'ignored_stale': old goal failed/rejected after being superseded
+        """
+        if goal_handle is None or not accepted:
+            return "rejected" if seq == self.goal_seq else "ignored_stale"
+        if seq != self.goal_seq or estop_locked or state not in MOTION_STATES:
+            return "cancel_stale_or_unsafe"
+        self.active_goal_handle = goal_handle
+        self.active_goal_seq = seq
+        return "accepted"
+
+    def on_goal_result(self, seq: int, status: Optional[int]) -> str:
+        """Evaluate get_result_async completion while ignoring stale handles."""
+        if seq != self.active_goal_seq:
+            return "ignored_stale"
+        self.active_goal_handle = None
+        self.active_goal_seq = 0
+        if status == self.STATUS_SUCCEEDED:
+            return "succeeded"
+        if status == self.STATUS_CANCELED:
+            return "canceled"
+        return "failed"
 
 
 @dataclass
@@ -155,6 +236,7 @@ class ArbitratorCore:
         # Core 7-state FSM fields
         self.state: str = "IDLE"
         self.prev_state: str = "IDLE"
+        self._base_safety_level: str = "NONE"
         self.safety_level: str = "NONE"
         self.estop_locked: bool = False
         self.estop_reason: Optional[str] = None
@@ -179,7 +261,8 @@ class ArbitratorCore:
         self._last_host_hb_mono: Optional[float] = None
         self._last_scan_mono: Optional[float] = None
         self._last_odom_mono: Optional[float] = None
-        self._nav_action_available: bool = True
+        self._nav_action_available: bool = False
+        self._nav_ever_ready: bool = False
         self._client_heartbeats: Dict[str, float] = {}
 
         # Dual-object interaction tracking
@@ -216,7 +299,6 @@ class ArbitratorCore:
         candidates: List[Path] = []
         if explicit_path is not None:
             candidates.append(Path(explicit_path))
-        # Walk up from this file to locate interfaces/zones.json
         here = Path(__file__).resolve()
         for parent in here.parents:
             candidates.append(parent / "interfaces" / "zones.json")
@@ -286,6 +368,27 @@ class ArbitratorCore:
         self._seen_event_set.add(event_id)
         return True
 
+    def _clear_interaction_context(self) -> None:
+        self.active_target_id = None
+        self.active_session_id = None
+        self._interacting_deadline_mono = None
+        self._pending_target = None
+
+    def _is_l1_active(self) -> bool:
+        return (
+            self.min_lidar_dist_m is not None
+            and math.isfinite(self.min_lidar_dist_m)
+            and self.min_lidar_dist_m < self.cfg.l1_stop_dist_m
+        )
+
+    def _effective_safety_level(self) -> str:
+        """Strictly enforce L0 > L1 > L2 > L3 > NONE at every state update."""
+        if self.estop_locked or self.state == "ESTOP":
+            return "L0"
+        if self._is_l1_active():
+            return "L1"
+        return self._base_safety_level
+
     def _is_host_heartbeat_fresh(self, now_mono: float) -> bool:
         if self._last_host_hb_mono is None:
             return False
@@ -332,8 +435,11 @@ class ArbitratorCore:
             self.prev_state = self.state
             self.state = new_state
             changed = True
-        if safety_level is not None and safety_level != self.safety_level:
-            self.safety_level = safety_level
+        if safety_level is not None and safety_level not in ("L0", "L1"):
+            self._base_safety_level = safety_level
+        effective = self._effective_safety_level()
+        if effective != self.safety_level:
+            self.safety_level = effective
             changed = True
         return changed
 
@@ -343,11 +449,10 @@ class ArbitratorCore:
         self.estop_locked = True
         if not self.estop_reason or not already_locked:
             self.estop_reason = reason
-        self.active_target_id = None
-        self.active_session_id = None
-        self._interacting_deadline_mono = None
-        self._pending_target = None
+        self._clear_interaction_context()
+        self._resume_state = None
         self._nav_cmd_vel = Velocity2D(0.0, 0.0)
+        self._base_safety_level = "NONE"
         if self._transition("ESTOP", "L0"):
             out.state_changed = True
         out.nav_commands.append(NavCommand(kind="cancel", reason=f"L0:{reason}"))
@@ -390,19 +495,10 @@ class ArbitratorCore:
             range_max=range_max,
             half_angle_deg=self.cfg.l1_forward_half_angle_deg,
         )
-        if not self.estop_locked:
-            if (
-                self.min_lidar_dist_m is not None
-                and self.min_lidar_dist_m < self.cfg.l1_stop_dist_m
-            ):
-                if self.safety_level != "L1":
-                    self.safety_level = "L1"
-                    out.state_changed = True
-            elif self.safety_level == "L1":
-                self.safety_level = (
-                    "L3" if self.state in ("EXPLORING", "NAVIGATING", "RETURNING") else "NONE"
-                )
-                out.state_changed = True
+        effective = self._effective_safety_level()
+        if effective != self.safety_level:
+            self.safety_level = effective
+            out.state_changed = True
         return out
 
     def on_odom(self, linear_x: float, angular_z: float) -> StepOutput:
@@ -427,23 +523,35 @@ class ArbitratorCore:
         if self.robot_stopped != prev_stopped:
             out.state_changed = True
 
-        # If a confirmed victim target is waiting for robot stop, enter INTERACTING now
-        if self.robot_stopped and self._pending_target is not None and not self.estop_locked:
+        # Enter INTERACTING only when a pending victim target is waiting and not paused/estopped
+        if (
+            self.robot_stopped
+            and self._pending_target is not None
+            and not self.estop_locked
+            and self.state not in ("PAUSED", "INTERACTING")
+        ):
             self._enter_interacting(out)
         return out
 
     def on_nav_cmd_vel(self, linear_x: float, angular_z: float) -> None:
         self._nav_cmd_vel = Velocity2D(float(linear_x), float(angular_z))
 
-    def set_nav_action_available(self, available: bool) -> StepOutput:
+    def set_nav_action_available(self, available: bool, immediate: bool = False) -> StepOutput:
+        """Track /navigate_to_pose availability with the same startup grace as /scan & /odom."""
         out = StepOutput()
+        now_mono = self._mono()
         self._nav_action_available = bool(available)
-        if not self._nav_action_available:
+        if self._nav_action_available:
+            self._nav_ever_ready = True
+            return out
+
+        past_startup_grace = (now_mono - self._start_mono) > self.cfg.sensor_timeout_s
+        if immediate or self._nav_ever_ready or past_startup_grace:
             self._trigger_l0("node_fault", out)
         return out
 
     def on_nav_goal_succeeded(self) -> StepOutput:
-        """Called by ROS 2 node when /navigate_to_pose succeeds."""
+        """Called by ROS 2 node when active /navigate_to_pose succeeds."""
         out = StepOutput()
         if self.estop_locked or self.state in ("PAUSED", "INTERACTING"):
             return out
@@ -475,6 +583,21 @@ class ArbitratorCore:
                 out.state_changed = True
         return out
 
+    def on_nav_goal_failed(self, reason: str = "nav_goal_failed") -> StepOutput:
+        """Safely fall back to IDLE when active Nav2 goal is ABORTED or REJECTED."""
+        out = StepOutput()
+        if self.estop_locked or self.state not in MOTION_STATES:
+            return out
+        self._current_goal = None
+        self._waypoint_queue.clear()
+        self._return_after_patrol = False
+        self.active_task_id = None
+        self._resume_state = None
+        out.rejected_reason = reason
+        if self._transition("IDLE", "NONE"):
+            out.state_changed = True
+        return out
+
     def on_heartbeat(self, payload: dict) -> StepOutput:
         out = StepOutput()
         client_id = payload.get("client_id")
@@ -493,7 +616,7 @@ class ArbitratorCore:
         return out
 
     def tick_watchdogs(self) -> StepOutput:
-        """Periodic monotonic watchdog check (call at >= 5 Hz)."""
+        """Periodic monotonic watchdog check (call at >= 5 Hz on STEADY_TIME)."""
         out = StepOutput()
         now_mono = self._mono()
 
@@ -507,7 +630,7 @@ class ArbitratorCore:
             self._trigger_l0("heartbeat_timeout", out)
             return out
 
-        # 2. L0 critical node fault watchdog (/scan, /odom > 1000 ms, or Nav2 unavailable)
+        # 2. L0 critical node fault watchdog (/scan, /odom > 1000 ms, or Nav2 unavailable past startup grace)
         scan_elapsed = (
             (now_mono - self._last_scan_mono)
             if self._last_scan_mono is not None
@@ -518,8 +641,11 @@ class ArbitratorCore:
             if self._last_odom_mono is not None
             else (now_mono - self._start_mono)
         )
+        nav_fault = (not self._nav_action_available) and (
+            self._nav_ever_ready or (now_mono - self._start_mono) > self.cfg.sensor_timeout_s
+        )
         if (
-            not self._nav_action_available
+            nav_fault
             or scan_elapsed > self.cfg.sensor_timeout_s
             or odom_elapsed > self.cfg.sensor_timeout_s
         ):
@@ -557,11 +683,7 @@ class ArbitratorCore:
         wz = self._nav_cmd_vel.angular_z
 
         # L1: forward obstacle < 0.25 m -> clamp positive linear.x to 0.0
-        if (
-            self.min_lidar_dist_m is not None
-            and self.min_lidar_dist_m < self.cfg.l1_stop_dist_m
-            and vx > 0.0
-        ):
+        if self._is_l1_active() and vx > 0.0:
             vx = 0.0
 
         return Velocity2D(linear_x=vx, angular_z=wz)
@@ -596,7 +718,6 @@ class ArbitratorCore:
         elif gesture == "Thumb_Down":
             self._handle_return_home(out, level="L2")
         elif gesture in ("Thumb_Up", "None"):
-            # Lightweight confirm / no-op when no pending confirmation context
             pass
         else:
             out.rejected_reason = "unknown_gesture"
@@ -605,9 +726,6 @@ class ArbitratorCore:
     def on_asr_text(self, payload: dict) -> StepOutput:
         """Handle /hri/asr_text: ONLY commander final emergency-stop shortcut."""
         out = StepOutput()
-        # Hard safety rules (CONTRACT.md §4.3):
-        # 1. is_final=false NEVER triggers control
-        # 2. source_role="victim_sim" NEVER triggers control
         if payload.get("source_role") != "commander":
             return out
         if payload.get("is_final") is not True:
@@ -623,7 +741,10 @@ class ArbitratorCore:
     def on_detection(self, payload: dict) -> StepOutput:
         """Handle /hazard/detections from M2 to trigger dual-object INTERACTING."""
         out = StepOutput()
-        if self.estop_locked:
+        # L3 visual detection must NEVER preempt L0 ESTOP, L2 PAUSED, or an active INTERACTING session
+        if self.estop_locked or self.state in ("PAUSED", "INTERACTING"):
+            return out
+        if self.active_target_id is not None or self._pending_target is not None:
             return out
         if payload.get("status") != "confirmed":
             return out
@@ -636,10 +757,6 @@ class ArbitratorCore:
         target_id = str(payload.get("target_id", ""))
         if not target_id or target_id in self._visited_targets:
             return out
-        if self.active_target_id == target_id:
-            return out
-        if self._pending_target is not None and self._pending_target.target_id == target_id:
-            return out
 
         map_xy = payload.get("map_xy")
         if not isinstance(map_xy, list) or len(map_xy) != 2:
@@ -650,8 +767,7 @@ class ArbitratorCore:
             victim_audio_id=str(victim_audio_id),
             map_xy=(float(map_xy[0]), float(map_xy[1])),
         )
-        # Remember current motion state so we can resume after INTERACTING
-        if self.state in ("EXPLORING", "NAVIGATING", "RETURNING"):
+        if self.state in MOTION_STATES:
             self._resume_state = self.state
             out.nav_commands.append(NavCommand(kind="cancel", reason=f"stop_for_victim:{target_id}"))
 
@@ -660,7 +776,7 @@ class ArbitratorCore:
         return out
 
     def _enter_interacting(self, out: StepOutput) -> None:
-        if self._pending_target is None or self.estop_locked:
+        if self._pending_target is None or self.estop_locked or self.state in ("PAUSED", "INTERACTING"):
             return
         target = self._pending_target
         self._pending_target = None
@@ -693,11 +809,9 @@ class ArbitratorCore:
     def _exit_interacting(self, out: StepOutput, reason: str) -> None:
         if self.active_target_id:
             self._visited_targets.add(self.active_target_id)
-        self.active_target_id = None
-        self.active_session_id = None
-        self._interacting_deadline_mono = None
+        self._clear_interaction_context()
 
-        if self._resume_state in ("NAVIGATING", "EXPLORING", "RETURNING") and self._current_goal:
+        if self._resume_state in MOTION_STATES and self._current_goal:
             resume = self._resume_state
             self._resume_state = None
             goal = self._current_goal
@@ -789,6 +903,8 @@ class ArbitratorCore:
             if goal is None:
                 out.rejected_reason = "invalid_or_out_of_bounds_goal"
                 return out
+            self._clear_interaction_context()
+            self._resume_state = None
             self.active_task_id = task_id or self.active_task_id
             self._waypoint_queue.clear()
             self._return_after_patrol = False
@@ -803,6 +919,8 @@ class ArbitratorCore:
             if not waypoints:
                 out.rejected_reason = "empty_or_invalid_patrol_zones"
                 return out
+            self._clear_interaction_context()
+            self._resume_state = None
             self.active_task_id = task_id or self.active_task_id
             self._waypoint_queue = deque(waypoints[1:])
             self._return_after_patrol = bool(params.get("return_after", False))
@@ -851,8 +969,8 @@ class ArbitratorCore:
             self.estop_locked = False
             self.estop_reason = None
             self.active_task_id = None
-            self.active_target_id = None
-            self.active_session_id = None
+            self._clear_interaction_context()
+            self._resume_state = None
             self._current_goal = None
             self._waypoint_queue.clear()
             if self._transition("IDLE", "NONE"):
@@ -860,7 +978,6 @@ class ArbitratorCore:
             return out
 
         if cmd == "confirm_target":
-            # Target confirmation is allowed even while paused/idle; never unlocks ESTOP
             return out
 
         # All remaining commands require ESTOP unlocked
@@ -880,6 +997,8 @@ class ArbitratorCore:
             if not waypoints:
                 out.rejected_reason = "no_patrol_waypoints"
                 return out
+            self._clear_interaction_context()
+            self._resume_state = None
             self.active_task_id = event_id or f"gui-patrol-{self._time_ms()}"
             self._waypoint_queue = deque(waypoints[1:])
             self._return_after_patrol = bool(params.get("return_after", True))
@@ -900,6 +1019,8 @@ class ArbitratorCore:
             if goal is None:
                 out.rejected_reason = "invalid_or_out_of_bounds_goal"
                 return out
+            self._clear_interaction_context()
+            self._resume_state = None
             self.active_task_id = event_id or f"gui-nav-{self._time_ms()}"
             self._waypoint_queue.clear()
             self._return_after_patrol = False
@@ -917,7 +1038,12 @@ class ArbitratorCore:
     # Motion helpers
     # ------------------------------------------------------------------
     def _handle_pause(self, out: StepOutput, level: str) -> None:
-        if self.state in ("EXPLORING", "NAVIGATING", "RETURNING"):
+        self._pending_target = None
+        if self.state == "INTERACTING":
+            self._clear_interaction_context()
+            if self._transition("PAUSED", level):
+                out.state_changed = True
+        elif self.state in MOTION_STATES:
             self._resume_state = self.state
             if self._transition("PAUSED", level):
                 out.state_changed = True
@@ -932,7 +1058,7 @@ class ArbitratorCore:
             return
         target_state = self._resume_state or "IDLE"
         self._resume_state = None
-        if target_state in ("EXPLORING", "NAVIGATING", "RETURNING") and self._current_goal:
+        if target_state in MOTION_STATES and self._current_goal:
             goal = self._current_goal
             if self._transition(target_state, level):
                 out.state_changed = True
@@ -944,6 +1070,8 @@ class ArbitratorCore:
                 out.state_changed = True
 
     def _handle_return_home(self, out: StepOutput, level: str) -> None:
+        self._clear_interaction_context()
+        self._resume_state = None
         home = self.get_home_pose()
         self._waypoint_queue.clear()
         self._return_after_patrol = False

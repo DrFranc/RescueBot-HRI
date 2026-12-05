@@ -7,6 +7,7 @@ during Gate 2 / W15 runs on the RTX 5060 demonstration machine.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import statistics
 from pathlib import Path
@@ -61,7 +62,7 @@ def render_bar_chart_svg(
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        f'<text x="{width/2:.1f}" y="28" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" font-weight="bold" fill="#111827">{title}</text>',
+        f'<text x="{width/2:.1f}" y="28" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" font-weight="bold" fill="#111827">{html.escape(title, quote=False)}</text>',
         f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{pad_t+plot_h}" stroke="#475569" stroke-width="1.5"/>',
         f'<line x1="{pad_l}" y1="{pad_t+plot_h}" x2="{pad_l+plot_w}" y2="{pad_t+plot_h}" stroke="#475569" stroke-width="1.5"/>',
     ]
@@ -81,6 +82,7 @@ def render_bar_chart_svg(
     n = max(1, len(bars))
     slot = plot_w / n
     bar_w = min(72.0, slot * 0.56)
+    esc_unit = html.escape(unit, quote=False)
     for idx, (label, val, color) in enumerate(bars):
         cx = pad_l + slot * (idx + 0.5)
         bh = (val / max_val) * plot_h
@@ -89,10 +91,10 @@ def render_bar_chart_svg(
             f'<rect x="{cx - bar_w/2:.1f}" y="{y:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="4" fill="{color}"/>'
         )
         lines.append(
-            f'<text x="{cx:.1f}" y="{y-6:.1f}" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">{val:.1f} {unit}</text>'
+            f'<text x="{cx:.1f}" y="{y-6:.1f}" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#0f172a">{val:.1f} {esc_unit}</text>'
         )
         lines.append(
-            f'<text x="{cx:.1f}" y="{pad_t+plot_h+20:.1f}" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#334155">{label}</text>'
+            f'<text x="{cx:.1f}" y="{pad_t+plot_h+20:.1f}" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#334155">{html.escape(label, quote=False)}</text>'
         )
 
     if threshold is not None:
@@ -102,7 +104,7 @@ def render_bar_chart_svg(
             f'<line x1="{pad_l}" y1="{ty:.1f}" x2="{pad_l+plot_w}" y2="{ty:.1f}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,4"/>'
         )
         lines.append(
-            f'<text x="{pad_l+plot_w-4}" y="{ty-6:.1f}" text-anchor="end" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#dc2626">{t_label}</text>'
+            f'<text x="{pad_l+plot_w-4}" y="{ty-6:.1f}" text-anchor="end" font-family="Segoe UI, Arial" font-size="11" font-weight="bold" fill="#dc2626">{html.escape(t_label, quote=False)}</text>'
         )
 
     lines.append("</svg>")

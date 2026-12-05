@@ -112,6 +112,32 @@ class TestM6GuiContracts(unittest.TestCase):
         self.assertEqual(ledger.entries["V01"].interaction_state, "responded")
         self.assertEqual(ledger.entries["V01"].clues, ["听到呼救回应", "请求协助"])
 
+        # Transient needs_review(map_xy=None) MUST NOT wipe out an already confirmed coordinate
+        ledger.apply_detection(
+            {
+                "schema_version": "1.0",
+                "event_id": "det-2",
+                "target_id": "V01",
+                "class_id": "victim_marker",
+                "status": "needs_review",
+                "review_reason": "invalid_depth",
+                "map_xy": None,
+                "score": 0.45,
+                "pose_cue": "unknown",
+                "evidence_path": "C:/rescuebot_assets/evidence/V01.jpg",
+                "victim_audio_id": "V01",
+                "interaction_state": "unvisited",
+                "ts_ms": 1764912007000,
+            }
+        )
+        self.assertEqual(ledger.entries["V01"].status, "confirmed")
+        self.assertEqual(ledger.entries["V01"].map_xy, [3.85, 0.8])
+        self.assertEqual(ledger.entries["V01"].interaction_state, "responded")
+
+    def test_publish_json_includes_rosbridge_type_field(self) -> None:
+        src = (GUI_DIR / "bridge_client.py").read_text(encoding="utf-8")
+        self.assertIn('"type": "std_msgs/msg/String"', src)
+
 
 class TestRosbridgeLoopback(unittest.TestCase):
     def _wait_for_state(self, client: RosbridgeClient, predicate, timeout_s: float = 3.0) -> dict:

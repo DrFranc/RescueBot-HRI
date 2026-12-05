@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -12,12 +13,20 @@ from geometry_msgs.msg import PoseStamped, Twist
 from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import Odometry
 from rclpy.action import ActionClient
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
 
-from .arbitrator_core import ArbitratorConfig, ArbitratorCore, NavCommand, StepOutput, compact_json
+from .arbitrator_core import (
+    ArbitratorConfig,
+    ArbitratorCore,
+    NavCommand,
+    NavGoalTracker,
+    StepOutput,
+    compact_json,
+)
 
 
 def _read_wsl_ram_mb() -> Optional[float]:
@@ -60,6 +69,12 @@ class M6ArbitratorNode(Node):
             zones_path=Path(zones_param) if zones_param else None,
         )
         self.core = ArbitratorCore(config=cfg)
+        self._goal_tracker = NavGoalTracker()
+
+        # STEADY_TIME clock for safety watchdogs, /cmd_vel_safe, and metrics (CONTRACT.md §2.3)
+        self._steady_clock = Clock(clock_type=ClockType.STEADY_TIME)
+        self._prev_sim_ns: Optional[int] = None
+        self._prev_rtf_mono: Optional[float] = None
 
         reliable_qos = QoSProfile(depth=10, reliability=ReliabilityPolicy.RELIABLE)
 
@@ -85,16 +100,15 @@ class M6ArbitratorNode(Node):
 
         # Nav2 /navigate_to_pose Action Client
         self._nav_client = ActionClient(self, NavigateToPose, "/navigate_to_pose")
-        self._active_goal_handle = None
 
-        # Periodic timers
+        # Periodic timers explicitly bound to STEADY_TIME (immune to Gazebo /clock pause)
         cmd_vel_hz = max(20.0, min(50.0, float(self.get_parameter("cmd_vel_hz").value)))
-        self.create_timer(1.0 / cmd_vel_hz, self._publish_safe_cmd_vel)
-        self.create_timer(0.2, self._on_state_and_watchdog_timer)  # 5 Hz
-        self.create_timer(1.0, self._on_metrics_timer)  # 1 Hz
+        self.create_timer(1.0 / cmd_vel_hz, self._publish_safe_cmd_vel, clock=self._steady_clock)
+        self.create_timer(0.2, self._on_state_and_watchdog_timer, clock=self._steady_clock)  # 5 Hz
+        self.create_timer(1.0, self._on_metrics_timer, clock=self._steady_clock)  # 1 Hz
 
         self.get_logger().info(
-            "m6_arbitrator started (7-state FSM + L0-L3 interlock, sole /cmd_vel_safe publisher)"
+            "m6_arbitrator started (STEADY_TIME watchdogs, 7-state FSM + L0-L3 interlock, sole /cmd_vel_safe publisher)"
         )
 
     # ------------------------------------------------------------------
@@ -108,6 +122,14 @@ class M6ArbitratorNode(Node):
         except ValueError as exc:
             self.get_logger().warning(f"Invalid JSON on {topic}: {exc}")
         return None
+
+    def _cancel_handle(self, handle) -> None:
+        if handle is None:
+            return
+        try:
+            handle.cancel_goal_async()
+        except Exception as exc:  # pragma: no cover
+            self.get_logger().warning(f"Failed to cancel Nav2 goal: {exc}")
 
     def _apply_step(self, out: StepOutput) -> None:
         for nav_cmd in out.nav_commands:
@@ -125,22 +147,23 @@ class M6ArbitratorNode(Node):
 
     def _execute_nav_command(self, cmd: NavCommand) -> None:
         if cmd.kind == "cancel":
-            if self._active_goal_handle is not None:
-                try:
-                    self._active_goal_handle.cancel_goal_async()
-                except Exception as exc:  # pragma: no cover
-                    self.get_logger().warning(f"Failed to cancel Nav2 goal: {exc}")
-                self._active_goal_handle = None
+            handle = self._goal_tracker.begin_cancel()
+            self._cancel_handle(handle)
             return
 
         if cmd.kind == "send_goal":
             if not self._nav_client.server_is_ready():
-                out = self.core.set_nav_action_available(False)
+                out = self.core.set_nav_action_available(False, immediate=True)
                 self._apply_step(out)
                 return
+
+            prev_handle, goal_seq = self._goal_tracker.begin_send_goal()
+            self._cancel_handle(prev_handle)
+
             goal_msg = NavigateToPose.Goal()
             pose = PoseStamped()
             pose.header.frame_id = self.core.zones_data.get("map_frame", "map")
+            # Keep NavigateToPose stamp on ROS sim clock (/clock)
             pose.header.stamp = self.get_clock().now().to_msg()
             pose.pose.position.x = float(cmd.x)
             pose.pose.position.y = float(cmd.y)
@@ -149,31 +172,55 @@ class M6ArbitratorNode(Node):
             goal_msg.pose = pose
 
             send_future = self._nav_client.send_goal_async(goal_msg)
-            send_future.add_done_callback(self._on_goal_response)
+            send_future.add_done_callback(
+                lambda fut, seq=goal_seq: self._on_goal_response(fut, seq)
+            )
 
-    def _on_goal_response(self, future) -> None:
+    def _on_goal_response(self, future, seq: int) -> None:
         try:
             goal_handle = future.result()
         except Exception as exc:  # pragma: no cover
             self.get_logger().error(f"Nav2 send_goal exception: {exc}")
-            return
-        if not goal_handle or not goal_handle.accepted:
-            self.get_logger().warning("Nav2 goal rejected")
-            return
-        self._active_goal_handle = goal_handle
-        result_future = goal_handle.get_result_async()
-        result_future.add_done_callback(self._on_goal_result)
+            goal_handle = None
 
-    def _on_goal_result(self, future) -> None:
-        self._active_goal_handle = None
+        accepted = bool(goal_handle is not None and goal_handle.accepted)
+        decision = self._goal_tracker.on_goal_response(
+            seq=seq,
+            goal_handle=goal_handle,
+            accepted=accepted,
+            estop_locked=self.core.estop_locked,
+            state=self.core.state,
+        )
+        if decision == "cancel_stale_or_unsafe":
+            self.get_logger().info(f"Canceling stale/unsafe Nav2 goal seq={seq}")
+            self._cancel_handle(goal_handle)
+            return
+        if decision == "rejected":
+            self.get_logger().warning(f"Nav2 goal seq={seq} rejected; falling back to IDLE")
+            self._apply_step(self.core.on_nav_goal_failed("nav2_goal_rejected"))
+            return
+        if decision == "accepted":
+            result_future = goal_handle.get_result_async()
+            result_future.add_done_callback(
+                lambda fut, s=seq: self._on_goal_result(fut, s)
+            )
+
+    def _on_goal_result(self, future, seq: int) -> None:
         try:
             result = future.result()
+            status = getattr(result, "status", None)
         except Exception as exc:  # pragma: no cover
             self.get_logger().warning(f"Nav2 result exception: {exc}")
+            status = None
+
+        outcome = self._goal_tracker.on_goal_result(seq=seq, status=status)
+        if outcome == "ignored_stale" or outcome == "canceled":
             return
-        # action_msgs/msg/GoalStatus.STATUS_SUCCEEDED == 4
-        if getattr(result, "status", None) == 4:
+        if outcome == "succeeded":
             self._apply_step(self.core.on_nav_goal_succeeded())
+        elif outcome == "failed":
+            self.get_logger().warning(f"Nav2 goal seq={seq} ended with status={status}; falling back to IDLE")
+            self._apply_step(self.core.on_nav_goal_failed(f"nav2_status_{status}"))
 
     def _publish_state(self) -> None:
         msg = String()
@@ -186,6 +233,21 @@ class M6ArbitratorNode(Node):
         twist.linear.x = float(vel.linear_x)
         twist.angular.z = float(vel.angular_z)
         self._cmd_vel_pub.publish(twist)
+
+    def _sample_gazebo_rtf(self) -> Optional[float]:
+        """Compute Gazebo RTF from /clock delta divided by monotonic wall-time delta."""
+        sim_ns = self.get_clock().now().nanoseconds
+        now_mono = time.monotonic()
+        rtf: Optional[float] = None
+        if self._prev_sim_ns is not None and self._prev_rtf_mono is not None:
+            dt_mono = now_mono - self._prev_rtf_mono
+            if dt_mono > 0.1 and sim_ns > 0 and self._prev_sim_ns > 0:
+                dt_sim = (sim_ns - self._prev_sim_ns) / 1e9
+                if dt_sim >= 0.0:
+                    rtf = round(dt_sim / dt_mono, 3)
+        self._prev_sim_ns = sim_ns
+        self._prev_rtf_mono = now_mono
+        return rtf
 
     # ------------------------------------------------------------------
     # ROS 2 callbacks
@@ -244,12 +306,16 @@ class M6ArbitratorNode(Node):
             self._apply_step(self.core.on_heartbeat(payload))
 
     def _on_state_and_watchdog_timer(self) -> None:
-        self.core.set_nav_action_available(self._nav_client.server_is_ready())
+        # Apply StepOutput from both availability check and watchdog tick (never drop StepOutput)
+        self._apply_step(self.core.set_nav_action_available(self._nav_client.server_is_ready()))
         self._apply_step(self.core.tick_watchdogs())
         self._publish_state()
 
     def _on_metrics_timer(self) -> None:
-        self.core.update_extra_metrics(wsl_ram_mb=_read_wsl_ram_mb())
+        self.core.update_extra_metrics(
+            gazebo_rtf=self._sample_gazebo_rtf(),
+            wsl_ram_mb=_read_wsl_ram_mb(),
+        )
         msg = String()
         msg.data = compact_json(self.core.build_metrics_payload())
         self._metrics_pub.publish(msg)

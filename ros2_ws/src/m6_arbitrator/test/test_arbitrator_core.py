@@ -17,6 +17,7 @@ from interfaces.validate_contract import validate  # noqa: E402
 from m6_arbitrator.arbitrator_core import (  # noqa: E402
     ArbitratorConfig,
     ArbitratorCore,
+    NavGoalTracker,
     SCHEMA_VERSION,
 )
 
@@ -476,6 +477,247 @@ class TestArbitratorCore(unittest.TestCase):
         self.assertEqual(self.core.state, "IDLE")
         self.assertIsNone(self.core.active_target_id)
         self._assert_state_and_metrics_valid()
+
+    def test_nav_goal_tracker_races_and_aborted_fallback(self) -> None:
+        tracker = NavGoalTracker()
+
+        # Goal #1 accepted
+        prev, seq1 = tracker.begin_send_goal()
+        self.assertIsNone(prev)
+        h1 = object()
+        self.assertEqual(
+            tracker.on_goal_response(seq1, h1, True, estop_locked=False, state="NAVIGATING"),
+            "accepted",
+        )
+        self.assertIs(tracker.active_goal_handle, h1)
+
+        # L2 preempts with Goal #2 -> returns h1 to cancel; old CANCELED callback MUST NOT clear h2
+        prev, seq2 = tracker.begin_send_goal()
+        self.assertIs(prev, h1)
+        h2 = object()
+        self.assertEqual(
+            tracker.on_goal_response(seq2, h2, True, estop_locked=False, state="RETURNING"),
+            "accepted",
+        )
+        self.assertEqual(tracker.on_goal_result(seq1, NavGoalTracker.STATUS_CANCELED), "ignored_stale")
+        self.assertIs(tracker.active_goal_handle, h2)
+
+        # In-flight Goal #3 when L0 ESTOP fires before goal_response -> MUST cancel immediately
+        prev, seq3 = tracker.begin_send_goal()
+        self.assertIs(prev, h2)
+        self.assertIsNone(tracker.begin_cancel())  # ESTOP cancels in-flight seq3
+        h3 = object()
+        self.assertEqual(
+            tracker.on_goal_response(seq3, h3, True, estop_locked=True, state="ESTOP"),
+            "cancel_stale_or_unsafe",
+        )
+        self.assertIsNone(tracker.active_goal_handle)
+
+        # Active goal ABORTED -> tracker reports 'failed' and ArbitratorCore falls back to IDLE
+        self.core.on_gui_cmd(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event_id": "gui-nav-abort",
+                "cmd": "navigate_to",
+                "params": {"zone_id": "zone_A"},
+                "operator_confirm": False,
+                "ts_ms": self.clock.epoch_ms,
+            }
+        )
+        self.assertEqual(self.core.state, "NAVIGATING")
+        prev, seq4 = tracker.begin_send_goal()
+        h4 = object()
+        self.assertEqual(
+            tracker.on_goal_response(seq4, h4, True, estop_locked=False, state="NAVIGATING"),
+            "accepted",
+        )
+        self.assertEqual(tracker.on_goal_result(seq4, 6), "failed")  # STATUS_ABORTED = 6
+        out = self.core.on_nav_goal_failed("nav2_status_6")
+        self.assertTrue(out.state_changed)
+        self.assertEqual(self.core.state, "IDLE")
+        self.assertIsNone(self.core.active_task_id)
+        self._assert_state_and_metrics_valid()
+
+    def test_interacting_pause_and_l2_preemption_boundaries(self) -> None:
+        # Start navigating while moving, detect V01 -> pending_target queued
+        self.core.on_gui_cmd(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event_id": "gui-nav-p1",
+                "cmd": "navigate_to",
+                "params": {"zone_id": "zone_A"},
+                "operator_confirm": False,
+                "ts_ms": self.clock.epoch_ms,
+            }
+        )
+        self.core.on_odom(0.2, 0.0)
+        det_v01 = {
+            "schema_version": SCHEMA_VERSION,
+            "event_id": "det-v01",
+            "target_id": "V01",
+            "class_id": "victim_marker",
+            "status": "confirmed",
+            "review_reason": None,
+            "map_xy": [3.5, 0.8],
+            "score": 0.94,
+            "pose_cue": "fallen",
+            "evidence_path": "C:/rescuebot_assets/evidence/V01.jpg",
+            "victim_audio_id": "V01",
+            "interaction_state": "unvisited",
+            "ts_ms": self.clock.epoch_ms,
+        }
+        self.core.on_detection(det_v01)
+
+        # Pause MUST clear pending_target so stopping during PAUSED does NOT enter INTERACTING
+        self.core.on_gui_cmd(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event_id": "gui-pause-1",
+                "cmd": "pause",
+                "params": {},
+                "operator_confirm": False,
+                "ts_ms": self.clock.epoch_ms,
+            }
+        )
+        self.assertEqual(self.core.state, "PAUSED")
+        self.core.on_odom(0.0, 0.0)
+        self.clock.advance(0.6)
+        self._feed_healthy_inputs(0.0, 0.0)
+        self.assertEqual(self.core.state, "PAUSED")
+
+        # Detection arriving during PAUSED MUST be ignored
+        self.core.on_detection(det_v01)
+        self.assertEqual(self.core.state, "PAUSED")
+
+        # Resume -> stopped -> detection enters INTERACTING for V01
+        self.core.on_gui_cmd(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event_id": "gui-resume-1",
+                "cmd": "resume",
+                "params": {},
+                "operator_confirm": False,
+                "ts_ms": self.clock.epoch_ms,
+            }
+        )
+        self.core.on_detection(det_v01)
+        self.assertEqual(self.core.state, "INTERACTING")
+        self.assertEqual(self.core.active_target_id, "V01")
+
+        # V02 detection arriving while INTERACTING with V01 MUST NOT overwrite V01
+        det_v02 = dict(det_v01, event_id="det-v02", target_id="V02", victim_audio_id="V02")
+        self.core.on_detection(det_v02)
+        self.assertEqual(self.core.active_target_id, "V01")
+
+        # L2 return_home preempting INTERACTING MUST clear active_target_id & session & deadline
+        self.core.on_gui_cmd(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event_id": "gui-ret-1",
+                "cmd": "return_home",
+                "params": {},
+                "operator_confirm": False,
+                "ts_ms": self.clock.epoch_ms,
+            }
+        )
+        self.assertEqual(self.core.state, "RETURNING")
+        self.assertIsNone(self.core.active_target_id)
+        self.assertIsNone(self.core.active_session_id)
+        self._assert_state_and_metrics_valid()
+
+    def test_l1_safety_level_preserved_across_l2_l3_transitions(self) -> None:
+        # Activate L1 obstacle (< 0.25 m)
+        ranges, amin, ainc = make_front_obstacle_scan(0.18)
+        self.core.on_scan(ranges, amin, ainc)
+        self.assertEqual(self.core.safety_level, "L1")
+
+        # L2 navigate_to while L1 active MUST keep safety_level == "L1"
+        self.core.on_gui_cmd(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event_id": "gui-nav-l1",
+                "cmd": "navigate_to",
+                "params": {"zone_id": "zone_A"},
+                "operator_confirm": False,
+                "ts_ms": self.clock.epoch_ms,
+            }
+        )
+        self.assertEqual(self.core.state, "NAVIGATING")
+        self.assertEqual(self.core.safety_level, "L1")
+
+        # Once obstacle clears, safety_level restores to L2
+        clear_ranges, amin, ainc = make_clear_scan(2.0)
+        self.core.on_scan(clear_ranges, amin, ainc)
+        self.assertEqual(self.core.safety_level, "L2")
+        self._assert_state_and_metrics_valid()
+
+    def test_nav_action_startup_grace_and_runtime_fault(self) -> None:
+        fresh_clock = FakeClock(mono=50.0)
+        fresh_core = ArbitratorCore(
+            config=ArbitratorConfig(zones_path=REPO_ROOT / "interfaces" / "zones.json"),
+            monotonic_fn=lambda: fresh_clock.mono,
+            time_ms_fn=lambda: fresh_clock.epoch_ms,
+        )
+        ranges, amin, ainc = make_clear_scan(2.0)
+        fresh_clock.advance(0.2)
+        fresh_core.on_scan(ranges, amin, ainc)
+        fresh_core.on_odom(0.0, 0.0)
+        fresh_core.on_heartbeat(
+            {"schema_version": SCHEMA_VERSION, "client_id": "host_bridge", "seq": 1, "ts_ms": fresh_clock.epoch_ms}
+        )
+        # At t=0.2s (within 1.0s startup grace), Nav2 not ready yet MUST NOT fault
+        out = fresh_core.set_nav_action_available(False)
+        self.assertFalse(fresh_core.estop_locked)
+        self.assertEqual(out.messages, [])
+        fresh_core.tick_watchdogs()
+        self.assertFalse(fresh_core.estop_locked)
+
+        # At t=1.2s (> 1.0s startup grace), still unavailable -> triggers L0 node_fault with TTS
+        fresh_clock.advance(1.0)
+        fresh_core.on_scan(ranges, amin, ainc)
+        fresh_core.on_odom(0.0, 0.0)
+        fresh_core.on_heartbeat(
+            {"schema_version": SCHEMA_VERSION, "client_id": "host_bridge", "seq": 2, "ts_ms": fresh_clock.epoch_ms}
+        )
+        out = fresh_core.set_nav_action_available(False)
+        self.assertTrue(fresh_core.estop_locked)
+        self.assertEqual(fresh_core.estop_reason, "node_fault")
+        self.assertTrue(any(m.topic == "/hri/tts_text" for m in out.messages))
+
+    def test_open_space_all_inf_scan_allows_estop_reset(self) -> None:
+        # Trigger GUI estop first
+        self.core.on_gui_cmd(
+            {
+                "schema_version": SCHEMA_VERSION,
+                "event_id": "gui-estop-inf",
+                "cmd": "estop",
+                "params": {},
+                "operator_confirm": False,
+                "ts_ms": self.clock.epoch_ms,
+            }
+        )
+        self.assertTrue(self.core.estop_locked)
+
+        # Open Gazebo area where every LaserScan ray is +inf
+        inf_ranges = [math.inf] * 360
+        self.core.on_scan(inf_ranges, 0.0, (2.0 * math.pi) / 360.0, range_min=0.12, range_max=3.5)
+        self.assertEqual(self.core.min_lidar_dist_m, 3.5)
+        self.assertTrue(self.core.can_reset_estop())
+        state = self._assert_state_and_metrics_valid()
+        self.assertTrue(state["can_reset_estop"])
+
+    def test_node_steady_time_and_wsl_launcher_hygiene(self) -> None:
+        node_src = (PKG_ROOT / "m6_arbitrator" / "arbitrator_node.py").read_text(encoding="utf-8")
+        self.assertIn("ClockType.STEADY_TIME", node_src)
+        self.assertEqual(node_src.count("clock=self._steady_clock"), 3)
+        self.assertIn("self._apply_step(self.core.set_nav_action_available(", node_src)
+        self.assertIn("gazebo_rtf=self._sample_gazebo_rtf()", node_src)
+
+        sh_bytes = (PKG_ROOT / "scripts" / "run_m6_wsl.sh").read_bytes()
+        self.assertNotIn(b"\r", sh_bytes, "run_m6_wsl.sh must use LF line endings for WSL2 bash")
+        sh_text = sh_bytes.decode("utf-8")
+        self.assertIn("set +u\nsource /opt/ros/humble/setup.bash\nset -u", sh_text)
+        self.assertIn("install/m6_arbitrator", sh_text)
 
 
 if __name__ == "__main__":

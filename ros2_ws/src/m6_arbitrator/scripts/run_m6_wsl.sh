@@ -11,14 +11,19 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../../../.." && pwd)"
 ROS2_WS="${REPO_ROOT}/ros2_ws"
 ZONES_PATH="${REPO_ROOT}/interfaces/zones.json"
 
+# ROS 2 setup scripts reference unset AMENT_* variables; temporarily disable nounset.
+set +u
 source /opt/ros/humble/setup.bash
+set -u
 
-if [ ! -f "${ROS2_WS}/install/setup.bash" ]; then
+if [ "${M6_SKIP_BUILD:-0}" != "1" ] || [ ! -d "${ROS2_WS}/install/m6_arbitrator" ]; then
     echo "[M6] Building m6_arbitrator package..."
     (cd "${ROS2_WS}" && colcon build --packages-select m6_arbitrator)
 fi
 
+set +u
 source "${ROS2_WS}/install/setup.bash"
+set -u
 
 echo "[M6] Launching rosbridge_websocket (127.0.0.1:9090) + m6_arbitrator (use_sim_time:=true)..."
 exec ros2 launch m6_arbitrator m6_arbitrator.launch.py \

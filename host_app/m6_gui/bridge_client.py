@@ -106,10 +106,23 @@ class DisasterLedger:
         existing = self.entries.get(target_id)
         entry = existing or LedgerEntry(target_id=target_id)
         entry.class_id = str(payload.get("class_id", entry.class_id))
-        entry.status = str(payload.get("status", entry.status))
-        entry.review_reason = payload.get("review_reason")
+        incoming_status = str(payload.get("status", entry.status))
         map_xy = payload.get("map_xy")
-        entry.map_xy = list(map_xy) if isinstance(map_xy, list) and len(map_xy) == 2 else None
+        incoming_xy = list(map_xy) if isinstance(map_xy, list) and len(map_xy) == 2 else None
+
+        # Preserve confirmed coordinates against transient needs_review(map_xy=null) glitches
+        keep_confirmed = (
+            existing is not None
+            and existing.status == "confirmed"
+            and existing.map_xy is not None
+            and incoming_status == "needs_review"
+            and incoming_xy is None
+        )
+        if not keep_confirmed:
+            entry.status = incoming_status
+            entry.review_reason = payload.get("review_reason")
+            entry.map_xy = incoming_xy
+
         entry.score = float(payload.get("score", entry.score))
         entry.pose_cue = str(payload.get("pose_cue", entry.pose_cue))
         entry.evidence_path = str(payload.get("evidence_path", entry.evidence_path))
@@ -216,6 +229,7 @@ class RosbridgeClient:
             {
                 "op": "publish",
                 "topic": topic,
+                "type": "std_msgs/msg/String",
                 "msg": {"data": compact_json(payload)},
             },
             ensure_ascii=False,
@@ -295,6 +309,7 @@ class RosbridgeClient:
                         {
                             "op": "publish",
                             "topic": "/system/heartbeat",
+                            "type": "std_msgs/msg/String",
                             "msg": {"data": compact_json(payload)},
                         },
                         ensure_ascii=False,
