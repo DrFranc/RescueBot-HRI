@@ -1,13 +1,15 @@
 """Contract and safety checks for M5's offline behavior."""
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "host_app" / "m5_brain"))
-from brain import Brain, Zones, contract  # noqa: E402
+from brain import Brain, SopIndex, Zones, contract  # noqa: E402
 
 
 class NoCloud:
@@ -25,6 +27,12 @@ class FixedCloud:
 
 class BrainSafetyTests(unittest.TestCase):
     def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        env = patch.dict(os.environ, {"RESCUEBOT_ASSETS_DIR": temp.name})
+        env.start()
+        self.addCleanup(env.stop)
+        (Path(temp.name) / "sop_kb").mkdir()
         self.brain = Brain(cloud=NoCloud())
 
     def test_offline_navigation_uses_zone_ids(self):
@@ -47,10 +55,46 @@ class BrainSafetyTests(unittest.TestCase):
 
     def test_last_target_uses_verified_waypoint(self):
         self.brain.targets["V01"] = {"map_xy": [2.6, 1.1]}
-        self.brain.last_target = "V01"
+        self.brain.last_victim_target = "V01"
         packet = self.brain.command("去刚才发现人员的位置")
         self.assertEqual(packet["params"], {"zone_id": "zone_A"})
         self.assertTrue(packet["validated"])
+
+    def test_empty_assets_directory_uses_sop_seed(self):
+        self.assertTrue(SopIndex().search("地震废墟敲击求救"))
+
+    def test_estop_blocks_motion_and_status_reports_state(self):
+        state = {"schema_version": "1.0", "state": "ESTOP", "prev_state": "NAVIGATING",
+                 "safety_level": "L0", "estop_locked": True, "estop_reason": "voice_estop",
+                 "can_reset_estop": False, "min_lidar_dist_m": 1.0,
+                 "active_task_id": None, "active_target_id": None, "robot_stopped": True, "ts_ms": 1}
+        self.brain.handle_system_state(state)
+        self.assertEqual(self.brain.command("去A区")["action"], "reject")
+        self.assertIn("ESTOP", self.brain.command("查询状态")["reply_text"])
+
+    def test_blank_and_english_estop_bypass_cloud(self):
+        self.brain.cloud = FixedCloud("navigate_to", {"zone_id": "zone_A"})
+        self.assertEqual(self.brain.command("   ")["action"], "reject")
+        self.assertEqual(self.brain.command("reset_estop")["action"], "reject")
+
+    def test_patrol_order_and_lowercase_alias(self):
+        self.assertEqual(self.brain.command("巡检b区和a区")["params"]["zones"],
+                         ["zone_B", "zone_A"])
+        self.assertEqual(self.brain.command("查看sop")["action"], "query_sop")
+
+    def test_reason_only_cloud_and_hazard_do_not_replace_victim(self):
+        self.brain.targets["V01"] = {"map_xy": [2.6, 1.1]}
+        self.brain.last_victim_target = "V01"
+        hazard = {"schema_version": "1.0", "event_id": "det-hazard-01", "target_id": "H01",
+                  "class_id": "hazard_fire", "status": "confirmed", "review_reason": None,
+                  "map_xy": [1.0, 1.0], "score": 0.9, "pose_cue": "unknown",
+                  "evidence_path": "C:/rescuebot_assets/evidence/H01.jpg", "victim_audio_id": None,
+                  "interaction_state": "unvisited", "ts_ms": 1}
+        self.brain.handle_detection(hazard)
+        self.assertEqual(self.brain.last_victim_target, "V01")
+        self.brain.cloud = FixedCloud("navigate_to", {"reason": "刚才发现人员"})
+        packet = self.brain.command("去刚才发现人员的位置")
+        self.assertEqual(packet["params"], {"zone_id": "zone_A"})
 
     def test_out_of_bounds_is_rejected_even_if_cloud_proposes_it(self):
         self.brain.cloud = FixedCloud("navigate_to", {"goal_xy": [999, 0]})
