@@ -27,12 +27,12 @@
   - `[已初步支持]` “WSL2 (Mesa D3D12 NVIDIA) + Windows 宿主机 (`rosbridge`) + 云端 LLM”三层架构满足实时性门槛；
   - `[假设]` 第 15 周叠加 M2（机载 YOLO）与流式 TTS 后，在 VAD 门控与内存治理下仍能维持 Gazebo RTF ≥ 0.7 且不发生内存换页卡顿（待 W15 联调验证）。
 - **当前最关键未知量**：
-  - **第 15 周叠加机载 YOLO（M2）、高噪流式 ASR/TTS 与云端 LLM 后的全系统内存占用与端到端语音首音延迟**。
+  - **Gate 2 叠加机载视觉（M2）、高噪流式 ASR/TTS（M4）与云端 LLM 后的全系统内存占用、Gazebo RTF 与端到端语音首音延迟**。
 - **研究／工程状态与下一步**：
-  - **当前阶段**：**阶段 4 已通过（`EXP-001` 初步支持）且完成组员 PRD 融合（V2.0 Markdown 底稿全部落盘）→ 准备生成最终 V2 `.docx` 交付件（11-26 提交、11-27 汇报）**。
-  - **下一步**：① 下一轮结合工作区 V2 Markdown 底稿与组员 `.docx` 排版生成最终 V2 `.docx` 提交文件（并补全 6 人姓名学号）；② 11-27 汇报后立即冻结契约，第 14 周并行单测+周末骨架闭环 → 第 15 周全链路联调与消融实验 → 第 16 周 12-18 验收。
+  - **当前阶段**：**M1/M2/M3/M5/M6 均已合入 `main`（`cb98c23`），且已完成主力机 Gate 1 无头全链路验收（`EXP-002` R3 全绿过闸：RTF 0.99–1.00、RAM 峰值 74%、场景 A/B/C协议链/E 闭环通过）**。
+  - **下一步**：① 合并 `fix/m1-gate1-stability`（M1 雷达 `min_range` 0.20 m 对齐）；② 补齐 `gesture_recognizer.task` 完成主力机 GUI + 真手摄像头 5 分钟现场验收与 W14 截图；③ 待 M4 合入后按 `COLLABORATION.md` 进入 Gate 2（`+M2 → +M4`）全链路联调与 W15 消融实验。
 - **相关文档索引**：
-  - 协作规范：[AGENTS.md](./AGENTS.md)
+  - 协作规范：[AGENTS.md](./AGENTS.md) | [COLLABORATION.md](./COLLABORATION.md) | [interfaces/CONTRACT.md](./interfaces/CONTRACT.md)
   - 架构决策：[DECISIONS.md](./DECISIONS.md)（`ADR-001`、`ADR-002`、`ADR-003`）
-  - 实验记录：[EXPERIMENTS.md](./EXPERIMENTS.md)（`EXP-001` 已完成，初步支持）
-  - 报告与汇报 V2 底稿：[产品设计、技术方案与研发计划报告 (V2.0)](./docs/01_产品设计_技术方案与研发计划报告.md) | [专题调研报告（选题1）](./docs/02_专题调研报告_实时性要求与算力限制.md) | [W13 方案汇报 PPT 大纲 (V2.0)](./docs/03_W13方案汇报PPT大纲.md)
+  - 实验记录：[EXPERIMENTS.md](./EXPERIMENTS.md)（`EXP-001` 基线、`EXP-002` Gate 1 无头全链路已通过）
+  - Gate 1 报告：[R1](./experiments/m1_sim_nav/gate1/GATE1_REPORT.md) | [R2](./experiments/m1_sim_nav/gate1/GATE1_REPORT_R2.md) | [R3](./experiments/m1_sim_nav/gate1/GATE1_REPORT_R3.md)

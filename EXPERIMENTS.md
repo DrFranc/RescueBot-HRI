@@ -49,3 +49,37 @@
 - **下一步行动**：
   - **决策：继续**（过阶段 4 门禁，记录 `ADR-002`）。
   - 立即将上述实测数据回填至 11-26 两份报告与 11-27 汇报 PPT；第 14 周（W14）正式开发启动时即配置 `.wslconfig` 内存上限、M3 保持 `640×480`、M4 采用 VAD 事件驱动触发并评估 ONNX Runtime 以降低 PyTorch 3.8 GiB 内存常驻。
+
+---
+
+## EXP-002（2026-12-07 执行并复盘）：主力机 Gate 1 骨架联调无头全链路验证（`M1 → +M6 → +M3协议链 → +M5`）
+- **状态**：无头自动化闭环已完成（3 轮迭代：R1 暴露故障 → R2 定位根因并修 P1-03 → R3 解除时钟冲突全绿过闸）；现场 Tkinter GUI 与真手摄像头验收待研究者实操补齐
+- **结果分类**：**初步支持**（Gate 1 无头全链路 Step 0–3 及场景 A / B / C协议链 / E 全部通过；保留 R1/R2 失败记录，不以无头手势协议链冒充真实摄像头 F1/帧率）
+- **待验证假设**：
+  1. 正式联调栈（`M1` 废墟仿真/SLAM/Nav2 + `M6` 7 态仲裁/L0–L3 互锁/`rosbridge_websocket`）在主力机 D3D12 真实环境与 RGB-D 全开条件下，能稳定维持 `/cmd_vel_safe` 唯一底盘入口、RTF ≥ 0.7、RAM ≤ 92%，并通过场景 A（建图导航与返航）、场景 B（L1 近距防撞）与场景 E（L0 急停锁定与显式复位）；
+  2. 增量接入 `M3` 手势状态机/桥接协议链与 `M5` 离线 `--bridge` 任务大脑后，跨端 JSON 契约、越界拦截、中间句忽略与 L0 锁定期拒单全部成立。
+- **竞争解释／关键干扰因素（经 R1→R2 逐一排除与核实）**：
+  - **R1 暴露 P0-01（场景 A 26.2 s 处 Gazebo 传感流停更 > 1 s 触发 `node_fault`）**：R2 切换 `llvmpipe` 软件渲染对照仍复现，并用 `strace` 跟踪 WSL2 PID 139 捕获铁证——Windows 宿主机时间较 `ntp.ubuntu.com` 快 ~2.5 s，导致 WSL2 `systemd-timesyncd` 每 32 s 调用 `clock_adjtime(CLOCK_REALTIME, ADJ_SETOFFSET)` 回拨 `-2.5 s`，致使 Gazebo 11 `World::Step()`（基于 `CLOCK_REALTIME`）休眠停步 2.5–3.6 s。在 WSL2 执行 `systemctl mask --now systemd-timesyncd` 后，40 s 静态核验与 R3 104.73 s 运行均实现 **0 次跳变**（UTC-单调偏移差 `-2.406 ~ +2.405 ms`），彻底排除显卡/RGB-D 拖垮假说。
+  - **R1 暴露 P1-03（静止起点 12/89 帧出现 `0.123–0.136 m` 近距回波误触发 L1）**：R2 核实 624 个近距波束 `r·cos(θ)` 中位数为 `0.132222 m`，吻合 `model.sdf:10` 底盘碰撞盒半宽 `0.1325 m`（原 `<range><min>0.12</min>` 小于底盘半宽）。将 `model.sdf:59` 与 `slam.yaml:13` 最小量程上调至 `0.20 m`（严格低于 L1 的 `0.25 m` 阈值）后，100 帧静止误报由 **15/100 → 0/100**、L1 误触发由 **4 次 → 0 次**，插入真实 `0.216 m` Gazebo 障碍仍正常触发 L1。
+- **代码 Commit、环境与执行命令**：
+  - **基线与分支**：基于 `main`（`cb98c238ac70a9e71af28f085c77074ce4ee5c96`），修复位于本地分支 `fix/m1-gate1-stability`（仅改 `ros2_ws/src/m1_sim_nav/models/ruins_waffle/model.sdf:59` 与 `ros2_ws/src/m1_sim_nav/config/slam.yaml:13`，只读模块 0 改动）。
+  - **环境**：Windows 11 (`10.0.26300.0`)、独立环境 `C:\rescuebot_envs\gate1_host`（Python `3.12.10`、`websockets 17.4`、`pillow 13.0.0`）；WSL2 Ubuntu 22.04.5、ROS 2 Humble、Gazebo 11.10.2、`rosbridge-server 2.0.8`、GLX `D3D12 (NVIDIA GeForce RTX 5060 Laptop GPU)`、`systemd-timesyncd` 已 `masked/inactive`。
+  - **复现命令与脚本**：见 `experiments/m1_sim_nav/gate1/GATE1_REPORT.md`、`GATE1_REPORT_R2.md`、`GATE1_REPORT_R3.md`。
+- **原始日志与报告位置**：
+  - 三轮结构化报告（入 Git）：`experiments/m1_sim_nav/gate1/GATE1_REPORT.md`（R1）、`GATE1_REPORT_R2.md`（R2）、`GATE1_REPORT_R3.md`（R3）
+  - 原始运行日志（本地存档，不入 Git）：`experiments/m1_sim_nav/gate1/run-20261207-190659-269*/`、`r2-*/`、`r3-05-full/`
+- **实际结果（R3 正式全链单次连续窗口 `99.331 s`，核自 `GATE1_REPORT_R3.md`）**：
+  1. **稳定性与资源**：WSL 原生 `/clock` / `/scan` / `/odom` 最大到达间隔 **47.893 / 119.074 / 53.720 ms**；Gazebo 原生 RTF **0.99 / 1.00 / 1.00**（496 点）、M6 `gazebo_rtf` **0.98 / 1.00 / 1.001**（99 点）；意外 `node_fault` **0 次**；Windows 物理内存峰值 **23.183 GiB（约 74%）**；RGB-D 三路一致仿真时间戳 **577 组**；Windows↔M6 报文 UTC 差中位数 **2 ms**。
+  2. **Step 1（`M1 + M6`）**：
+     - 话题隔离：`/cmd_vel_safe` 唯一发布者为 `m6_arbitrator`，仅由 Gazebo 差速底盘订阅；
+     - **场景 A**：三段补扫后 `zone_A`（6.984 s，误差 `0.136 m`）与 `return_home`（20.641 s，误差 `0.139 m`）均 `SUCCEEDED (4)`；
+     - **场景 B**：Gazebo 插入真实近障（前向最小距 `0.230 m`）→ M6 报 `NAVIGATING/L1`，将 Nav2 输入前向 `0.252 m/s` 精准截断为 **`0.000 m/s`**；
+     - **场景 E**：运动中 GUI `estop` → Windows 观测锁定 **4 ms**、首零速 **6 ms**、Nav2 Cancel **10 ms**、`/odom` 刹停 **78 ms**、M6 停稳确认 **593 ms**；锁定期间 `resume` / `navigate_to` / `reset_estop(false)` **3/3（100%）拒绝**；显式复位成功回 `IDLE`；断心跳 **1110 ms** 精准触发 `heartbeat_timeout` 并复位恢复。
+  3. **Step 2（`+ M3` 手势协议链）**：M3 单元测试 **11/11** 与 `replay.py` 通过；真实 `GestureFSM + GesturePublisher` 经 `ws://127.0.0.1:9090` 跑通 `Open_Palm`（锁 `ESTOP` 且 `Victory` 无法解锁）→ GUI 显式复位 → `Closed_Fist`（`PAUSED`）→ `Victory`（恢复位移）→ `Thumb_Down`（`RETURNING → IDLE`，误差 `0.139 m`）。
+  4. **Step 3（`+ M5 --bridge` 离线规则兜底）**：`"去东侧A区"` 真实驱动抵达 A 区（误差 `0.134 m`）；`"去(99, 99)"` 拦截拒单（车静止）；L0 锁定期 `"去B区"` 与 `"解除急停"` **2/2 拒单**且保持锁定；`is_final=false` 中间句 3 s 内 **0 输出**。
+- **结论、替代解释与局限**：
+  - **可支持结论**：Gate 1 核心骨架（`M1 + M6 + M3协议链 + M5`）在真实 D3D12 仿真与跨端桥接下已稳定闭环，安全互锁与资源余量均达标。
+  - **已知非阻塞项**：`slam.yaml`（`double 0.20`）与 `LaserScan.range_min`（`float32` `0.20000000298 m`）相差 `2.98×10⁻⁹ m`，SLAM Toolbox 启动时仍打印一条无害提示并自动采用传感器值（P2）；M6 并行冷启动若宿主机晚连 > 1 s 会进 `heartbeat_timeout`，显式复位一次即可恢复（P1）。
+  - **局限性（未覆盖项）**：尚未完成 Tkinter 四宫格 GUI 桌面目视操作与真手摄像头 M3 验收（缺失 `C:\rescuebot_assets\models\gesture_recognizer.task`）；尚未接入 M2 机载视觉标注与 M4 流式语音/双对象询问（Gate 2）。
+- **下一步行动**：
+  - 将 `fix/m1-gate1-stability` 提 PR 合入 `main`；研究者补齐 `gesture_recognizer.task` 完成 5 分钟 GUI + 真手摄像头现场验收与截图；同步催促 M4 合入后启动 Gate 2 全链路联调（`+M2 → +M4`）。
