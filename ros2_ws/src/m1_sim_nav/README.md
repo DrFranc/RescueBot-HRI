@@ -21,6 +21,8 @@ source "$build_root/install/setup.bash"
 
 **正式联调**。启动 Nav2、SLAM Toolbox、Gazebo 和位姿发布。M6 负责向底盘发布 `/cmd_vel_safe`。要打开 Gazebo 窗口可加 `gui:=true`，要打开 RViz 可加 `rviz:=true`。
 
+> **WSL2 时钟避坑（`EXP-002` 实测）**：若 WSL2 同时运行 `systemd-timesyncd` 且宿主机时间与 NTP 存在秒级偏差，每 32 s 的 `CLOCK_REALTIME` 回拨会令 Gazebo 11 `World::Step()` 休眠停步并触发 M6 `node_fault`。联调机须提前在 WSL2 执行 `systemctl mask --now systemd-timesyncd`（由宿主机统一同步时钟）。
+
 ```bash
 ros2 launch m1_sim_nav ruins.launch.py
 ```
