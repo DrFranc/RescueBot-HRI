@@ -719,6 +719,35 @@ class TestArbitratorCore(unittest.TestCase):
         self.assertIn("set +u\nsource /opt/ros/humble/setup.bash\nset -u", sh_text)
         self.assertIn("install/m6_arbitrator", sh_text)
 
+    def test_m2_vision_health_and_fps_in_metrics(self) -> None:
+        metrics0 = self.core.build_metrics_payload()
+        validate("/system/metrics", metrics0)
+        self.assertFalse(metrics0["node_health"]["m2_vision"])
+        self.assertIsNone(metrics0["m2_fps"])
+
+        det = {
+            "schema_version": SCHEMA_VERSION,
+            "event_id": "det-fps-1",
+            "target_id": "H01",
+            "class_id": "hazard_fire",
+            "status": "confirmed",
+            "review_reason": None,
+            "map_xy": [1.0, 1.0],
+            "score": 0.9,
+            "pose_cue": "unknown",
+            "evidence_path": "/mnt/c/rescuebot_assets/evidence/H01.jpg",
+            "victim_audio_id": None,
+            "interaction_state": "unvisited",
+            "ts_ms": self.clock.epoch_ms,
+        }
+        self.core.on_detection(det)
+        self.clock.advance(0.2)
+        self.core.on_detection(dict(det, event_id="det-fps-2"))
+        metrics1 = self.core.build_metrics_payload()
+        validate("/system/metrics", metrics1)
+        self.assertTrue(metrics1["node_health"]["m2_vision"])
+        self.assertAlmostEqual(metrics1["m2_fps"], 5.0, places=1)
+
 
 if __name__ == "__main__":
     unittest.main()

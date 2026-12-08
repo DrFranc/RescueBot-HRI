@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import asyncio
+import csv
 import json
+import os
 import queue
+import re
 import threading
 import time
 import uuid
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Dict, List, Optional
 
 from websockets.asyncio.client import connect
@@ -30,6 +34,84 @@ VALID_GUI_CMDS = (
 
 def compact_json(payload: dict) -> str:
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+
+_WSL_MNT_RE = re.compile(r"^/mnt/([a-zA-Z])/(.*)$")
+
+
+def resolve_evidence_path(raw_path: str, assets_dir: Optional[Path] = None) -> Optional[Path]:
+    """Resolve M2 evidence_path across WSL2 (/mnt/c/...) and Windows (C:/...) formats."""
+    text = (raw_path or "").strip()
+    if not text:
+        return None
+    m = _WSL_MNT_RE.match(text.replace("\\", "/"))
+    if m:
+        drive = m.group(1).upper()
+        rest = m.group(2)
+        return Path(f"{drive}:/{rest}")
+    p = Path(text)
+    if p.is_absolute():
+        return p
+    base = assets_dir or Path(os.getenv("RESCUEBOT_ASSETS_DIR", r"C:\rescuebot_assets"))
+    return base / p
+
+
+class MetricsLogger:
+    """Append /system/metrics samples to JSONL and/or CSV for W15 analysis."""
+
+    CSV_FIELDS = (
+        "ts_ms",
+        "gazebo_rtf",
+        "bridge_rtt_ms",
+        "host_ram_pct",
+        "host_cpu_pct",
+        "wsl_ram_mb",
+        "m2_fps",
+        "m3_fps",
+        "m3_p95_ms",
+        "m4_asr_rtf",
+        "healthy_nodes",
+        "total_nodes",
+    )
+
+    def __init__(
+        self,
+        jsonl_path: Optional[Path] = None,
+        csv_path: Optional[Path] = None,
+    ) -> None:
+        self.jsonl_path = jsonl_path
+        self.csv_path = csv_path
+        if self.jsonl_path is not None and self.csv_path is None:
+            self.csv_path = self.jsonl_path.with_suffix(".csv")
+
+    def write(self, payload: dict) -> None:
+        if self.jsonl_path is not None:
+            self.jsonl_path.parent.mkdir(parents=True, exist_ok=True)
+            with self.jsonl_path.open("a", encoding="utf-8") as fh:
+                fh.write(compact_json(payload) + "\n")
+        if self.csv_path is not None:
+            self.csv_path.parent.mkdir(parents=True, exist_ok=True)
+            need_header = not self.csv_path.exists() or self.csv_path.stat().st_size == 0
+            health = payload.get("node_health") or {}
+            row = {
+                "ts_ms": payload.get("ts_ms"),
+                "gazebo_rtf": payload.get("gazebo_rtf"),
+                "bridge_rtt_ms": payload.get("bridge_rtt_ms"),
+                "host_ram_pct": payload.get("host_ram_pct"),
+                "host_cpu_pct": payload.get("host_cpu_pct"),
+                "wsl_ram_mb": payload.get("wsl_ram_mb"),
+                "m2_fps": payload.get("m2_fps"),
+                "m3_fps": payload.get("m3_fps"),
+                "m3_p95_ms": payload.get("m3_p95_ms"),
+                "m4_asr_rtf": payload.get("m4_asr_rtf"),
+                "healthy_nodes": sum(1 for v in health.values() if v),
+                "total_nodes": len(health),
+            }
+            with self.csv_path.open("a", encoding="utf-8", newline="") as fh:
+                writer = csv.DictWriter(fh, fieldnames=self.CSV_FIELDS)
+                if need_header:
+                    writer.writeheader()
+                writer.writerow(row)
 
 
 def build_heartbeat_payload(
@@ -178,6 +260,7 @@ class RosbridgeClient:
         ("/hazard/detections", "std_msgs/msg/String", 0),
         ("/hri/asr_text", "std_msgs/msg/String", 0),
         ("/hri/task_cmd", "std_msgs/msg/String", 0),
+        ("/hri/victim_audio_req", "std_msgs/msg/String", 0),
         ("/robot_pose", "geometry_msgs/msg/PoseStamped", 100),
         ("/map", "nav_msgs/msg/OccupancyGrid", 1000),
         ("/camera/image_raw", "sensor_msgs/msg/Image", 100),
