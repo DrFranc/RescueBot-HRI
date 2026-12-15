@@ -1,0 +1,60 @@
+test_approved_two_backgrounds (test_ingest.ImportChecks.test_approved_two_backgrounds) ... FAIL
+test_energy_annotation_ignores_two_frame_click (test_ingest.ImportChecks.test_energy_annotation_ignores_two_frame_click) ... ERROR
+test_segmentation_keeps_short_pause (test_ingest.ImportChecks.test_segmentation_keeps_short_pause) ... ERROR
+test_short_tail_flag_does_not_hide_miss (test_ingest.ImportChecks.test_short_tail_flag_does_not_hide_miss) ... ERROR
+test_split_marked_only_if_endpoint_in_pause (test_ingest.ImportChecks.test_split_marked_only_if_endpoint_in_pause) ... ERROR
+
+======================================================================
+ERROR: test_energy_annotation_ignores_two_frame_click (test_ingest.ImportChecks.test_energy_annotation_ignores_two_frame_click)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_ingest.py", line 20, in test_energy_annotation_ignores_two_frame_click
+    from ingest_takes import energy_end
+ModuleNotFoundError: No module named 'ingest_takes'
+
+======================================================================
+ERROR: test_segmentation_keeps_short_pause (test_ingest.ImportChecks.test_segmentation_keeps_short_pause)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_ingest.py", line 12, in test_segmentation_keeps_short_pause
+    from ingest_takes import detect
+ModuleNotFoundError: No module named 'ingest_takes'
+
+======================================================================
+ERROR: test_short_tail_flag_does_not_hide_miss (test_ingest.ImportChecks.test_short_tail_flag_does_not_hide_miss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_ingest.py", line 27, in test_short_tail_flag_does_not_hide_miss
+    from run_vad_bench import classify
+ImportError: cannot import name 'classify' from 'run_vad_bench' (%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\run_vad_bench.py)
+
+======================================================================
+ERROR: test_split_marked_only_if_endpoint_in_pause (test_ingest.ImportChecks.test_split_marked_only_if_endpoint_in_pause)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_ingest.py", line 33, in test_split_marked_only_if_endpoint_in_pause
+    from run_vad_bench import classify
+ImportError: cannot import name 'classify' from 'run_vad_bench' (%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\run_vad_bench.py)
+
+======================================================================
+FAIL: test_approved_two_backgrounds (test_ingest.ImportChecks.test_approved_two_backgrounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_ingest.py", line 9, in test_approved_two_backgrounds
+    self.assertEqual(NOISES, ("machine", "wind"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('machine', 'wind', 'talk') != ('machine', 'wind')
+
+First tuple contains 1 additional elements.
+First extra element 2:
+'talk'
+
+- ('machine', 'wind', 'talk')
+?                   --------
+
++ ('machine', 'wind')
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.140s
+
+FAILED (failures=1, errors=4)

@@ -1,0 +1,30 @@
+{
+  "log": "R1-20261215-230933-0abe51db.jsonl",
+  "device": "扬声器 (Star Y360)",
+  "index": 13,
+  "commit": "c04713375cf6e790ad5c483abce5ca8893d5a88a",
+  "rosbridge": false,
+  "mic": false,
+  "cold_definition": "First request in process after PCM warmup",
+  "max_ms": 10551.8859,
+  "passed": 0,
+  "trials": [
+    {
+      "target": "V01",
+      "trial": 1,
+      "cold": true,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 10551.8859,
+      "passed": false
+    }
+  ]
+}

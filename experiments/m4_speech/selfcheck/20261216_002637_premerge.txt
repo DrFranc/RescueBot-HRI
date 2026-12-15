@@ -1,0 +1,481 @@
+stage=premerge interpreter=C:\rescuebot_envs\m4\Scripts\python.exe HEAD=67f1e94c452fd662024e4d5cb00c542dbb03b293
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 interfaces/validate_contract.py --self-test
+OK /hazard/detections
+OK /hri/gesture_event
+OK /hri/asr_text
+OK /hri/tts_text
+OK /hri/victim_audio_req
+OK /hri/task_cmd
+OK /hri/task_cmd
+OK /hri/gui_cmd
+OK /system/heartbeat
+OK /system/state
+OK /system/metrics
+OK zones.json
+OK 12 CONTRACT.md JSON examples (10 topics), plus zones.json on disk
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 interfaces/mock_publisher.py --topic /hri/victim_audio_req --dry-run
+OK /hri/victim_audio_req {"schema_version":"1.0","session_id":"mock-0863703a95a8484abf8a3a0c60e0adb9-victim","target_id":"V01","inquiry_text":"联调测试询问。","timeout_ms":8000,"ts_ms":1797348398379}
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 interfaces/mock_publisher.py --topic /hri/tts_text --dry-run
+OK /hri/tts_text {"schema_version":"1.0","session_id":"mock-4a4e903687d94aa8ad6934bdeae326bd-commander","target_role":"commander","text":"联调测试播报。","priority":"normal","interrupt_current":false,"cancel_only":false,"ts_ms":1797348398610}
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 -m unittest discover -s host_app/m4_speech -p test_*.py -v
+test_commander (test_core.TestCore.test_commander) ... ok
+test_estop_aborts_even_without_interrupt_flag (test_core.TestCore.test_estop_aborts_even_without_interrupt_flag) ... ok
+test_one_final_and_exact_ids (test_core.TestCore.test_one_final_and_exact_ids) ... ok
+test_queue_replace_cancel (test_core.TestCore.test_queue_replace_cancel) ... ok
+test_rejections_do_not_leak_speech (test_core.TestCore.test_rejections_do_not_leak_speech) ... ok
+test_short_prompt_and_custom_timeouts (test_core.TestCore.test_short_prompt_and_custom_timeouts) ... ok
+test_shortened_deadline (test_core.TestCore.test_shortened_deadline) ... ok
+test_model_assets_if_installed (test_environment.Environment.test_model_assets_if_installed) ... ok
+test_cancelled_request_waits_for_soundcard_close_and_tail (test_isolation.Isolation.test_cancelled_request_waits_for_soundcard_close_and_tail) ... ok
+test_new_target_only_one_response (test_isolation.Isolation.test_new_target_only_one_response) ... ok
+test_new_target_replaces_active_ignores_stale (test_isolation.Isolation.test_new_target_replaces_active_ignores_stale) ... ok
+test_ordinary_speech_still_interruptible (test_isolation.Isolation.test_ordinary_speech_still_interruptible) ... ok
+test_ptt_block_prompt_response_tail (test_isolation.Isolation.test_ptt_block_prompt_response_tail) ... ok
+test_audio_error_then_next_request (test_recovery.Recovery.test_audio_error_then_next_request) ... ok
+test_barge_preserves_inquiry_and_offers_commander (test_recovery.Recovery.test_barge_preserves_inquiry_and_offers_commander) ... ok
+test_cached_inquiry_stream_metrics (test_recovery.Recovery.test_cached_inquiry_stream_metrics) ... ok
+test_late_publish_keeps_process (test_recovery.Recovery.test_late_publish_keeps_process) ... ok
+test_reconnect_backoff_and_resubscribe (test_recovery.Recovery.test_reconnect_backoff_and_resubscribe) ... ok
+test_restart_idle_and_old_packet (test_recovery.Recovery.test_restart_idle_and_old_packet) ... ok
+test_restart_supersedes_inflight (test_recovery.Recovery.test_restart_supersedes_inflight) ... ok
+test_interruption_during_prompt (test_runtime.Runtime.test_interruption_during_prompt) ... ok
+test_mock_bridge_end_to_end (test_runtime.Runtime.test_mock_bridge_end_to_end) ... ok
+test_victim_aggregated_once_and_thresholds_separate (test_runtime.Runtime.test_victim_aggregated_once_and_thresholds_separate) ... ok
+test_energy_from_samples (test_runtime.Signals.test_energy_from_samples) ... ok
+test_no_asr_when_vad_empty (test_runtime.Signals.test_no_asr_when_vad_empty) ... ok
+test_split_and_paths (test_runtime.Signals.test_split_and_paths) ... ok
+test_trim_only_sapi_trailing_silence (test_runtime.Signals.test_trim_only_sapi_trailing_silence) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.489s
+
+OK
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 -m unittest discover -s experiments/m4_speech -p test_*.py -v
+test_balanced_order (test_abba.OrderTest.test_balanced_order) ... ok
+test_read_only_subscriptions_loopback (test_capture.Observer.test_read_only_subscriptions_loopback) ... Observer ready %USERPROFILE%\AppData\Local\Temp\tmpmqozag1w\observer.jsonl
+ok
+test_device_selection_without_hardware (test_capture.Prepare.test_device_selection_without_hardware) ... ok
+test_dont_export_speech_or_clues (test_capture.Prepare.test_dont_export_speech_or_clues) ... ok
+test_half_default_and_strict_mock (test_capture.Prepare.test_half_default_and_strict_mock) ... ok
+test_missing_rehearsal_separate_from_assets (test_capture.Prepare.test_missing_rehearsal_separate_from_assets) ... ok
+test_fixtures (test_fixtures.MockInputs.test_fixtures) ... ok
+test_delayed_transport (test_harness.Integration.test_delayed_transport) ... ok
+test_estop (test_harness.Integration.test_estop) ... ok
+test_low_snr (test_harness.Integration.test_low_snr) ... ok
+test_m6_restart (test_harness.Integration.test_m6_restart) ... ok
+test_missing (test_harness.Integration.test_missing) ... ok
+test_new_target (test_harness.Integration.test_new_target) ... ok
+test_normal (test_harness.Integration.test_normal) ... ok
+test_two_segments (test_harness.Integration.test_two_segments) ... ok
+test_warmup_text_matches_m6 (test_harness.Integration.test_warmup_text_matches_m6) ... ok
+test_approved_two_backgrounds (test_ingest.ImportChecks.test_approved_two_backgrounds) ... ok
+test_energy_annotation_ignores_two_frame_click (test_ingest.ImportChecks.test_energy_annotation_ignores_two_frame_click) ... ok
+test_segmentation_keeps_short_pause (test_ingest.ImportChecks.test_segmentation_keeps_short_pause) ... ok
+test_short_tail_flag_does_not_hide_miss (test_ingest.ImportChecks.test_short_tail_flag_does_not_hide_miss) ... ok
+test_split_marked_only_if_endpoint_in_pause (test_ingest.ImportChecks.test_split_marked_only_if_endpoint_in_pause) ... ok
+test_alignment_and_ledger_distinction (test_live_summary.LiveSummary.test_alignment_and_ledger_distinction) ... ok
+test_bad_log_not_summarized_as_success (test_live_summary.LiveSummary.test_bad_log_not_summarized_as_success) ... ok
+test_duplicate_without_anchor_stays_unmatched (test_live_summary.LiveSummary.test_duplicate_without_anchor_stays_unmatched) ... ok
+test_latest_and_incomplete (test_live_summary.LiveSummary.test_latest_and_incomplete) ... ok
+test_match_first_lock_never_wrong_reason (test_live_summary.LiveSummary.test_match_first_lock_never_wrong_reason) ... ok
+test_mixed_captures_ledger_snapshot (test_live_summary.LiveSummary.test_mixed_captures_ledger_snapshot) ... ok
+test_no_timestamp_substitution_for_publish (test_live_summary.LiveSummary.test_no_timestamp_substitution_for_publish) ... ok
+test_passive_observer_command_not_gui_write (test_live_summary.LiveSummary.test_passive_observer_command_not_gui_write) ... ok
+test_repeated_id_timestamp_resolves_observer_states (test_live_summary.LiveSummary.test_repeated_id_timestamp_resolves_observer_states) ... ok
+test_same_session_new_request_and_duplicate_final (test_live_summary.LiveSummary.test_same_session_new_request_and_duplicate_final) ... ok
+test_scoped_audio_and_reconnect (test_live_summary.LiveSummary.test_scoped_audio_and_reconnect) ... ok
+test_sessionless_lock_requires_asr_and_reason (test_live_summary.LiveSummary.test_sessionless_lock_requires_asr_and_reason) ... ok
+test_source_fingerprint_and_scope (test_live_summary.LiveSummary.test_source_fingerprint_and_scope) ... ok
+test_c_needs_no_recordings (test_playback_plan.PlaybackPlan.test_c_needs_no_recordings) ... {'case': 'delayed_transport', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': ['not_interacting'], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': 'GUI accepts valid late task even though M6 rejects it'}
+{'case': 'estop', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'ESTOP'], 'rejected_reason': [], 'final_count': 0, 'simulated_final_ms': None, 'gui_state': None, 'risk': None}
+{'case': 'low_snr', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'no_response', 'risk': None}
+{'case': 'm6_restart', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': 'M4 supersedes unsent reply. Already published messages still share IDs.'}
+{'case': 'missing', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 4500.0, 'gui_state': 'no_response', 'risk': None}
+{'case': 'new_target', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': None}
+{'case': 'normal', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': None}
+{'case': 'two_segments', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': None}
+<MagicMock name='Trace().path' id='2475385525248'>
+ok
+test_echo_waits_before_any_output_or_capture (test_playback_plan.PlaybackPlan.test_echo_waits_before_any_output_or_capture) ... ok
+test_message_only_needs_no_recordings (test_playback_plan.PlaybackPlan.test_message_only_needs_no_recordings) ... <MagicMock name='Trace().path' id='2475385525248'>
+<MagicMock name='Trace().path' id='2475383880880'>
+ok
+test_wasapi_output_at_fixed_16k (test_playback_plan.PlaybackPlan.test_wasapi_output_at_fixed_16k) ... ok
+test_incomplete_conditions_fail (test_protocols.Protocols.test_incomplete_conditions_fail) ... ok
+test_mock_power (test_protocols.Protocols.test_mock_power) ... ok
+test_paired_resampling_and_norm (test_protocols.Protocols.test_paired_resampling_and_norm) ... ok
+test_percentile_policy (test_protocols.Protocols.test_percentile_policy) ... ok
+test_recording_scripts_and_m6_alert (test_protocols.Protocols.test_recording_scripts_and_m6_alert) ... ok
+test_rehearsal_plan_and_original_default (test_r1_count.R1Count.test_rehearsal_plan_and_original_default) ... ok
+test_frozen_audio_located_by_hash (test_replay.Replay.test_frozen_audio_located_by_hash) ... ok
+test_missing_replay_preserves_contract (test_replay.Replay.test_missing_replay_preserves_contract) ... {'target': 'V01', 'trial': 1, 'cold': False, 'status': 'timeout_no_response', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'no_response', 'm5': 'no_response', 'elapsed_ms': 0.3043, 'pcm_seconds': [], 'mock_sink_elapsed_ms': 15.1, 'passed': True}
+ok
+test_selfcheck_paths_never_log_user_speech (test_replay.Replay.test_selfcheck_paths_never_log_user_speech) ... ok
+test_action_is_not_agreement (test_rescore.ScoreTests.test_action_is_not_agreement) ... ok
+test_short_utterance_not_overweighted (test_rescore.ScoreTests.test_short_utterance_not_overweighted) ... ok
+test_voice_span_only (test_rescore.ScoreTests.test_voice_span_only) ... ok
+test_reference_precedes_start (test_stream_review.StreamReview.test_reference_precedes_start) ... ok
+test_rejected_text_never_counts (test_stream_review.StreamReview.test_rejected_text_never_counts) ... ok
+test_temporal_neighbors_in_same_take (test_stream_review.StreamReview.test_temporal_neighbors_in_same_take) ... ok
+test_cutoff_is_not_miss (test_vad_v2.EndpointV2.test_cutoff_is_not_miss) ... ok
+test_extra_noise_segment_is_not_comma (test_vad_v2.EndpointV2.test_extra_noise_segment_is_not_comma) ... ok
+test_pause_and_unfinished_tail_can_coexist (test_vad_v2.EndpointV2.test_pause_and_unfinished_tail_can_coexist) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.255s
+
+OK
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 -m unittest discover -s ros2_ws/src/m6_arbitrator/test -v
+test_dual_object_interacting_entry_and_5_condition_exit (test_arbitrator_core.TestArbitratorCore.test_dual_object_interacting_entry_and_5_condition_exit) ... ok
+test_interacting_pause_and_l2_preemption_boundaries (test_arbitrator_core.TestArbitratorCore.test_interacting_pause_and_l2_preemption_boundaries) ... ok
+test_interacting_protection_timeout_exits_safely (test_arbitrator_core.TestArbitratorCore.test_interacting_protection_timeout_exits_safely) ... ok
+test_l0_heartbeat_timeout_and_non_host_bridge_isolation (test_arbitrator_core.TestArbitratorCore.test_l0_heartbeat_timeout_and_non_host_bridge_isolation) ... ok
+test_l0_open_palm_lock_blocks_task_cmd_and_requires_gui_reset (test_arbitrator_core.TestArbitratorCore.test_l0_open_palm_lock_blocks_task_cmd_and_requires_gui_reset) ... ok
+test_l0_sensor_node_fault_timeout (test_arbitrator_core.TestArbitratorCore.test_l0_sensor_node_fault_timeout) ... ok
+test_l0_voice_estop_rules (test_arbitrator_core.TestArbitratorCore.test_l0_voice_estop_rules) ... ok
+test_l1_forward_obstacle_clamps_positive_linear_x_only (test_arbitrator_core.TestArbitratorCore.test_l1_forward_obstacle_clamps_positive_linear_x_only) ... ok
+test_l1_safety_level_preserved_across_l2_l3_transitions (test_arbitrator_core.TestArbitratorCore.test_l1_safety_level_preserved_across_l2_l3_transitions) ... ok
+test_nav_action_startup_grace_and_runtime_fault (test_arbitrator_core.TestArbitratorCore.test_nav_action_startup_grace_and_runtime_fault) ... ok
+test_nav_goal_tracker_races_and_aborted_fallback (test_arbitrator_core.TestArbitratorCore.test_nav_goal_tracker_races_and_aborted_fallback) ... ok
+test_node_steady_time_and_wsl_launcher_hygiene (test_arbitrator_core.TestArbitratorCore.test_node_steady_time_and_wsl_launcher_hygiene) ... ok
+test_open_space_all_inf_scan_allows_estop_reset (test_arbitrator_core.TestArbitratorCore.test_open_space_all_inf_scan_allows_estop_reset) ... ok
+test_task_cmd_runtime_filters_unvalidated_and_expired (test_arbitrator_core.TestArbitratorCore.test_task_cmd_runtime_filters_unvalidated_and_expired) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.016s
+
+OK
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 -m unittest discover -s experiments/m5_brain -v
+test_blank_and_english_estop_bypass_cloud (test_brain.BrainSafetyTests.test_blank_and_english_estop_bypass_cloud) ... ok
+test_empty_assets_directory_uses_sop_seed (test_brain.BrainSafetyTests.test_empty_assets_directory_uses_sop_seed) ... ok
+test_estop_blocks_motion_and_status_reports_state (test_brain.BrainSafetyTests.test_estop_blocks_motion_and_status_reports_state) ... ok
+test_last_target_uses_verified_waypoint (test_brain.BrainSafetyTests.test_last_target_uses_verified_waypoint) ... ok
+test_nonfinal_and_no_response (test_brain.BrainSafetyTests.test_nonfinal_and_no_response) ... ok
+test_offline_navigation_uses_zone_ids (test_brain.BrainSafetyTests.test_offline_navigation_uses_zone_ids) ... ok
+test_out_of_bounds_is_rejected_even_if_cloud_proposes_it (test_brain.BrainSafetyTests.test_out_of_bounds_is_rejected_even_if_cloud_proposes_it) ... ok
+test_patrol_order_and_lowercase_alias (test_brain.BrainSafetyTests.test_patrol_order_and_lowercase_alias) ... ok
+test_patrol_with_return_clause (test_brain.BrainSafetyTests.test_patrol_with_return_clause) ... ok
+test_reason_only_cloud_and_hazard_do_not_replace_victim (test_brain.BrainSafetyTests.test_reason_only_cloud_and_hazard_do_not_replace_victim) ... ok
+test_sop_reply_cites_public_source (test_brain.BrainSafetyTests.test_sop_reply_cites_public_source) ... ok
+test_victim_cannot_trigger_motion_and_stale_session_is_ignored (test_brain.BrainSafetyTests.test_victim_cannot_trigger_motion_and_stale_session_is_ignored) ... ok
+test_zones_are_reloaded_after_m1_update (test_brain.BrainSafetyTests.test_zones_are_reloaded_after_m1_update) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.058s
+
+OK
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 experiments/m4_speech/harness/scenarios.py
+{'case': 'normal', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': None}
+{'case': 'missing', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 4500.0, 'gui_state': 'no_response', 'risk': None}
+{'case': 'low_snr', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'no_response', 'risk': None}
+{'case': 'delayed_transport', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': ['not_interacting'], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': 'GUI accepts valid late task even though M6 rejects it'}
+{'case': 'two_segments', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': None}
+{'case': 'estop', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'ESTOP'], 'rejected_reason': [], 'final_count': 0, 'simulated_final_ms': None, 'gui_state': None, 'risk': None}
+{'case': 'm6_restart', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': 'M4 supersedes unsent reply. Already published messages still share IDs.'}
+{'case': 'new_target', 'mock': True, 'm6': ['IDLE', 'INTERACTING', 'IDLE', 'INTERACTING', 'IDLE'], 'rejected_reason': [], 'final_count': 1, 'simulated_final_ms': 5800.0, 'gui_state': 'responded', 'risk': None}
+%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\selfcheck\offline-20261216-002644-6d811475.jsonl
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 experiments/m4_speech/preflight.py
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:26:52,122 [INFO] download models from model hub: ms
+2026-12-16 00:26:52,133 [WARNING] trust_remote_code: False
+2026-12-16 00:26:52,143 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:26:52,144 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:26:52,155 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:26:52,155 [INFO] excludes: None
+2026-12-16 00:26:52,156 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:26:52,157 [INFO] download models from model hub: ms
+2026-12-16 00:26:52,174 [WARNING] trust_remote_code: False
+2026-12-16 00:26:52,845 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:26:52,848 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:26:53,323 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:26:53,323 [INFO] excludes: None
+2026-12-16 00:26:53,384 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+C:\rescuebot_assets\m4_logs\preflight-20261216-002645-de5144da.jsonl
+{'name': 'V01.wav', 'sha256': 'a22b297544c358a140911fc6ca2c6b219148b105e9a0d9545494cbdeba9ec013', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 2.98, 'peak_dbfs': -3.53, 'intervals_ms': [[300, 2960]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 8994.375, 'result': 'PASS', 'reasons': []}
+{'name': 'V02.wav', 'sha256': 'c5ea991e46c0697db25c733a842dd4a4fb3845f2151cee9af6e43056f66fb6b8', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 3.82, 'peak_dbfs': -2.83, 'intervals_ms': [[300, 3800]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 9834.375, 'result': 'PASS', 'reasons': []}
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 experiments/m4_speech/harness/check_victims.py
+C:\rescuebot_assets\m4_logs\victim-check-20261216-002655-7b97d051.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:27:01,376 [INFO] download models from model hub: ms
+2026-12-16 00:27:01,387 [WARNING] trust_remote_code: False
+2026-12-16 00:27:01,398 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:27:01,399 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:27:01,409 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:27:01,409 [INFO] excludes: None
+2026-12-16 00:27:01,410 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:27:01,411 [INFO] download models from model hub: ms
+2026-12-16 00:27:01,428 [WARNING] trust_remote_code: False
+2026-12-16 00:27:02,502 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:27:02,507 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:27:03,274 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:27:03,274 [INFO] excludes: None
+2026-12-16 00:27:03,351 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+{'target': 'V01', 'trial': 1, 'cold': True, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 8206.4196, 'pcm_seconds': [5.214375, 2.98], 'mock_sink_elapsed_ms': 8221.7, 'passed': True}
+{'target': 'V02', 'trial': 1, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 9048.8261, 'pcm_seconds': [5.214375, 3.82], 'mock_sink_elapsed_ms': 9056.4, 'passed': True}
+exit=0
+
+$ "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\native\powershell\pwsh.EXE" -NoProfile -File %USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\rehearse_offline.ps1 -Python C:\rescuebot_envs\m4\Scripts\python.exe
+C:\rescuebot_assets\m4_logs\rehearsal-20261216-002723-a2d920fc.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:27:28,316 [INFO] download models from model hub: ms
+2026-12-16 00:27:28,324 [WARNING] trust_remote_code: False
+2026-12-16 00:27:28,331 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:27:28,331 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:27:28,338 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:27:28,338 [INFO] excludes: None
+2026-12-16 00:27:28,339 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:27:28,340 [INFO] download models from model hub: ms
+2026-12-16 00:27:28,353 [WARNING] trust_remote_code: False
+2026-12-16 00:27:29,073 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:27:29,078 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:27:29,850 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:27:29,850 [INFO] excludes: None
+2026-12-16 00:27:29,926 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+{'name': 'V01.wav', 'sha256': 'a22b297544c358a140911fc6ca2c6b219148b105e9a0d9545494cbdeba9ec013', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 2.98, 'peak_dbfs': -3.53, 'intervals_ms': [[300, 2960]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 8994.375, 'result': 'PASS', 'reasons': []}
+{'name': 'V02.wav', 'sha256': 'c5ea991e46c0697db25c733a842dd4a4fb3845f2151cee9af6e43056f66fb6b8', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 3.82, 'peak_dbfs': -2.83, 'intervals_ms': [[300, 3800]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 9834.375, 'result': 'PASS', 'reasons': []}
+{'target': 'V01', 'trial': 1, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 8203.1112, 'pcm_seconds': [5.214375, 2.98], 'mock_sink_elapsed_ms': 8221.7, 'passed': True}
+normal  audio_status=ok  8203.1 ms  M6=IDLE -> INTERACTING -> IDLE  GUI=responded  M5=responded  pass=True
+{'target': 'V01', 'trial': 1, 'cold': False, 'status': 'low_snr_rejected', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'no_response', 'm5': 'no_response', 'elapsed_ms': 8206.2499, 'pcm_seconds': [5.214375, 2.98], 'mock_sink_elapsed_ms': 8224.3, 'passed': True}
+lowsnr  audio_status=low_snr_rejected  8206.2 ms  M6=IDLE -> INTERACTING -> IDLE  GUI=no_response  M5=no_response  pass=True
+{'target': 'V01', 'trial': 1, 'cold': False, 'status': 'timeout_no_response', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'no_response', 'm5': 'no_response', 'elapsed_ms': 5221.4352, 'pcm_seconds': [5.214375], 'mock_sink_elapsed_ms': 5222.0, 'passed': True}
+missing  audio_status=timeout_no_response  5221.4 ms  M6=IDLE -> INTERACTING -> IDLE  GUI=no_response  M5=no_response  pass=True
+Offline rehearsal (mock playback), wall time 30.57 s
+exit=0
+
+$ git status
+On branch feat/m4-speech
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   experiments/m4_speech/selfcheck/20261215_230118_S0.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	experiments/m4_speech/REVIEW.md
+	experiments/m4_speech/selfcheck/20261216_002520_final.txt
+	experiments/m4_speech/selfcheck/20261216_002637_premerge.txt
+	experiments/m4_speech/selfcheck/offline-20261216-002526-d141a17b.jsonl
+	experiments/m4_speech/selfcheck/offline-20261216-002644-6d811475.jsonl
+
+no changes added to commit (use "git add" and/or "git commit -a")
+exit=0
+
+$ git diff --stat origin/main
+warning: in the working copy of 'experiments/m4_speech/selfcheck/20261215_230118_S0.txt', LF will be replaced by CRLF the next time Git touches it
+ experiments/m4_speech/ENVIRONMENT.md               |   82 +
+ experiments/m4_speech/EVIDENCE.md                  |  114 +
+ experiments/m4_speech/README.md                    |   63 +
+ experiments/m4_speech/TIMELINE.md                  |  141 +
+ experiments/m4_speech/aggregate.py                 |  109 +
+ experiments/m4_speech/build_timeline.py            |   38 +
+ experiments/m4_speech/check_stage.py               |   54 +
+ experiments/m4_speech/common.py                    |   60 +
+ experiments/m4_speech/continuous_b.py              |   54 +
+ experiments/m4_speech/controls.py                  |  173 +
+ experiments/m4_speech/harness/__init__.py          |    1 +
+ experiments/m4_speech/harness/check_victims.py     |  165 +
+ experiments/m4_speech/harness/sample.json          |   26 +
+ experiments/m4_speech/harness/scenarios.py         |  168 +
+ experiments/m4_speech/ingest_takes.py              |  273 +
+ experiments/m4_speech/live_capture.py              |  179 +
+ experiments/m4_speech/make_scripts.py              |   40 +
+ experiments/m4_speech/mix_noise.py                 |   47 +
+ experiments/m4_speech/plot_m4.py                   |  158 +
+ experiments/m4_speech/preflight.py                 |   65 +
+ experiments/m4_speech/record.py                    |   52 +
+ experiments/m4_speech/rehearse.py                  |   77 +
+ experiments/m4_speech/rehearse_live.ps1            |   20 +
+ experiments/m4_speech/rehearse_offline.ps1         |   12 +
+ experiments/m4_speech/report_abba.py               |   37 +
+ experiments/m4_speech/report_vad_v2.py             |   99 +
+ experiments/m4_speech/rescore_a.py                 |  176 +
+ experiments/m4_speech/resegment_b.py               |   61 +
+ experiments/m4_speech/results/01_CER.png           |  Bin 0 -> 112739 bytes
+ experiments/m4_speech/results/01_CER_v2.png        |  Bin 0 -> 143509 bytes
+ experiments/m4_speech/results/02_pairs.png         |  Bin 0 -> 98335 bytes
+ experiments/m4_speech/results/02_pairs_v2.png      |  Bin 0 -> 135292 bytes
+ experiments/m4_speech/results/03_VAD.png           |  Bin 0 -> 106176 bytes
+ experiments/m4_speech/results/03_pause_v2.png      |  Bin 0 -> 69201 bytes
+ experiments/m4_speech/results/04_TTS.png           |  Bin 0 -> 101093 bytes
+ experiments/m4_speech/results/05_interrupt.png     |  Bin 0 -> 84621 bytes
+ experiments/m4_speech/results/A_floor.csv          |    7 +
+ experiments/m4_speech/results/A_metrics_v2.csv     |   15 +
+ experiments/m4_speech/results/A_paired.csv         |   17 +
+ experiments/m4_speech/results/A_phrasing.csv       |   15 +
+ experiments/m4_speech/results/A_snr_v2.csv         |   28 +
+ experiments/m4_speech/results/A_summary.csv        |   17 +
+ experiments/m4_speech/results/A_voice_samples.csv  |  181 +
+ experiments/m4_speech/results/B_actions_v2.csv     |   41 +
+ experiments/m4_speech/results/B_continuous.csv     |   45 +
+ experiments/m4_speech/results/B_summary.csv        |    9 +
+ experiments/m4_speech/results/B_summary_v2.csv     |    3 +
+ experiments/m4_speech/results/C_components.csv     |    3 +
+ .../m4_speech/results/C_components_abba.csv        |    3 +
+ experiments/m4_speech/results/C_pairs_abba.csv     |   61 +
+ experiments/m4_speech/results/C_summary.csv        |    5 +
+ experiments/m4_speech/results/C_summary_abba.csv   |    5 +
+ experiments/m4_speech/results/D_summary.csv        |    4 +
+ .../results/R1-20261215-230933-0abe51db.json       |   30 +
+ .../results/R1-20261215-231638-5d8c3bed.json       |  353 ++
+ .../results/R1-20261216-002320-30a810f7.json       |  183 +
+ experiments/m4_speech/results/budget.png           |  Bin 0 -> 104057 bytes
+ .../m4_speech/results/estop_continuous.json        |  191 +
+ experiments/m4_speech/results/estop_stream.json    | 5439 ++++++++++++++++++++
+ experiments/m4_speech/results/estop_stream.md      |   24 +
+ experiments/m4_speech/results/inquiry_rate.json    |  122 +
+ experiments/m4_speech/results/inquiry_rate.md      |   16 +
+ experiments/m4_speech/results/pad_control.json     |  264 +
+ experiments/m4_speech/results/pad_control.md       |   20 +
+ experiments/m4_speech/results/runs.json            |   26 +
+ experiments/m4_speech/run_asr_bench.py             |   89 +
+ experiments/m4_speech/run_estop_stream.py          |  150 +
+ experiments/m4_speech/run_interrupt_bench.py       |  120 +
+ experiments/m4_speech/run_tts_bench.py             |   99 +
+ experiments/m4_speech/run_vad_bench.py             |  108 +
+ experiments/m4_speech/scripts/A.csv                |   31 +
+ experiments/m4_speech/scripts/B.csv                |   21 +
+ experiments/m4_speech/scripts/C.csv                |   16 +
+ experiments/m4_speech/scripts/READING_SHEET.md     |  149 +
+ .../m4_speech/selfcheck/20261215_215341_P0.txt     |   99 +
+ .../m4_speech/selfcheck/20261215_215359_P0.txt     |  104 +
+ .../m4_speech/selfcheck/20261215_215503_P1.txt     |  133 +
+ .../m4_speech/selfcheck/20261215_215852_P2.txt     |  186 +
+ .../m4_speech/selfcheck/20261215_215909_P2.txt     |  158 +
+ .../m4_speech/selfcheck/20261215_220015_P2.txt     |  163 +
+ .../m4_speech/selfcheck/20261215_220510_P3.txt     |  181 +
+ .../m4_speech/selfcheck/20261215_230118_S0.txt     |  237 +
+ .../selfcheck/20261215_230242_F123_before.txt      |  146 +
+ .../selfcheck/20261215_230430_F123_after.txt       |   27 +
+ .../m4_speech/selfcheck/20261215_230508_S1.txt     |  273 +
+ .../selfcheck/20261215_230658_R2_before.txt        |   71 +
+ .../selfcheck/20261215_230727_R1format_before.txt  |   88 +
+ .../selfcheck/20261215_230753_R12_after.txt        |   11 +
+ .../m4_speech/selfcheck/20261215_230809_S2.txt     |  298 ++
+ .../selfcheck/20261215_231738_S4_before.txt        |   60 +
+ .../selfcheck/20261215_232108_S4_after.txt         |   10 +
+ .../selfcheck/20261215_232537_S5_before.txt        |   37 +
+ .../selfcheck/20261215_232557_S5_after.txt         |    9 +
+ .../m4_speech/selfcheck/20261215_232734_S5.txt     |  303 ++
+ .../selfcheck/20261215_232829_echo_before.txt      |   24 +
+ .../selfcheck/20261215_232845_echo_after.txt       |   12 +
+ .../selfcheck/20261215_233106_decoder_before.txt   |    5 +
+ .../selfcheck/20261215_233125_decoder_after.txt    |    1 +
+ .../selfcheck/20261215_233136_decoder_retry.txt    |    1 +
+ .../m4_speech/selfcheck/20261215_233644_S3.txt     |  325 ++
+ .../m4_speech/selfcheck/20261215_233711_S4.txt     |  325 ++
+ .../m4_speech/selfcheck/20261215_233942_S6.txt     |  329 ++
+ .../selfcheck/20261216_000033_P1before.txt         |   22 +
+ .../selfcheck/20261216_000130_P1stream.txt         |   66 +
+ .../selfcheck/20261216_000253_P1continuous.txt     |   34 +
+ .../selfcheck/20261216_000348_P27before.txt        |   69 +
+ .../selfcheck/20261216_000417_P27after.txt         |   41 +
+ .../selfcheck/20261216_000458_Bbefore.txt          |   22 +
+ .../m4_speech/selfcheck/20261216_000547_Bv2run.txt |   24 +
+ .../selfcheck/20261216_000606_Bv2rerun.txt         |   63 +
+ .../selfcheck/20261216_000918_Bv2report.txt        |    9 +
+ .../selfcheck/20261216_000950_Bcontinuous.txt      |   26 +
+ .../selfcheck/20261216_001042_Abefore.txt          |   22 +
+ .../m4_speech/selfcheck/20261216_001044_Aafter.txt |   23 +
+ .../selfcheck/20261216_001107_Cbefore.txt          |   22 +
+ .../m4_speech/selfcheck/20261216_001125_Cafter.txt |    7 +
+ .../m4_speech/selfcheck/20261216_001315_Cabba.txt  |    4 +
+ .../20261216_001340_livesummaryBefore.txt          |   22 +
+ .../selfcheck/20261216_001505_P2tailBefore.txt     |   26 +
+ .../selfcheck/20261216_001512_livesummaryAfter.txt |   27 +
+ .../selfcheck/20261216_001522_P2tailAfter.txt      |   11 +
+ .../20261216_001550_livesummaryMixedBefore.txt     |   42 +
+ .../selfcheck/20261216_001601_LiveBefore.txt       |   22 +
+ .../selfcheck/20261216_001605_livesummaryFinal.txt |   18 +
+ ...0261216_001622_livesummaryFingerprintBefore.txt |   28 +
+ .../20261216_001639_livesummaryVerified.txt        |   19 +
+ .../selfcheck/20261216_001654_LiveAfter.txt        |   11 +
+ .../selfcheck/20261216_001805_LiveCasesBefore.txt  |   20 +
+ .../selfcheck/20261216_001834_LiveCasesAfter.txt   |   12 +
+ .../selfcheck/20261216_001930_R1countBefore.txt    |   22 +
+ .../selfcheck/20261216_001946_R1countAfter.txt     |    7 +
+ .../selfcheck/20261216_002213_LiveDryRun.txt       |   94 +
+ .../selfcheck/20261216_002219_Creport.txt          |   13 +
+ .../selfcheck/20261216_002319_R1repeat.txt         |   34 +
+ .../selfcheck/m4-20261215-215826-a5b28b22.jsonl    |   11 +
+ .../selfcheck/m4-20261215-215900-ca0eef32.jsonl    |   11 +
+ .../selfcheck/m4-20261215-215916-1b9b71ae.jsonl    |   11 +
+ .../selfcheck/m4-20261215-220022-8dae902d.jsonl    |   11 +
+ .../selfcheck/m4-20261215-220518-7dc0860e.jsonl    |   11 +
+ .../offline-20261215-215457-119d0b4b.jsonl         |    7 +
+ .../offline-20261215-230121-5ee82f48.jsonl         |    7 +
+ .../offline-20261215-230513-90b1b8a5.jsonl         |    7 +
+ .../offline-20261215-230814-16f10e5b.jsonl         |    7 +
+ .../offline-20261215-232738-bc2ebe6e.jsonl         |    7 +
+ .../offline-20261215-233649-3660f6e0.jsonl         |    7 +
+ .../offline-20261215-233716-5f57b9d7.jsonl         |    7 +
+ .../offline-20261215-233947-75a824e1.jsonl         |    7 +
+ .../offline-20261216-000421-5b6692a7.jsonl         |    8 +
+ experiments/m4_speech/summarize_live.py            |  242 +
+ experiments/m4_speech/test_abba.py                 |   12 +
+ experiments/m4_speech/test_capture.py              |   71 +
+ experiments/m4_speech/test_fixtures.py             |   18 +
+ experiments/m4_speech/test_harness.py              |   22 +
+ experiments/m4_speech/test_ingest.py               |   38 +
+ experiments/m4_speech/test_live_summary.py         |  156 +
+ experiments/m4_speech/test_playback_plan.py        |   54 +
+ experiments/m4_speech/test_protocols.py            |   46 +
+ experiments/m4_speech/test_r1_count.py             |   14 +
+ experiments/m4_speech/test_replay.py               |   39 +
+ experiments/m4_speech/test_rescore.py              |   21 +
+ experiments/m4_speech/test_stream_review.py        |   21 +
+ experiments/m4_speech/test_vad_v2.py               |   21 +
+ host_app/m4_speech/README.md                       |   12 +
+ host_app/m4_speech/RUNNING.md                      |   61 +
+ host_app/m4_speech/asr_engine.py                   |  148 +
+ host_app/m4_speech/audio_io.py                     |  221 +
+ host_app/m4_speech/bridge.py                       |   68 +
+ host_app/m4_speech/config.py                       |   13 +
+ host_app/m4_speech/inspect_env.py                  |   38 +
+ host_app/m4_speech/m4_core.py                      |  136 +
+ host_app/m4_speech/main.py                         |  245 +
+ host_app/m4_speech/requirements-lock.txt           |   82 +
+ host_app/m4_speech/test_core.py                    |   83 +
+ host_app/m4_speech/test_environment.py             |   22 +
+ host_app/m4_speech/test_isolation.py               |  117 +
+ host_app/m4_speech/test_recovery.py                |  133 +
+ host_app/m4_speech/test_runtime.py                 |  111 +
+ host_app/m4_speech/trace_log.py                    |   24 +
+ host_app/m4_speech/tts_engine.py                   |   64 +
+ 179 files changed, 17424 insertions(+)
+exit=0
+
+failures=0 log=20261216_002637_premerge.txt

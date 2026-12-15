@@ -1,0 +1,42 @@
+test_launcher_arguments (test_deployment.Deployment.test_launcher_arguments) ... ok
+test_loopback_lan_and_bad_urls (test_deployment.Deployment.test_loopback_lan_and_bad_urls) ... ok
+verified models/SenseVoiceSmall/am.mvn 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/config.yaml 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/configuration.json 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/model.pt 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/tokens.json 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/chn_jpn_yue_eng_ko_spectok.bpe.model 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/speech_fsmn_vad_zh-cn-16k-common-pytorch/am.mvn 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/speech_fsmn_vad_zh-cn-16k-common-pytorch/config.yaml 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/speech_fsmn_vad_zh-cn-16k-common-pytorch/configuration.json 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/speech_fsmn_vad_zh-cn-16k-common-pytorch/model.pt 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified victim_audio/V01.wav 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified victim_audio/V02.wav 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified m4_noise/machine.wav 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+PASS source manifest 13 files 91 bytes
+PASS asset pack %USERPROFILE%\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{08a5531b-9c59-4c9d-8cdf-d755dcc988d1}\Temp\tmpo_nz5fs2\export
+PASS source manifest 13 files 91 bytes
+PASS source manifest 13 files 91 bytes
+verified models/SenseVoiceSmall/am.mvn 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/config.yaml 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/configuration.json 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/model.pt 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/tokens.json 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/SenseVoiceSmall/chn_jpn_yue_eng_ko_spectok.bpe.model 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/speech_fsmn_vad_zh-cn-16k-common-pytorch/am.mvn 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/speech_fsmn_vad_zh-cn-16k-common-pytorch/config.yaml 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/speech_fsmn_vad_zh-cn-16k-common-pytorch/configuration.json 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified models/speech_fsmn_vad_zh-cn-16k-common-pytorch/model.pt 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified victim_audio/V01.wav 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified victim_audio/V02.wav 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+verified m4_noise/machine.wav 7 f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d
+test_manifest_is_exact_and_fail_closed (test_deployment.Deployment.test_manifest_is_exact_and_fail_closed) ... ok
+test_observer_uses_same_address (test_deployment.Deployment.test_observer_uses_same_address) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.326s
+
+OK
+PASS installed assets %USERPROFILE%\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{08a5531b-9c59-4c9d-8cdf-d755dcc988d1}\Temp\tmpo_nz5fs2\target
+PASS source manifest 13 files 91 bytes
+exit=0

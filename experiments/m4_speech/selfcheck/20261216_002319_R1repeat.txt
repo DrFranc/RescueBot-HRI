@@ -1,0 +1,34 @@
+Star Y360 WASAPI 13, volume (0.25, 0) mic=False
+experiments/m4_speech/harness/check_victims.py --real-device --trials 5 --output-device 13
+C:\rescuebot_assets\m4_logs\R1-20261216-002320-30a810f7.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:23:25,142 [INFO] download models from model hub: ms
+2026-12-16 00:23:25,149 [WARNING] trust_remote_code: False
+2026-12-16 00:23:25,155 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:23:25,157 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:23:25,163 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:23:25,164 [INFO] excludes: None
+2026-12-16 00:23:25,164 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:23:25,165 [INFO] download models from model hub: ms
+2026-12-16 00:23:25,177 [WARNING] trust_remote_code: False
+2026-12-16 00:23:25,775 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:23:25,778 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:23:26,495 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:23:26,495 [INFO] excludes: None
+2026-12-16 00:23:26,572 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+{'target': 'V01', 'trial': 1, 'cold': True, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 8377.2834, 'passed': True}
+{'target': 'V02', 'trial': 1, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 9362.9199, 'passed': True}
+{'target': 'V01', 'trial': 2, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 8536.8488, 'passed': True}
+{'target': 'V02', 'trial': 2, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 9354.2522, 'passed': True}
+{'target': 'V01', 'trial': 3, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 8523.56, 'passed': True}
+{'target': 'V02', 'trial': 3, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 9346.698, 'passed': True}
+{'target': 'V01', 'trial': 4, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 8520.2264, 'passed': True}
+{'target': 'V02', 'trial': 4, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 9347.5346, 'passed': True}
+{'target': 'V01', 'trial': 5, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 8444.1159, 'passed': True}
+{'target': 'V02', 'trial': 5, 'cold': False, 'status': 'ok', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'responded', 'm5': 'responded', 'elapsed_ms': 9359.0183, 'passed': True}
+exit 0

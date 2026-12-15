@@ -1,0 +1,26 @@
+{
+  "a": {
+    "log": "A-20261215-232502-729a4b9e.jsonl",
+    "commit": "cae1fa242c55fbf13664b6ad2aa44f3973cf3d6f",
+    "count": 480,
+    "sha256": "47f423d7bb3f50506e5ab7ac842b300b136fcd8dad4a2d5e0438cd3034ae1149"
+  },
+  "b": {
+    "log": "B-20261215-232601-088ea09c.jsonl",
+    "commit": "cae1fa242c55fbf13664b6ad2aa44f3973cf3d6f",
+    "count": 40,
+    "sha256": "f74bfa8a66ba868b7850fe2c3cba6b5a3d7a2b32913709a189cc08982ed84aa8"
+  },
+  "c": {
+    "log": "C-20261215-232323-58aa9d2f.jsonl",
+    "commit": "eb652f09d797c77066a80adefbc88d94bd81d2f4",
+    "count": 130,
+    "sha256": "4f34728d1e417a493cd7111c79775cc53a8ac1b09abc990585f67ed16e4d5f8c"
+  },
+  "d": {
+    "log": "D-20261215-233206-ee386f39.jsonl",
+    "commit": "1469c63df921465b1fbd9994ca4d96c8c666c712",
+    "count": 60,
+    "sha256": "53f7870cb8af786efe2751bab1233910b09295e70bba36f3add609ae667bc01d"
+  }
+}

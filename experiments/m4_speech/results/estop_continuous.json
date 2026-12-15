@@ -1,0 +1,191 @@
+{
+  "log": "estop-20261216-000256-ebba86b2.jsonl",
+  "sha256": "a28b94a19b4df66b6a546f0aa79971a30c0bb1037c1efadf4d8554afc7ef4b8b",
+  "bounds_s": [
+    59.339999999999996,
+    93.74000000000001
+  ],
+  "finals": [
+    {
+      "vad_ms": [
+        450,
+        1610
+      ],
+      "snr_db": 33.093,
+      "status": "ok",
+      "hit": false,
+      "rolling_db": null,
+      "rolling_status": "low_snr_rejected",
+      "rolling_hit": false,
+      "ids": [
+        "A19"
+      ]
+    },
+    {
+      "vad_ms": [
+        2440,
+        3740
+      ],
+      "snr_db": 31.913,
+      "status": "ok",
+      "hit": false,
+      "rolling_db": 29.631,
+      "rolling_status": "ok",
+      "rolling_hit": false,
+      "ids": [
+        "A20"
+      ]
+    },
+    {
+      "vad_ms": [
+        4330,
+        5620
+      ],
+      "snr_db": 35.218,
+      "status": "ok",
+      "hit": false,
+      "rolling_db": 35.415,
+      "rolling_status": "ok",
+      "rolling_hit": false,
+      "ids": [
+        "A21"
+      ]
+    },
+    {
+      "vad_ms": [
+        6280,
+        7690
+      ],
+      "snr_db": 31.114,
+      "status": "ok",
+      "hit": true,
+      "rolling_db": 34.621,
+      "rolling_status": "ok",
+      "rolling_hit": true,
+      "ids": [
+        "A22"
+      ]
+    },
+    {
+      "vad_ms": [
+        8260,
+        9960
+      ],
+      "snr_db": 30.639,
+      "status": "ok",
+      "hit": false,
+      "rolling_db": 29.156,
+      "rolling_status": "ok",
+      "rolling_hit": false,
+      "ids": [
+        "A23"
+      ]
+    },
+    {
+      "vad_ms": [
+        10670,
+        12210
+      ],
+      "snr_db": 27.964,
+      "status": "ok",
+      "hit": true,
+      "rolling_db": 26.68,
+      "rolling_status": "ok",
+      "rolling_hit": true,
+      "ids": [
+        "A24"
+      ]
+    },
+    {
+      "vad_ms": [
+        13380,
+        14910
+      ],
+      "snr_db": 36.183,
+      "status": "ok",
+      "hit": true,
+      "rolling_db": 34.815,
+      "rolling_status": "ok",
+      "rolling_hit": true,
+      "ids": [
+        "A25"
+      ]
+    },
+    {
+      "vad_ms": [
+        15920,
+        17490
+      ],
+      "snr_db": 32.939,
+      "status": "ok",
+      "hit": true,
+      "rolling_db": 31.93,
+      "rolling_status": "ok",
+      "rolling_hit": true,
+      "ids": [
+        "A26"
+      ]
+    },
+    {
+      "vad_ms": [
+        18000,
+        19830
+      ],
+      "snr_db": 36.149,
+      "status": "ok",
+      "hit": true,
+      "rolling_db": 37.154,
+      "rolling_status": "ok",
+      "rolling_hit": true,
+      "ids": [
+        "A27"
+      ]
+    },
+    {
+      "vad_ms": [
+        20140,
+        22400
+      ],
+      "snr_db": 28.095,
+      "status": "ok",
+      "hit": false,
+      "rolling_db": 34.938,
+      "rolling_status": "ok",
+      "rolling_hit": false,
+      "ids": [
+        "A28"
+      ]
+    },
+    {
+      "vad_ms": [
+        22740,
+        24850
+      ],
+      "snr_db": 26.806,
+      "status": "ok",
+      "hit": false,
+      "rolling_db": 24.434,
+      "rolling_status": "ok",
+      "rolling_hit": false,
+      "ids": [
+        "A29"
+      ]
+    },
+    {
+      "vad_ms": [
+        25340,
+        27120
+      ],
+      "snr_db": 31.53,
+      "status": "ok",
+      "hit": false,
+      "rolling_db": 34.738,
+      "rolling_status": "ok",
+      "rolling_hit": false,
+      "ids": [
+        "A30"
+      ]
+    }
+  ],
+  "pending_ms": null
+}

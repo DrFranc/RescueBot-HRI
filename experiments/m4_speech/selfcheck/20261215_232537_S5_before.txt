@@ -1,0 +1,37 @@
+test_frozen_audio_located_by_hash (test_replay.Replay.test_frozen_audio_located_by_hash) ... ERROR
+test_missing_replay_preserves_contract (test_replay.Replay.test_missing_replay_preserves_contract) ... ERROR
+test_selfcheck_paths_never_log_user_speech (test_replay.Replay.test_selfcheck_paths_never_log_user_speech) ... FAIL
+
+======================================================================
+ERROR: test_frozen_audio_located_by_hash (test_replay.Replay.test_frozen_audio_located_by_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_replay.py", line 19, in test_frozen_audio_located_by_hash
+    self.assertEqual(controls.historical("V01", common.sha(old)),old)
+                     ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'controls' has no attribute 'historical'
+
+======================================================================
+ERROR: test_missing_replay_preserves_contract (test_replay.Replay.test_missing_replay_preserves_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_replay.py", line 35, in test_missing_replay_preserves_contract
+    result=asyncio.run(check(None,observe,"V01",player=Output(observe,silent=True),
+                       ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                             expected="timeout_no_response"))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: check() got an unexpected keyword argument 'expected'
+
+======================================================================
+FAIL: test_selfcheck_paths_never_log_user_speech (test_replay.Replay.test_selfcheck_paths_never_log_user_speech)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_replay.py", line 25, in test_selfcheck_paths_never_log_user_speech
+    self.assertNotIn("--log-dir experiments/m4_speech/selfcheck", raw)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--log-dir experiments/m4_speech/selfcheck' unexpectedly found in '"""Run from any directory. Keep the original stdout, stderr and exit code for each check."""\nfrom datetime import datetime\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nROOT = Path(__file__).resolve().parents[2]\nOUT = Path(__file__).resolve().parent / "selfcheck"\nSTAGE = sys.argv[1] if len(sys.argv) > 1 else "manual"\nif not STAGE.isalnum():\n    raise SystemExit("use an alphanumeric stage name")\nOUT.mkdir(exist_ok=True)\nlog = OUT / f"{datetime.now():%Y%m%d_%H%M%S}_{STAGE}.txt"\nenv = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1", PYTHONIOENCODING="utf-8")\ncommands = [\n    "interfaces/validate_contract.py --self-test",\n    "interfaces/mock_publisher.py --topic /hri/victim_audio_req --dry-run",\n    "interfaces/mock_publisher.py --topic /hri/tts_text --dry-run",\n    " -m unittest discover -s host_app/m4_speech -p test_*.py -v",\n    " -m unittest discover -s experiments/m4_speech -p test_*.py -v",\n    " -m unittest discover -s ros2_ws/src/m6_arbitrator/test -v",\n    " -m unittest discover -s experiments/m5_brain -v",\n    "host_app/m4_speech/main.py --dry-run --input experiments/m4_speech/harness/sample.json --log-dir experiments/m4_speech/selfcheck",\n    "git status --short --untracked-files=all", "git diff --stat main",\n]\nfailed = 0\nwith log.open("x", encoding="utf-8") as dst:\n    def emit(s):\n        print(s, file=dst, flush=True)\n        print(s, flush=True)\n    emit(f"stage={STAGE} interpreter={sys.executable} HEAD=" +\n         subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip())\n    for cmd in commands:\n        args = cmd.split()\n        if args[0] == "host_app/m4_speech/main.py" and not (ROOT / args[0]).exists() and STAGE in ("P0","P1"):\n            emit("SKIP (P2 entry point pending): " + cmd)\n            continue\n        if args[0] != "git":\n            args = [sys.executable, "-B", "-X", "utf8"] + args\n        emit("\\n$ " + subprocess.list2cmdline(args))\n        proc = subprocess.run(args, cwd=ROOT, env=env, stdout=subprocess.PIPE,\n                              stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")\n        emit(proc.stdout.rstrip())\n        emit(f"exit={proc.returncode}")\n        failed += proc.returncode != 0\n    emit(f"\\nfailures={failed} log={log.name}")\nsys.exit(bool(failed))\n'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.048s
+
+FAILED (failures=1, errors=2)

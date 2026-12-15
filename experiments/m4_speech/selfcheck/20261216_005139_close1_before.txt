@@ -1,0 +1,63 @@
+test_ptt_window (unittest.loader._FailedTest.test_ptt_window) ... ERROR
+
+======================================================================
+ERROR: test_ptt_window (unittest.loader._FailedTest.test_ptt_window)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_ptt_window
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_ptt_window.py", line 8, in <module>
+    from run_ptt_window import key_window, replay, export_rows
+ModuleNotFoundError: No module named 'run_ptt_window'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+test_alignment_and_ledger_distinction (test_live_summary.LiveSummary.test_alignment_and_ledger_distinction) ... ok
+test_bad_log_not_summarized_as_success (test_live_summary.LiveSummary.test_bad_log_not_summarized_as_success) ... ok
+test_duplicate_without_anchor_stays_unmatched (test_live_summary.LiveSummary.test_duplicate_without_anchor_stays_unmatched) ... ok
+test_five_second_clock_offset_does_not_move_primary (test_live_summary.LiveSummary.test_five_second_clock_offset_does_not_move_primary) ... FAIL
+test_latest_and_incomplete (test_live_summary.LiveSummary.test_latest_and_incomplete) ... ok
+test_match_first_lock_never_wrong_reason (test_live_summary.LiveSummary.test_match_first_lock_never_wrong_reason) ... ok
+test_missing_observer_never_substitutes_remote_clock (test_live_summary.LiveSummary.test_missing_observer_never_substitutes_remote_clock) ... FAIL
+test_mixed_captures_ledger_snapshot (test_live_summary.LiveSummary.test_mixed_captures_ledger_snapshot) ... ok
+test_no_timestamp_substitution_for_publish (test_live_summary.LiveSummary.test_no_timestamp_substitution_for_publish) ... ok
+test_passive_observer_command_not_gui_write (test_live_summary.LiveSummary.test_passive_observer_command_not_gui_write) ... ok
+test_repeated_id_timestamp_resolves_observer_states (test_live_summary.LiveSummary.test_repeated_id_timestamp_resolves_observer_states) ... ok
+test_same_session_new_request_and_duplicate_final (test_live_summary.LiveSummary.test_same_session_new_request_and_duplicate_final) ... ok
+test_scoped_audio_and_reconnect (test_live_summary.LiveSummary.test_scoped_audio_and_reconnect) ... ok
+test_sessionless_lock_requires_asr_and_reason (test_live_summary.LiveSummary.test_sessionless_lock_requires_asr_and_reason) ... ok
+test_source_fingerprint_and_scope (test_live_summary.LiveSummary.test_source_fingerprint_and_scope) ... ok
+
+======================================================================
+FAIL: test_five_second_clock_offset_does_not_move_primary (test_live_summary.LiveSummary.test_five_second_clock_offset_does_not_move_primary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_live_summary.py", line 111, in test_five_second_clock_offset_does_not_move_primary
+    self.assertEqual(row["lock_delta_ms"],"50")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '-4960' != '50'
+- -4960
++ 50
+
+
+======================================================================
+FAIL: test_missing_observer_never_substitutes_remote_clock (test_live_summary.LiveSummary.test_missing_observer_never_substitutes_remote_clock)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_live_summary.py", line 120, in test_missing_observer_never_substitutes_remote_clock
+    self.assertFalse(row["lock_delta_ms"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '5013' is not false
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.133s
+
+FAILED (failures=2)
+exit=1

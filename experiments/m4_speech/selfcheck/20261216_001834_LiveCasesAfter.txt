@@ -1,0 +1,12 @@
+Observer ready %USERPROFILE%\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{983c7c54-6e1f-43e2-881b-ae4c646c6de6}\Temp\tmpi6xxk3mx\observer.jsonl
+test_read_only_subscriptions_loopback (test_capture.Observer.test_read_only_subscriptions_loopback) ... ok
+test_device_selection_without_hardware (test_capture.Prepare.test_device_selection_without_hardware) ... ok
+test_dont_export_speech_or_clues (test_capture.Prepare.test_dont_export_speech_or_clues) ... ok
+test_half_default_and_strict_mock (test_capture.Prepare.test_half_default_and_strict_mock) ... ok
+test_missing_rehearsal_separate_from_assets (test_capture.Prepare.test_missing_rehearsal_separate_from_assets) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.179s
+
+OK
+exit=0

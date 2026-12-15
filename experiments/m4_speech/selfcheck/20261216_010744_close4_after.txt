@@ -1,0 +1,9 @@
+test_latest_and_history_have_same_blockers (test_prepush.BranchPrivacy.test_latest_and_history_have_same_blockers) ... ok
+test_old_paths_counted_but_block_current_tree (test_prepush.BranchPrivacy.test_old_paths_counted_but_block_current_tree) ... ok
+test_removed_file_still_flagged (test_prepush.BranchPrivacy.test_removed_file_still_flagged) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.056s
+
+OK
+exit=0

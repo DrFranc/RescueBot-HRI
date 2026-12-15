@@ -1,0 +1,27 @@
+LOCAL ONLY. No network. No rewrite.
+base origin/main ec928ef204d596b5fa80d138555cc60d3a0588e3 audited HEAD 2e1d2a369b57a21d1bd8f8f6a9ed54f9514db337
+private JSONL files 63 non-script recognition strings (4+ normalized chars) 37
+Short common words and exact known scripts can coincide. Pattern checks do not prove anonymity.
+commits=32
+head_files=219
+unique_blobs=311
+distinct_versions=311
+user_paths_distinct_versions=102
+user_paths_all_snapshots=1652
+user_paths_head=0
+max_bytes_or_lower_bound=143509
+Historical user directories are counted only. A match at HEAD is blocking.
+Checked branch changes by commit, file types, modes, size, secret patterns, transcript fields,
+normalized private strings, syntax, local links and seven source log hashes.
+Scope: committed Git objects only. Check git status separately before any release.
+issue 2e1d2a369b57 experiments/m4_speech/make_scripts.py speech-match
+issue 2e1d2a369b57 experiments/m4_speech/scripts/A.csv speech-match
+issue 2e1d2a369b57 experiments/m4_speech/scripts/B.csv speech-match
+issue 2e1d2a369b57 experiments/m4_speech/scripts/READING_SHEET.md speech-match
+issue 9d2cefeedd29 experiments/m4_speech/scripts/READING_SHEET.md speech-match
+issue b89745e04683 experiments/m4_speech/scripts/READING_SHEET.md speech-match
+issue dbb4326a7a75 experiments/m4_speech/make_scripts.py speech-match
+issue dbb4326a7a75 experiments/m4_speech/scripts/A.csv speech-match
+issue dbb4326a7a75 experiments/m4_speech/scripts/B.csv speech-match
+issues=9
+exit=1

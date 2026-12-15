@@ -1,0 +1,5439 @@
+{
+  "log": "estop-20261216-000136-928786ed.jsonl",
+  "sha256": "ca0c00caf1487aa3cb836bac04b2ce9edb55ef25c5a6cad072b70c7c83fbc970",
+  "summary": [
+    {
+      "nominal_db": null,
+      "current": 10,
+      "candidate": 10,
+      "false_current": 0,
+      "false_candidate": 0,
+      "no_final": 25,
+      "new_accept": 0
+    },
+    {
+      "nominal_db": 0,
+      "current": 15,
+      "candidate": 15,
+      "false_current": 0,
+      "false_candidate": 0,
+      "no_final": 10,
+      "new_accept": 0
+    },
+    {
+      "nominal_db": 5,
+      "current": 25,
+      "candidate": 25,
+      "false_current": 0,
+      "false_candidate": 0,
+      "no_final": 10,
+      "new_accept": 0
+    },
+    {
+      "nominal_db": 10,
+      "current": 15,
+      "candidate": 15,
+      "false_current": 0,
+      "false_candidate": 0,
+      "no_final": 20,
+      "new_accept": 0
+    }
+  ],
+  "trials": [
+    {
+      "sid": "A19",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            450,
+            1610
+          ],
+          "snr_db": 33.093,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            450,
+            1610
+          ],
+          "snr_db": 33.093,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            450,
+            1610
+          ],
+          "snr_db": 33.093,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            450,
+            1610
+          ],
+          "snr_db": 33.093,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            450,
+            1610
+          ],
+          "snr_db": 33.093,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 3.64,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.431,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 3.64,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.431,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 3.64,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.431,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 3.64,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.431,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 3.64,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.431,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 8.63,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.456,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 8.63,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.456,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 8.63,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.456,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 8.63,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.456,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1530
+          ],
+          "snr_db": 8.63,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.456,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1510
+          ],
+          "snr_db": 13.673,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.488,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1510
+          ],
+          "snr_db": 13.673,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.488,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1510
+          ],
+          "snr_db": 13.673,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.488,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1510
+          ],
+          "snr_db": 13.673,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.488,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A19",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        59.339999999999996,
+        61.74
+      ],
+      "tail_ms": 1060,
+      "offset": 127378,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            500,
+            1510
+          ],
+          "snr_db": 13.673,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.488,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            2100
+          ],
+          "snr_db": 31.913,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.631,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            2100
+          ],
+          "snr_db": 31.913,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.631,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            2100
+          ],
+          "snr_db": 31.913,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.631,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            2100
+          ],
+          "snr_db": 31.913,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.631,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            2100
+          ],
+          "snr_db": 31.913,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.631,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1930
+          ],
+          "snr_db": 3.472,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 4.618,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1930
+          ],
+          "snr_db": 3.472,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 4.618,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1930
+          ],
+          "snr_db": 3.472,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 4.618,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1930
+          ],
+          "snr_db": 3.472,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 4.618,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1930
+          ],
+          "snr_db": 3.472,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 4.618,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1920
+          ],
+          "snr_db": 8.648,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 9.551,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1920
+          ],
+          "snr_db": 8.648,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 9.551,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1920
+          ],
+          "snr_db": 8.648,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 9.551,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1920
+          ],
+          "snr_db": 8.648,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 9.551,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            860,
+            1920
+          ],
+          "snr_db": 8.648,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 9.551,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            850,
+            1980
+          ],
+          "snr_db": 13.378,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 14.152,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            850,
+            1980
+          ],
+          "snr_db": 13.378,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 14.152,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            850,
+            1980
+          ],
+          "snr_db": 13.378,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 14.152,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            850,
+            1980
+          ],
+          "snr_db": 13.378,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 14.152,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A20",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        60.98,
+        63.7
+      ],
+      "tail_ms": 1060,
+      "offset": 182439,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            850,
+            1980
+          ],
+          "snr_db": 13.378,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 14.152,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            730,
+            2020
+          ],
+          "snr_db": 35.218,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 35.415,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            730,
+            2020
+          ],
+          "snr_db": 35.218,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 35.415,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            730,
+            2020
+          ],
+          "snr_db": 35.218,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 35.415,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            730,
+            2020
+          ],
+          "snr_db": 35.218,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 35.415,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            730,
+            2020
+          ],
+          "snr_db": 35.218,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 35.415,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            1890
+          ],
+          "snr_db": 3.981,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.629,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            1890
+          ],
+          "snr_db": 3.981,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.629,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            1890
+          ],
+          "snr_db": 3.981,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.629,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            1890
+          ],
+          "snr_db": 3.981,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.629,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            1890
+          ],
+          "snr_db": 3.981,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.629,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 8.965,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.697,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 8.965,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.697,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 8.965,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.697,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 8.965,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.697,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 8.965,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.697,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 13.956,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.713,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 13.956,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.713,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 13.956,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.713,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 13.956,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.713,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A21",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        62.94,
+        65.60000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 1848,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1890
+          ],
+          "snr_db": 13.956,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.713,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": 720,
+      "finals": []
+    },
+    {
+      "sid": "A22",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": 720,
+      "finals": []
+    },
+    {
+      "sid": "A22",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": 720,
+      "finals": []
+    },
+    {
+      "sid": "A22",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": 720,
+      "finals": []
+    },
+    {
+      "sid": "A22",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": 720,
+      "finals": []
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1840
+          ],
+          "snr_db": 4.129,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.913,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1840
+          ],
+          "snr_db": 4.129,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.913,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1840
+          ],
+          "snr_db": 4.129,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.913,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1840
+          ],
+          "snr_db": 4.129,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.913,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1840
+          ],
+          "snr_db": 4.129,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.913,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1820
+          ],
+          "snr_db": 9.186,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 9.019,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1820
+          ],
+          "snr_db": 9.186,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 9.019,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1820
+          ],
+          "snr_db": 9.186,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 9.019,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1820
+          ],
+          "snr_db": 9.186,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 9.019,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            1820
+          ],
+          "snr_db": 9.186,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 9.019,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            1820
+          ],
+          "snr_db": 14.059,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.921,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            1820
+          ],
+          "snr_db": 14.059,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.921,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            1820
+          ],
+          "snr_db": 14.059,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.921,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            1820
+          ],
+          "snr_db": 14.059,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.921,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A22",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        64.89999999999999,
+        67.56
+      ],
+      "tail_ms": 1000,
+      "offset": 130185,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            800,
+            1820
+          ],
+          "snr_db": 14.059,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.921,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            740,
+            2440
+          ],
+          "snr_db": 30.639,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.156,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            740,
+            2440
+          ],
+          "snr_db": 30.639,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.156,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            740,
+            2440
+          ],
+          "snr_db": 30.639,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.156,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            740,
+            2440
+          ],
+          "snr_db": 30.639,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.156,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            740,
+            2440
+          ],
+          "snr_db": 30.639,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 29.156,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 3.159,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.074,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 3.159,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.074,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 3.159,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.074,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 3.159,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.074,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 3.159,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 3.074,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 8.208,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.141,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 8.208,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.141,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 8.208,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.141,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 8.208,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.141,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 8.208,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.141,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 13.202,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.139,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 13.202,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.139,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 13.202,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.139,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 13.202,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.139,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A23",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        66.86,
+        69.96000000000001
+      ],
+      "tail_ms": 1000,
+      "offset": 119307,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            880,
+            2310
+          ],
+          "snr_db": 13.202,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.139,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            750,
+            2290
+          ],
+          "snr_db": 27.964,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 26.68,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            750,
+            2290
+          ],
+          "snr_db": 27.964,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 26.68,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            750,
+            2290
+          ],
+          "snr_db": 27.964,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 26.68,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            750,
+            2290
+          ],
+          "snr_db": 27.964,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 26.68,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            750,
+            2290
+          ],
+          "snr_db": 27.964,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 26.68,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2230
+          ],
+          "snr_db": 3.715,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.028,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2230
+          ],
+          "snr_db": 3.715,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.028,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2230
+          ],
+          "snr_db": 3.715,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.028,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2230
+          ],
+          "snr_db": 3.715,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.028,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2230
+          ],
+          "snr_db": 3.715,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.028,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2220
+          ],
+          "snr_db": 8.701,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.922,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2220
+          ],
+          "snr_db": 8.701,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.922,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2220
+          ],
+          "snr_db": 8.701,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.922,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2220
+          ],
+          "snr_db": 8.701,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.922,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            820,
+            2220
+          ],
+          "snr_db": 8.701,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.922,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            2220
+          ],
+          "snr_db": 13.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.653,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            2220
+          ],
+          "snr_db": 13.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.653,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            2220
+          ],
+          "snr_db": 13.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.653,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            2220
+          ],
+          "snr_db": 13.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.653,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A24",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        69.25999999999999,
+        72.66
+      ],
+      "tail_ms": 1340,
+      "offset": 102629,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            810,
+            2220
+          ],
+          "snr_db": 13.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.653,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2630
+          ],
+          "snr_db": 36.183,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 34.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2630
+          ],
+          "snr_db": 36.183,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 34.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2630
+          ],
+          "snr_db": 36.183,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 34.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2630
+          ],
+          "snr_db": 36.183,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 34.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2630
+          ],
+          "snr_db": 36.183,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 34.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1160,
+            2480
+          ],
+          "snr_db": 4.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.321,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1160,
+            2480
+          ],
+          "snr_db": 4.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.321,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1160,
+            2480
+          ],
+          "snr_db": 4.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.321,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1160,
+            2480
+          ],
+          "snr_db": 4.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.321,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1160,
+            2480
+          ],
+          "snr_db": 4.532,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 4.321,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1110,
+            2560
+          ],
+          "snr_db": 9.051,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1110,
+            2560
+          ],
+          "snr_db": 9.051,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1110,
+            2560
+          ],
+          "snr_db": 9.051,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1110,
+            2560
+          ],
+          "snr_db": 9.051,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1110,
+            2560
+          ],
+          "snr_db": 9.051,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.815,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2570
+          ],
+          "snr_db": 13.958,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.71,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2570
+          ],
+          "snr_db": 13.958,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.71,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2570
+          ],
+          "snr_db": 13.958,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.71,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2570
+          ],
+          "snr_db": 13.958,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.71,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A25",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        71.61999999999999,
+        75.22
+      ],
+      "tail_ms": 1240,
+      "offset": 12003,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1100,
+            2570
+          ],
+          "snr_db": 13.958,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 13.71,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 980,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 980,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 980,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 980,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 980,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1010,
+            2400
+          ],
+          "snr_db": 3.284,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 3.17,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1010,
+            2400
+          ],
+          "snr_db": 3.284,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 3.17,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1010,
+            2400
+          ],
+          "snr_db": 3.284,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 3.17,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1010,
+            2400
+          ],
+          "snr_db": 3.284,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 3.17,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1010,
+            2400
+          ],
+          "snr_db": 3.284,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 3.17,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1000,
+            2410
+          ],
+          "snr_db": 8.238,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.142,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1000,
+            2410
+          ],
+          "snr_db": 8.238,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.142,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1000,
+            2410
+          ],
+          "snr_db": 8.238,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.142,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1000,
+            2410
+          ],
+          "snr_db": 8.238,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.142,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            1000,
+            2410
+          ],
+          "snr_db": 8.238,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 8.142,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 1000,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 1000,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 1000,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 1000,
+      "finals": []
+    },
+    {
+      "sid": "A26",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        74.28,
+        77.32000000000001
+      ],
+      "tail_ms": 780,
+      "offset": 117537,
+      "pending_ms": 1000,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 500,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 500,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 500,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 500,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 500,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1970
+          ],
+          "snr_db": 2.317,
+          "status": "low_snr_rejected",
+          "hit": false,
+          "rolling_db": 2.53,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1970
+          ],
+          "snr_db": 2.317,
+          "status": "low_snr_rejected",
+          "hit": false,
+          "rolling_db": 2.53,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1970
+          ],
+          "snr_db": 2.317,
+          "status": "low_snr_rejected",
+          "hit": false,
+          "rolling_db": 2.53,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1970
+          ],
+          "snr_db": 2.317,
+          "status": "low_snr_rejected",
+          "hit": false,
+          "rolling_db": 2.53,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1970
+          ],
+          "snr_db": 2.317,
+          "status": "low_snr_rejected",
+          "hit": false,
+          "rolling_db": 2.53,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1980
+          ],
+          "snr_db": 7.434,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 7.595,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1980
+          ],
+          "snr_db": 7.434,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 7.595,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1980
+          ],
+          "snr_db": 7.434,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 7.595,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1980
+          ],
+          "snr_db": 7.434,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 7.595,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            580,
+            1980
+          ],
+          "snr_db": 7.434,
+          "status": "ok",
+          "hit": true,
+          "rolling_db": 7.595,
+          "rolling_status": "ok",
+          "rolling_hit": true
+        }
+      ]
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A27",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        76.84,
+        79.44
+      ],
+      "tail_ms": 800,
+      "offset": 138733,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 540,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 540,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 540,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 540,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 540,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 640,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 640,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 640,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 640,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 640,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 590,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 590,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 590,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 590,
+      "finals": []
+    },
+    {
+      "sid": "A28",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        78.94,
+        82.08
+      ],
+      "tail_ms": 720,
+      "offset": 70174,
+      "pending_ms": 590,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 420,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 420,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 420,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 420,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 420,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 600,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 570,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 510,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 510,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 510,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 510,
+      "finals": []
+    },
+    {
+      "sid": "A29",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        81.66,
+        84.72
+      ],
+      "tail_ms": 760,
+      "offset": 116345,
+      "pending_ms": 510,
+      "finals": []
+    },
+    {
+      "sid": "A30",
+      "nominal_db": null,
+      "rep": 1,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            420,
+            2200
+          ],
+          "snr_db": 31.4,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": null,
+      "rep": 2,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            420,
+            2200
+          ],
+          "snr_db": 31.4,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": null,
+      "rep": 3,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            420,
+            2200
+          ],
+          "snr_db": 31.4,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": null,
+      "rep": 4,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            420,
+            2200
+          ],
+          "snr_db": 31.4,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": null,
+      "rep": 5,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            420,
+            2200
+          ],
+          "snr_db": 31.4,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": null,
+          "rolling_status": "low_snr_rejected",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 0,
+      "rep": 1,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 8.327,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.387,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 0,
+      "rep": 2,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 8.327,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.387,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 0,
+      "rep": 3,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 8.327,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.387,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 0,
+      "rep": 4,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 8.327,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.387,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 0,
+      "rep": 5,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 8.327,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 8.387,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 5,
+      "rep": 1,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 13.311,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.375,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 5,
+      "rep": 2,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 13.311,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.375,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 5,
+      "rep": 3,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 13.311,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.375,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 5,
+      "rep": 4,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 13.311,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.375,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 5,
+      "rep": 5,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 13.311,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 13.375,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 10,
+      "rep": 1,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 18.23,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 18.323,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 10,
+      "rep": 2,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 18.23,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 18.323,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 10,
+      "rep": 3,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 18.23,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 18.323,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 10,
+      "rep": 4,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 18.23,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 18.323,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    },
+    {
+      "sid": "A30",
+      "nominal_db": 10,
+      "rep": 5,
+      "bounds_s": [
+        84.25999999999999,
+        93.74000000000001
+      ],
+      "tail_ms": 7640,
+      "offset": 58380,
+      "pending_ms": null,
+      "finals": [
+        {
+          "vad_ms": [
+            540,
+            1990
+          ],
+          "snr_db": 18.23,
+          "status": "ok",
+          "hit": false,
+          "rolling_db": 18.323,
+          "rolling_status": "ok",
+          "rolling_hit": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+test_r1_count (unittest.loader._FailedTest.test_r1_count) ... ERROR
+
+======================================================================
+ERROR: test_r1_count (unittest.loader._FailedTest.test_r1_count)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_r1_count
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_r1_count.py", line 3, in <module>
+    from harness.check_victims import plan
+ImportError: cannot import name 'plan' from 'harness.check_victims' (%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\harness\check_victims.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1

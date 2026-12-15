@@ -1,0 +1,24 @@
+<MagicMock name='Trace().path' id='1869032909392'>
+test_c_needs_no_recordings (test_playback_plan.PlaybackPlan.test_c_needs_no_recordings) ... ok
+<MagicMock name='Trace().path' id='1869032909392'>
+<MagicMock name='Trace().path' id='1869032910064'>
+test_echo_waits_before_any_output_or_capture (test_playback_plan.PlaybackPlan.test_echo_waits_before_any_output_or_capture) ... FAIL
+<MagicMock name='Trace().path' id='1869032910400'>
+test_message_only_needs_no_recordings (test_playback_plan.PlaybackPlan.test_message_only_needs_no_recordings) ... ok
+test_wasapi_output_at_fixed_16k (test_playback_plan.PlaybackPlan.test_wasapi_output_at_fixed_16k) ... ok
+
+======================================================================
+FAIL: test_echo_waits_before_any_output_or_capture (test_playback_plan.PlaybackPlan.test_echo_waits_before_any_output_or_capture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_playback_plan.py", line 23, in test_echo_waits_before_any_output_or_capture
+    interrupt.assert_not_awaited()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 2465, in assert_not_awaited
+    raise AssertionError(msg)
+AssertionError: Expected interrupt to not have been awaited. Awaited 1 times.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.017s
+
+FAILED (failures=1)

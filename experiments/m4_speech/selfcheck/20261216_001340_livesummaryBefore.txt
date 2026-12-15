@@ -1,0 +1,22 @@
+test_live_summary (unittest.loader._FailedTest.test_live_summary) ... ERROR
+
+======================================================================
+ERROR: test_live_summary (unittest.loader._FailedTest.test_live_summary)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_live_summary
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_live_summary.py", line 8, in <module>
+    from summarize_live import latest_log, summarize
+ModuleNotFoundError: No module named 'summarize_live'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1

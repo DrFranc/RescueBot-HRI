@@ -1,0 +1,22 @@
+test_abba (unittest.loader._FailedTest.test_abba) ... ERROR
+
+======================================================================
+ERROR: test_abba (unittest.loader._FailedTest.test_abba)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_abba
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_abba.py", line 3, in <module>
+    from run_tts_bench import abba
+ImportError: cannot import name 'abba' from 'run_tts_bench' (%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\run_tts_bench.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1

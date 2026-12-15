@@ -1,0 +1,24 @@
+test_cutoff_is_not_miss (test_vad_v2.EndpointV2.test_cutoff_is_not_miss) ... ok
+test_extra_noise_segment_is_not_comma (test_vad_v2.EndpointV2.test_extra_noise_segment_is_not_comma) ... ok
+test_pause_and_unfinished_tail_can_coexist (test_vad_v2.EndpointV2.test_pause_and_unfinished_tail_can_coexist) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+C:\rescuebot_assets\m4_experiments\B-v2-20261216-000553-362777
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\resegment_b.py", line 59, in <module>
+    offline_entry(run,__file__)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\ingest_takes.py", line 249, in offline_entry
+    entry()
+    ~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\resegment_b.py", line 53, in run
+    sheet(out,"B",data)
+    ~~~~~^^^^^^^^^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\ingest_takes.py", line 105, in sheet
+    ax.axvline(row["reviewed_end_ms"]/1000,color="#16814b",lw=1.5)
+               ~~~~~~~~~~~~~~~~~~~~~~^~~~~
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+exit=1

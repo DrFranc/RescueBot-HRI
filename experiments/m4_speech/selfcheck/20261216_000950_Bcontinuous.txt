@@ -1,0 +1,26 @@
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:10:01,739 [INFO] download models from model hub: ms
+2026-12-16 00:10:01,751 [WARNING] trust_remote_code: False
+2026-12-16 00:10:01,764 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:10:01,764 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:10:01,775 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:10:01,775 [INFO] excludes: None
+2026-12-16 00:10:01,776 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:10:01,777 [INFO] download models from model hub: ms
+2026-12-16 00:10:01,794 [WARNING] trust_remote_code: False
+2026-12-16 00:10:02,919 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:10:02,924 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:10:03,743 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:10:03,743 [INFO] excludes: None
+2026-12-16 00:10:03,824 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+C:\rescuebot_assets\m4_experiments\Bcontinuous-20261216-001003-5ac02f4b.jsonl
+1 300 23 pending None
+1 800 19 pending None
+3 300 1 pending None
+3 800 1 pending None
+exit=0

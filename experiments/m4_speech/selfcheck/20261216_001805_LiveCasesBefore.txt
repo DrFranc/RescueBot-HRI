@@ -1,0 +1,20 @@
+Observer ready %USERPROFILE%\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{ec39bc27-953a-474d-a39d-64bcb614ffc7}\Temp\tmparjtukt_\observer.jsonl
+test_read_only_subscriptions_loopback (test_capture.Observer.test_read_only_subscriptions_loopback) ... ok
+test_device_selection_without_hardware (test_capture.Prepare.test_device_selection_without_hardware) ... ok
+test_dont_export_speech_or_clues (test_capture.Prepare.test_dont_export_speech_or_clues) ... ok
+test_half_default_and_strict_mock (test_capture.Prepare.test_half_default_and_strict_mock) ... ok
+test_missing_rehearsal_separate_from_assets (test_capture.Prepare.test_missing_rehearsal_separate_from_assets) ... ERROR
+
+======================================================================
+ERROR: test_missing_rehearsal_separate_from_assets (test_capture.Prepare.test_missing_rehearsal_separate_from_assets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_capture.py", line 25, in test_missing_rehearsal_separate_from_assets
+    from live_capture import select_case
+ImportError: cannot import name 'select_case' from 'live_capture' (%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\live_capture.py)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.167s
+
+FAILED (errors=1)
+exit=1

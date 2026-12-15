@@ -1,0 +1,264 @@
+{
+  "raw_log": "controls-20261215-230638-22306662.jsonl",
+  "baseline": "victim-check-20261215-221615-17d2987e.jsonl",
+  "commit": "85b7be862f0fbc46daad66c5b0b9989bf2692248",
+  "acoustic_measurement": false,
+  "rows": [
+    {
+      "target": "V01",
+      "kept_ms": 0,
+      "n": 5,
+      "statuses": {
+        "low_snr_rejected": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            0,
+            4590
+          ]
+        ]
+      ],
+      "outside_ms": [
+        20.0
+      ],
+      "median_db": null,
+      "unavailable": 5
+    },
+    {
+      "target": "V01",
+      "kept_ms": 25,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            10,
+            1510
+          ],
+          [
+            1790,
+            4620
+          ]
+        ]
+      ],
+      "outside_ms": [
+        305.0
+      ],
+      "median_db": 37.007,
+      "unavailable": 0
+    },
+    {
+      "target": "V01",
+      "kept_ms": 50,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            40,
+            4640
+          ]
+        ]
+      ],
+      "outside_ms": [
+        60.0
+      ],
+      "median_db": 24.138,
+      "unavailable": 0
+    },
+    {
+      "target": "V01",
+      "kept_ms": 100,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            100,
+            4690
+          ]
+        ]
+      ],
+      "outside_ms": [
+        120.0
+      ],
+      "median_db": 24.484,
+      "unavailable": 0
+    },
+    {
+      "target": "V01",
+      "kept_ms": 200,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            200,
+            4790
+          ]
+        ]
+      ],
+      "outside_ms": [
+        220.0
+      ],
+      "median_db": 25.281,
+      "unavailable": 0
+    },
+    {
+      "target": "V01",
+      "kept_ms": 310,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            310,
+            4900
+          ]
+        ]
+      ],
+      "outside_ms": [
+        330.0
+      ],
+      "median_db": 25.309,
+      "unavailable": 0
+    },
+    {
+      "target": "V02",
+      "kept_ms": 0,
+      "n": 5,
+      "statuses": {
+        "low_snr_rejected": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            0,
+            3500
+          ]
+        ]
+      ],
+      "outside_ms": [
+        20.0
+      ],
+      "median_db": null,
+      "unavailable": 5
+    },
+    {
+      "target": "V02",
+      "kept_ms": 25,
+      "n": 5,
+      "statuses": {
+        "low_snr_rejected": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            20,
+            3530
+          ]
+        ]
+      ],
+      "outside_ms": [
+        35.0
+      ],
+      "median_db": null,
+      "unavailable": 5
+    },
+    {
+      "target": "V02",
+      "kept_ms": 50,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            50,
+            3550
+          ]
+        ]
+      ],
+      "outside_ms": [
+        70.0
+      ],
+      "median_db": 31.621,
+      "unavailable": 0
+    },
+    {
+      "target": "V02",
+      "kept_ms": 100,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            100,
+            3600
+          ]
+        ]
+      ],
+      "outside_ms": [
+        120.0
+      ],
+      "median_db": 30.704,
+      "unavailable": 0
+    },
+    {
+      "target": "V02",
+      "kept_ms": 200,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            200,
+            3700
+          ]
+        ]
+      ],
+      "outside_ms": [
+        220.0
+      ],
+      "median_db": 29.653,
+      "unavailable": 0
+    },
+    {
+      "target": "V02",
+      "kept_ms": 300,
+      "n": 5,
+      "statuses": {
+        "ok": 5
+      },
+      "intervals_ms": [
+        [
+          [
+            300,
+            3800
+          ]
+        ]
+      ],
+      "outside_ms": [
+        320.0
+      ],
+      "median_db": 28.862,
+      "unavailable": 0
+    }
+  ]
+}

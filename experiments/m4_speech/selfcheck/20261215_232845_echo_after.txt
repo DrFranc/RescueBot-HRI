@@ -1,0 +1,12 @@
+<MagicMock name='Trace().path' id='3102291831376'>
+test_c_needs_no_recordings (test_playback_plan.PlaybackPlan.test_c_needs_no_recordings) ... ok
+test_echo_waits_before_any_output_or_capture (test_playback_plan.PlaybackPlan.test_echo_waits_before_any_output_or_capture) ... ok
+<MagicMock name='Trace().path' id='3102291831376'>
+<MagicMock name='Trace().path' id='3102291828688'>
+test_message_only_needs_no_recordings (test_playback_plan.PlaybackPlan.test_message_only_needs_no_recordings) ... ok
+test_wasapi_output_at_fixed_16k (test_playback_plan.PlaybackPlan.test_wasapi_output_at_fixed_16k) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK

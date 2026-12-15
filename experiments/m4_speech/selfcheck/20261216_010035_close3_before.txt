@@ -1,0 +1,46 @@
+test_launcher_arguments (test_deployment.Deployment.test_launcher_arguments) ... FAIL
+test_loopback_lan_and_bad_urls (test_deployment.Deployment.test_loopback_lan_and_bad_urls) ... ERROR
+test_manifest_is_exact_and_fail_closed (test_deployment.Deployment.test_manifest_is_exact_and_fail_closed) ... ERROR
+test_observer_uses_same_address (test_deployment.Deployment.test_observer_uses_same_address) ... ERROR
+
+======================================================================
+ERROR: test_loopback_lan_and_bad_urls (test_deployment.Deployment.test_loopback_lan_and_bad_urls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_deployment.py", line 24, in test_loopback_lan_and_bad_urls
+    self.assertEqual(launch("ws://192.168.1.22:9090").url, "ws://192.168.1.22:9090")
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_deployment.py", line 22, in launch
+    return flags(False,"ptt",3,4,HERE,url)
+TypeError: flags() takes 5 positional arguments but 6 were given
+
+======================================================================
+ERROR: test_manifest_is_exact_and_fail_closed (test_deployment.Deployment.test_manifest_is_exact_and_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_deployment.py", line 41, in test_manifest_is_exact_and_fail_closed
+    from deploy_assets import FILES, pack, verify, install_files
+ModuleNotFoundError: No module named 'deploy_assets'
+
+======================================================================
+ERROR: test_observer_uses_same_address (test_deployment.Deployment.test_observer_uses_same_address)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_deployment.py", line 34, in test_observer_uses_same_address
+    params = flags(False,"half",1,2,HERE,url)
+TypeError: flags() takes 5 positional arguments but 6 were given
+
+======================================================================
+FAIL: test_launcher_arguments (test_deployment.Deployment.test_launcher_arguments)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_deployment.py", line 17, in test_launcher_arguments
+    self.assertTrue((HERE/name).is_file(), name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : pack_assets.ps1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (failures=1, errors=3)
+exit=1

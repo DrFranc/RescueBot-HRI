@@ -1,0 +1,71 @@
+test_c_needs_no_recordings (test_playback_plan.PlaybackPlan.test_c_needs_no_recordings) ... ERROR
+test_message_only_needs_no_recordings (test_playback_plan.PlaybackPlan.test_message_only_needs_no_recordings) ... ERROR
+
+======================================================================
+ERROR: test_c_needs_no_recordings (test_playback_plan.PlaybackPlan.test_c_needs_no_recordings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_playback_plan.py", line 29, in test_c_needs_no_recordings
+    asyncio.run(C.run())
+    ~~~~~~~~~~~^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 2060, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\run_tts_bench.py", line 39, in run
+    require_assets()
+    ~~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\common.py", line 37, in require_assets
+    raise SystemExit("缺真实录音或噪声。请先看 experiments/m4_speech/README.md。未运行实验。")
+SystemExit: 缺真实录音或噪声。请先看 experiments/m4_speech/README.md。未运行实验。
+
+======================================================================
+ERROR: test_message_only_needs_no_recordings (test_playback_plan.PlaybackPlan.test_message_only_needs_no_recordings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_playback_plan.py", line 20, in test_message_only_needs_no_recordings
+    asyncio.run(D.run())
+    ~~~~~~~~~~~^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 712, in run_until_complete
+    self.run_forever()
+    ~~~~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 683, in run_forever
+    self._run_once()
+    ~~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 2060, in _run_once
+    handle._run()
+    ~~~~~~~~~~~^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\run_interrupt_bench.py", line 107, in run
+    require_assets()
+    ~~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\common.py", line 37, in require_assets
+    raise SystemExit("缺真实录音或噪声。请先看 experiments/m4_speech/README.md。未运行实验。")
+SystemExit: 缺真实录音或噪声。请先看 experiments/m4_speech/README.md。未运行实验。
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.015s
+
+FAILED (errors=2)

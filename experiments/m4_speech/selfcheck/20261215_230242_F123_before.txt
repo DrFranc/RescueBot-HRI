@@ -1,0 +1,146 @@
+test_audio_error_then_next_request (test_recovery.Recovery.test_audio_error_then_next_request) ... ERROR
+test_barge_preserves_inquiry_and_offers_commander (test_recovery.Recovery.test_barge_preserves_inquiry_and_offers_commander) ... FAIL
+test_cached_inquiry_stream_metrics (test_recovery.Recovery.test_cached_inquiry_stream_metrics) ... ERROR
+test_late_publish_keeps_process (test_recovery.Recovery.test_late_publish_keeps_process) ... ERROR
+test_reconnect_backoff_and_resubscribe (test_recovery.Recovery.test_reconnect_backoff_and_resubscribe) ... ERROR
+test_restart_idle_and_old_packet (test_recovery.Recovery.test_restart_idle_and_old_packet) ... FAIL
+test_restart_supersedes_inflight (test_recovery.Recovery.test_restart_supersedes_inflight) ... FAIL
+
+======================================================================
+ERROR: test_audio_error_then_next_request (test_recovery.Recovery.test_audio_error_then_next_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_recovery.py", line 39, in test_audio_error_then_next_request
+    await asyncio.wait_for(self.app.drain(), 1)
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\main.py", line 134, in drain
+    raise self.failure
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\main.py", line 97, in answer
+    played = await asyncio.wait_for(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+        self.output.play(request["inquiry_text"], label, inquiry=True), remaining())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\mock.py", line 2336, in _execute_mock_call
+    raise result
+OSError: mock unplug
+
+======================================================================
+ERROR: test_cached_inquiry_stream_metrics (test_recovery.Recovery.test_cached_inquiry_stream_metrics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_recovery.py", line 74, in test_cached_inquiry_stream_metrics
+    await out.prewarm()
+          ^^^^^^^^^^^
+AttributeError: 'Output' object has no attribute 'prewarm'
+
+======================================================================
+ERROR: test_late_publish_keeps_process (test_recovery.Recovery.test_late_publish_keeps_process)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_recovery.py", line 31, in test_late_publish_keeps_process
+    await self.app.publish(Recognition().payload(q.sid, q.target), q)
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\main.py", line 49, in publish
+    raise TimeoutError(f"{q.sid} missed 11000 ms budget")
+TimeoutError: s missed 11000 ms budget
+
+======================================================================
+ERROR: test_reconnect_backoff_and_resubscribe (test_recovery.Recovery.test_reconnect_backoff_and_resubscribe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_recovery.py", line 64, in test_reconnect_backoff_and_resubscribe
+    await serve("ws://localhost", self.app, False, None)
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\bridge.py", line 25, in serve
+    async with connect(url, proxy=None, compression=None, open_timeout=5) as ws:
+               ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_recovery.py", line 50, in connect
+    raise OSError("mock offline")
+OSError: mock offline
+
+======================================================================
+FAIL: test_barge_preserves_inquiry_and_offers_commander (test_recovery.Recovery.test_barge_preserves_inquiry_and_offers_commander)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_recovery.py", line 101, in test_barge_preserves_inquiry_and_offers_commander
+    self.assertEqual([(m["source_role"], m["audio_status"]) for m in self.sent],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("commander", "ok"), ("victim_sim", "ok")])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('commander', 'ok'), ('victim_sim', 'timeout_no_response')] != [('commander', 'ok'), ('victim_sim', 'ok')]
+
+First differing element 1:
+('victim_sim', 'timeout_no_response')
+('victim_sim', 'ok')
+
+- [('commander', 'ok'), ('victim_sim', 'timeout_no_response')]
+?                                       ---- ^^^^^^^^^^^^^^
+
++ [('commander', 'ok'), ('victim_sim', 'ok')]
+?                                        ^
+
+
+======================================================================
+FAIL: test_restart_idle_and_old_packet (test_recovery.Recovery.test_restart_idle_and_old_packet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_recovery.py", line 111, in test_restart_idle_and_old_packet
+    self.assertIsNotNone(new)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_restart_supersedes_inflight (test_recovery.Recovery.test_restart_supersedes_inflight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_recovery.py", line 129, in test_restart_supersedes_inflight
+    self.assertIsNot(old, self.app.inquiry)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly identical: <Task pending name='Task-34' coro=<App.answer() running at %USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\main.py:97> wait_for=<Future pending cb=[Task.task_wakeup()] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py:459> cb=[App.check_inquiry()] created at %USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py:410>
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.373s
+
+FAILED (failures=3, errors=4)

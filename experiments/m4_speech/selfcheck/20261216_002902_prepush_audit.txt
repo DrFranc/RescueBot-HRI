@@ -1,0 +1,11 @@
+LOCAL ONLY - no push, PR, message or upload
+KST 2026-12-16 00:29:01.866487
+origin/main=ec928ef204d596b5fa80d138555cc60d3a0588e3
+audited HEAD=97f334210fe49674bf4dcac15be71af65d177299
+paths exclusively in two M4 folders=186
+max bytes=143509
+ASR strings compared (non-script, >=4 normalized chars)=36
+Checked extensions, file size, user paths, secret patterns, ASR field assignments, long non-script ASR matches, JSON syntax, Python syntax, local Markdown links and A/B/C/D and stream log hashes.
+Short words (1-3 chars), scripts and synthetic fixtures can coincide. No raw audio or weights allowed.
+Current branch snapshot only. No history rewriting.
+issues=0

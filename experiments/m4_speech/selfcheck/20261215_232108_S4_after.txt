@@ -1,0 +1,10 @@
+test_approved_two_backgrounds (test_ingest.ImportChecks.test_approved_two_backgrounds) ... ok
+test_energy_annotation_ignores_two_frame_click (test_ingest.ImportChecks.test_energy_annotation_ignores_two_frame_click) ... ok
+test_segmentation_keeps_short_pause (test_ingest.ImportChecks.test_segmentation_keeps_short_pause) ... ok
+test_short_tail_flag_does_not_hide_miss (test_ingest.ImportChecks.test_short_tail_flag_does_not_hide_miss) ... ok
+test_split_marked_only_if_endpoint_in_pause (test_ingest.ImportChecks.test_split_marked_only_if_endpoint_in_pause) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.563s
+
+OK
