@@ -1,15 +1,17 @@
-# M4 本地复核交接
+# M4 语音模块交接与复核
 
 李昊睿 · 第 16 组「废墟智援」 · 2026-12-16 韩国时间
 
-分支 `feat/m4-speech`。本轮完整自检针对 `6f45709101291179f39254047c3740c372d2d7c2`。`origin/main` 为 `ec928ef204d596b5fa80d138555cc60d3a0588e3`。最后一次提交只封存自检材料与交接说明，当前 HEAD 用 `git rev-parse feat/m4-speech` 读取。未推送，PR 未创建，暂无链接。[本地 PR 草案](PR_DRAFT.md)不代表已发布。未经李昊睿重新授权，不应推送或联系组员。
+分支 `feat/m4-speech` 已提交 [PR #10](https://github.com/DrFranc/RescueBot-HRI/pull/10)，提交时的 `origin/main` 为 `ec928ef204d596b5fa80d138555cc60d3a0588e3`。请 M1 或 M6 按[协作约定](../../COLLABORATION.md#L132)审核。最新公开 HEAD 见 [PR 提交列表](https://github.com/DrFranc/RescueBot-HRI/pull/10/commits)的最后一笔提交。
+
+公开首笔提交 [af93868](https://github.com/DrFranc/RescueBot-HRI/commit/af93868b12f6d4cadd32297a8d05dda210f29afc) 与本地归档 `b92a03e` 的 Git 文件树均为 `27912c455d6c1dec4ac1b41257ff2ae4bef22273`。完整自检对应本地 `6f45709101291179f39254047c3740c372d2d7c2`，之后只归档了日志和文档。下文七项索引使用本地提交号。原始历史含本机用户路径，留在来源电脑上。后续开发请从公开分支接续，勿把原始历史合入公开分支。
 
 ## 先看这几项
 
 - [运行及彩排](../../host_app/m4_speech/RUNNING.md)写明主力机准备和另用笔记本联机的步骤。原始模型和音频均放在 Git 之外。
 - [数据与结论](EVIDENCE.md)并列给出原始失败与复测。时间差、模拟按键和连续回放没有经过真实主力机联调。不要把声卡写入、听感或 M6 锁定混为一个指标。
 - 完整自检见[同步后记录](selfcheck/20261216_011207_premerge.txt)。12 个契约示例，M4 运行时 27、实验 73、M6 仲裁 14、M5 规则 13，共 127 个单元测试，8 个模拟场景。预检、模拟声卡、三种离线结局和静默采集也已运行。阶段日志开头的 HEAD 指各检查启动时的提交，当时尚未提交的改动随下一次提交保存。
-- [分支审查](selfcheck/20261216_011348_prepush_audit.txt)对当时 HEAD 和历史检查，封存后可再次只读运行。历次提交保留本机路径。即使之后选择 Squash，也不会从原分支擦除既有内容。
+- [分支审查](selfcheck/20261216_011348_prepush_audit.txt)记录归档前的本地历史检查。完整复现需要保留录音前脚本版本和原始对照日志的来源电脑。
 
 [只读同步](selfcheck/20261216_011154_sync_readonly.txt)未发现基线更新。[解压后复测](selfcheck/20261216_011257_snapshot_dry.txt)在独立目录使用 Windows PowerShell 重新检查隔离环境并完成静默预演。用于现场的 M4-source-6f45709.zip 只包含演示代码、只读依赖和该提交的 M4 材料，不含 .git。请把压缩包解压到单独的本地目录，进入 RescueBot-M4，再按启动说明操作。压缩包模式下运行日志的提交字段可能为 unversioned，另记文件名和校验值。复核提交与历史应使用本地原仓库。
 
@@ -45,20 +47,26 @@
 
 ## 只读复核
 
-在仓库根目录的 PowerShell 中运行。下列命令不启动音频、ROS、下载或写入项目。历史检查需要本机原资产目录。`check_stage.py` 会创建自检记录，不属于只读复核。
+在已取得该分支的仓库根目录运行。下列命令不启动音频、ROS 或下载。用 `origin/feat/m4-speech` 区分本地缓存的公开分支与当前工作分支。离线时它反映上次同步的状态。
 
 ~~~powershell
 git branch --show-current
-git rev-parse HEAD origin/main
+git rev-parse HEAD origin/feat/m4-speech origin/main
 git status --short --branch
-git log --oneline origin/main..HEAD
-git diff --name-only origin/main...HEAD
-git diff --check 29d2644..HEAD
+git log --oneline origin/main..origin/feat/m4-speech
+git diff --name-only origin/main...origin/feat/m4-speech
+git diff --check origin/main...origin/feat/m4-speech
 $py='C:\rescuebot_envs\m4\Scripts\python.exe'
-$env:RESCUEBOT_ASSETS_DIR='C:\rescuebot_assets'
 & $py -B -X utf8 interfaces/validate_contract.py --self-test
-& $py -B -X utf8 experiments/m4_speech/prepush_audit.py
 Get-Content .\experiments\m4_speech\selfcheck\20261216_011207_premerge.txt -Tail 4
+~~~
+
+仅在保留原始历史的来源电脑上继续执行下列命令。第一条核对两个版本的文件内容，退出码 0 表示相同。公开仓库和离线包均不含本地历史或私人日志，无法独立复现整段历史检查。
+
+~~~powershell
+git diff --exit-code origin/feat/m4-speech HEAD
+$env:RESCUEBOT_ASSETS_DIR='C:\rescuebot_assets'
+& $py -B -X utf8 experiments/m4_speech/prepush_audit.py
 ~~~
 
 ## 12/17 需要验证什么
