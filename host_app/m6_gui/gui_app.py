@@ -22,10 +22,25 @@ if str(THIS_DIR) not in sys.path:
 from bridge_client import (  # noqa: E402
     DEFAULT_ROSBRIDGE_URL,
     DisasterLedger,
+    MetricsLogger,
     RosbridgeClient,
-    compact_json,
+    resolve_evidence_path,
 )
 from host_monitor import HostResourceMonitor  # noqa: E402
+
+REPO_ROOT = THIS_DIR.parents[1]
+
+
+def _load_zone_ids() -> List[str]:
+    zones_file = REPO_ROOT / "interfaces" / "zones.json"
+    try:
+        data = json.loads(zones_file.read_text(encoding="utf-8"))
+        zones = list((data.get("zones") or {}).keys())
+        if zones:
+            return zones
+    except (OSError, ValueError):
+        pass
+    return ["zone_A", "zone_B", "zone_C"]
 
 
 STATE_COLORS = {
@@ -47,13 +62,16 @@ class RescueBotCommanderGUI:
         root: tk.Tk,
         client: RosbridgeClient,
         metrics_log_path: Optional[Path] = None,
+        metrics_csv_path: Optional[Path] = None,
     ) -> None:
         self.root = root
         self.client = client
-        self.metrics_log_path = metrics_log_path
+        self.metrics_logger = MetricsLogger(jsonl_path=metrics_log_path, csv_path=metrics_csv_path)
         self.ledger = DisasterLedger()
         self.host_monitor = HostResourceMonitor()
         self.host_monitor.sample()  # prime CPU delta baseline
+        self._zone_ids = _load_zone_ids()
+        self._evidence_preview_photo: Optional[ImageTk.PhotoImage] = None
 
         self.root.title("RescueBot-HRI · M6 四宫格指挥控制台")
         self.root.geometry("1280x820")
@@ -169,7 +187,19 @@ class RescueBotCommanderGUI:
         )
         self.reset_btn.pack(side="left", padx=2)
 
+        # Zone-targeted navigation row (navigate_to)
+        nav_row = ttk.Frame(br)
+        nav_row.grid(row=1, column=0, sticky="ew", padx=4, pady=(0, 4))
+        ttk.Label(nav_row, text="定向导航:").pack(side="left", padx=(0, 4))
+        self.zone_var = tk.StringVar(value=self._zone_ids[0])
+        self.zone_combo = ttk.Combobox(
+            nav_row, textvariable=self.zone_var, values=self._zone_ids, width=10, state="readonly"
+        )
+        self.zone_combo.pack(side="left", padx=2)
+        ttk.Button(nav_row, text="前往该区域", command=self._on_navigate_zone).pack(side="left", padx=4)
+
         # Disaster Ledger Treeview
+        br.rowconfigure(2, weight=1)
         cols = ("target_id", "class_id", "status", "interaction_state", "clues", "verified")
         self.ledger_tree = ttk.Treeview(br, columns=cols, show="headings", height=6)
         headers = {
@@ -184,12 +214,15 @@ class RescueBotCommanderGUI:
         for c in cols:
             self.ledger_tree.heading(c, text=headers[c])
             self.ledger_tree.column(c, width=widths[c], anchor="w")
-        self.ledger_tree.grid(row=1, column=0, sticky="nsew", padx=4, pady=2)
+        self.ledger_tree.grid(row=2, column=0, sticky="nsew", padx=4, pady=2)
 
         ledger_actions = ttk.Frame(br)
-        ledger_actions.grid(row=2, column=0, sticky="ew", padx=4, pady=2)
+        ledger_actions.grid(row=3, column=0, sticky="ew", padx=4, pady=2)
         ttk.Button(ledger_actions, text="人工确认选中目标 (confirm_target)", command=self._on_confirm_target).pack(
             side="left"
+        )
+        ttk.Button(ledger_actions, text="查看证据图", command=self._on_preview_selected_evidence).pack(
+            side="left", padx=4
         )
         self.hb_toggle_var = tk.BooleanVar(value=True)
         ttk.Checkbutton(
@@ -205,7 +238,7 @@ class RescueBotCommanderGUI:
         self.metrics_label = tk.Label(
             br, textvariable=self.metrics_var, font=("Consolas", 9), anchor="w"
         )
-        self.metrics_label.grid(row=3, column=0, sticky="ew", padx=4, pady=4)
+        self.metrics_label.grid(row=4, column=0, sticky="ew", padx=4, pady=4)
 
     # ------------------------------------------------------------------
     # Button Handlers
@@ -228,6 +261,12 @@ class RescueBotCommanderGUI:
         if confirmed:
             self._send_cmd("reset_estop", params={}, operator_confirm=True)
 
+    def _on_navigate_zone(self) -> None:
+        zone_id = self.zone_var.get().strip()
+        if not zone_id:
+            return
+        self._send_cmd("navigate_to", params={"zone_id": zone_id})
+
     def _on_confirm_target(self) -> None:
         sel = self.ledger_tree.selection()
         if not sel:
@@ -237,6 +276,44 @@ class RescueBotCommanderGUI:
         self.ledger.mark_human_verified(target_id, True)
         self._refresh_ledger_tree()
         self._send_cmd("confirm_target", params={"target_id": target_id, "human_verified": True})
+
+    def _on_preview_selected_evidence(self) -> None:
+        sel = self.ledger_tree.selection()
+        if not sel:
+            messagebox.showinfo("提示", "请先在灾情台账中选中一个目标。")
+            return
+        self._open_evidence_preview(str(sel[0]))
+
+    def _open_evidence_preview(self, target_id: str) -> None:
+        entry = self.ledger.entries.get(target_id)
+        if entry is None:
+            return
+        resolved = resolve_evidence_path(entry.evidence_path)
+        win = tk.Toplevel(self.root)
+        win.title(f"目标 {entry.target_id} 证据预览")
+        win.geometry("520x460")
+        info = (
+            f"目标: {entry.target_id} ({entry.class_id}) | 状态: {entry.status}\n"
+            f"坐标: {entry.map_xy} | 置信度: {entry.score:.2f} | 交互: {entry.interaction_state}\n"
+            f"线索: {'；'.join(entry.clues) if entry.clues else '暂无'}\n"
+            f"证据路径: {resolved or entry.evidence_path or '--'}"
+        )
+        ttk.Label(win, text=info, justify="left").pack(anchor="w", padx=10, pady=8)
+        if resolved is not None and resolved.is_file():
+            try:
+                img = Image.open(resolved)
+                img.thumbnail((480, 320))
+                self._evidence_preview_photo = ImageTk.PhotoImage(img)
+                tk.Label(win, image=self._evidence_preview_photo, bg="#0f172a").pack(padx=10, pady=6)
+                return
+            except Exception as exc:
+                ttk.Label(win, text=f"图像解码失败: {exc}", foreground="#dc2626").pack(padx=10, pady=12)
+                return
+        ttk.Label(
+            win,
+            text="本地暂未找到该证据图像文件（跨机运行或尚未抓拍保存）。",
+            foreground="#64748b",
+        ).pack(padx=10, pady=24)
 
     def _on_toggle_heartbeat(self) -> None:
         enabled = self.hb_toggle_var.get()
@@ -290,6 +367,10 @@ class RescueBotCommanderGUI:
             if self.ledger.apply_task_cmd(data) is not None:
                 self._refresh_ledger_tree()
                 self._redraw_map_overlays()
+        elif topic == "/hri/victim_audio_req":
+            self._append_log(
+                f"[INQUIRY:{data.get('target_id')}/{data.get('session_id')}] {data.get('inquiry_text', '')}"
+            )
         elif topic == "/map":
             self._render_map(data)
         elif topic == "/robot_pose":
@@ -358,13 +439,10 @@ class RescueBotCommanderGUI:
         )
         self.metrics_label.config(fg="#dc2626" if (ram_alert or rtf_alert) else "#111827")
 
-        if self.metrics_log_path is not None:
-            try:
-                self.metrics_log_path.parent.mkdir(parents=True, exist_ok=True)
-                with self.metrics_log_path.open("a", encoding="utf-8") as fh:
-                    fh.write(compact_json(enriched) + "\n")
-            except OSError:
-                pass
+        try:
+            self.metrics_logger.write(enriched)
+        except OSError:
+            pass
 
     # ------------------------------------------------------------------
     # Rendering Helpers
@@ -445,6 +523,7 @@ class RescueBotCommanderGUI:
                     f"目标 {e.target_id} ({e.class_id}) | 坐标={e.map_xy} | 置信度={e.score:.2f} | "
                     f"交互={e.interaction_state} | 证据={e.evidence_path}"
                 )
+                self._open_evidence_preview(tid)
                 return
 
     def _render_camera(self, msg: dict) -> None:
@@ -494,7 +573,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="RescueBot-HRI M6 4-Panel Commander GUI")
     parser.add_argument("--url", default=DEFAULT_ROSBRIDGE_URL, help="rosbridge WebSocket URL")
     parser.add_argument("--demo", action="store_true", help="start local rosbridge stub backed by ArbitratorCore")
-    parser.add_argument("--metrics-log", type=Path, default=None, help="optional JSONL file path to log /system/metrics")
+    parser.add_argument("--metrics-log", type=Path, default=None, help="optional JSONL file path to log /system/metrics (also writes sidecar .csv)")
+    parser.add_argument("--metrics-csv", type=Path, default=None, help="optional explicit CSV file path to log /system/metrics")
     args = parser.parse_args()
 
     stub = None
@@ -508,7 +588,12 @@ def main() -> int:
 
     root = tk.Tk()
     client = RosbridgeClient(url=url, heartbeat_hz=5.0)
-    app = RescueBotCommanderGUI(root=root, client=client, metrics_log_path=args.metrics_log)
+    app = RescueBotCommanderGUI(
+        root=root,
+        client=client,
+        metrics_log_path=args.metrics_log,
+        metrics_csv_path=args.metrics_csv,
+    )
 
     def _on_close() -> None:
         client.stop()

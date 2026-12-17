@@ -35,14 +35,16 @@ class TrialRecord:
     case: str
     passed: bool
     state_estop_ms: Optional[float]
+    robot_stopped_ms: Optional[float]
     estop_reason: Optional[str]
     task_cmd_blocked: bool
     reset_ok: bool
     note: str = ""
 
 
-def _wait_state(
+def _wait_topic(
     client: RosbridgeClient,
+    target_topic: str,
     predicate: Callable[[dict], bool],
     timeout_s: float = 4.0,
 ) -> Optional[dict]:
@@ -52,11 +54,20 @@ def _wait_state(
             topic, data = client.incoming.get(timeout=0.05)
         except queue.Empty:
             continue
-        if topic == "/system/state" and isinstance(data, dict):
-            validate("/system/state", data)
+        if topic == target_topic and isinstance(data, dict):
+            if target_topic.startswith(("/system/", "/hri/", "/hazard/")):
+                validate(target_topic, data)
             if predicate(data):
                 return data
     return None
+
+
+def _wait_state(
+    client: RosbridgeClient,
+    predicate: Callable[[dict], bool],
+    timeout_s: float = 4.0,
+) -> Optional[dict]:
+    return _wait_topic(client, "/system/state", predicate, timeout_s=timeout_s)
 
 
 def _drain_incoming(client: RosbridgeClient) -> None:
@@ -109,6 +120,12 @@ def run_benchmark(
             client.send_gui_cmd("estop")
             st = _wait_state(client, lambda s: s["state"] == "ESTOP" and s["estop_locked"], timeout_s=3.0)
             estop_ms = round((time.monotonic() - t0) * 1000.0, 2) if st else None
+            stopped_st = (
+                st
+                if (st and st.get("robot_stopped"))
+                else _wait_state(client, lambda s: s["state"] == "ESTOP" and s["robot_stopped"], timeout_s=3.0)
+            )
+            stopped_ms = round((time.monotonic() - t0) * 1000.0, 2) if stopped_st else None
 
             # Verify /hri/task_cmd CANNOT clear L0
             client.publish_json(
@@ -143,6 +160,7 @@ def run_benchmark(
                     case="l0_gui_estop_lock_and_reset",
                     passed=bool(st and blocked and reset_ok),
                     state_estop_ms=estop_ms,
+                    robot_stopped_ms=stopped_ms,
                     estop_reason=st.get("estop_reason") if st else None,
                     task_cmd_blocked=blocked,
                     reset_ok=reset_ok,
@@ -171,6 +189,12 @@ def run_benchmark(
             )
             st = _wait_state(client, lambda s: s["state"] == "ESTOP" and s["estop_locked"], timeout_s=3.0)
             estop_ms = round((time.monotonic() - t0) * 1000.0, 2) if st else None
+            stopped_st = (
+                st
+                if (st and st.get("robot_stopped"))
+                else _wait_state(client, lambda s: s["state"] == "ESTOP" and s["robot_stopped"], timeout_s=3.0)
+            )
+            stopped_ms = round((time.monotonic() - t0) * 1000.0, 2) if stopped_st else None
 
             _wait_state(client, lambda s: s["can_reset_estop"], timeout_s=2.0)
             client.send_gui_cmd("reset_estop", operator_confirm=True)
@@ -183,6 +207,7 @@ def run_benchmark(
                     case="l0_gesture_open_palm_preempts_l3",
                     passed=bool(st and st.get("estop_reason") == "gesture_open_palm" and reset_ok),
                     state_estop_ms=estop_ms,
+                    robot_stopped_ms=stopped_ms,
                     estop_reason=st.get("estop_reason") if st else None,
                     task_cmd_blocked=True,
                     reset_ok=reset_ok,
@@ -216,9 +241,107 @@ def run_benchmark(
                 case="l0_heartbeat_disconnect",
                 passed=bool(st and cannot_reset_while_down and reset_ok),
                 state_estop_ms=disc_ms,
+                robot_stopped_ms=None,
                 estop_reason=st.get("estop_reason") if st else None,
                 task_cmd_blocked=cannot_reset_while_down,
                 reset_ok=reset_ok,
+            )
+        )
+
+        # --------------------------------------------------------------
+        # Case 4: Scenario D dual-object INTERACTING (M2 -> M6 -> M5 5-cond exit)
+        # --------------------------------------------------------------
+        _wait_state(client, lambda s: s["state"] == "IDLE" and s["robot_stopped"], timeout_s=3.0)
+        _drain_incoming(client)
+        target_id = f"V{uuid.uuid4().hex[:4].upper()}"
+        t0 = time.monotonic()
+        client.publish_json(
+            "/hazard/detections",
+            {
+                "schema_version": "1.0",
+                "event_id": f"bench-det-{uuid.uuid4().hex[:8]}",
+                "target_id": target_id,
+                "class_id": "victim_marker",
+                "status": "confirmed",
+                "review_reason": None,
+                "map_xy": [3.85, 0.8],
+                "score": 0.95,
+                "pose_cue": "fallen",
+                "evidence_path": f"C:/rescuebot_assets/evidence/{target_id}.jpg",
+                "victim_audio_id": target_id,
+                "interaction_state": "unvisited",
+                "ts_ms": int(time.time() * 1000),
+            },
+        )
+        req = _wait_topic(
+            client,
+            "/hri/victim_audio_req",
+            lambda m: m.get("target_id") == target_id,
+            timeout_s=3.0,
+        )
+        enter_ms = round((time.monotonic() - t0) * 1000.0, 2) if req else None
+        st_inter = _wait_state(
+            client,
+            lambda s: s["state"] == "INTERACTING" and s.get("active_target_id") == target_id,
+            timeout_s=2.0,
+        )
+
+        # Wrong trace_id MUST be ignored
+        client.publish_json(
+            "/hri/task_cmd",
+            {
+                "schema_version": "1.0",
+                "task_id": f"bench-vic-bad-{target_id}",
+                "trace_id": "wrong-session-id",
+                "source_role": "victim_sim",
+                "action": "update_victim_record",
+                "params": {"target_id": target_id, "clues": ["stale"], "interaction_state": "responded"},
+                "validated": True,
+                "ttl_ms": 10000,
+                "reply_text": "stale",
+                "sop_citations": [],
+                "ts_ms": int(time.time() * 1000),
+            },
+        )
+        time.sleep(0.2)
+        still_inter = _wait_state(client, lambda s: True, timeout_s=1.0)
+        stale_blocked = bool(still_inter and still_inter["state"] == "INTERACTING")
+
+        # Matching 5-condition update exits INTERACTING back to IDLE
+        exited = False
+        if req is not None:
+            client.publish_json(
+                "/hri/task_cmd",
+                {
+                    "schema_version": "1.0",
+                    "task_id": f"bench-vic-ok-{target_id}",
+                    "trace_id": req["session_id"],
+                    "source_role": "victim_sim",
+                    "action": "update_victim_record",
+                    "params": {
+                        "target_id": target_id,
+                        "clues": ["听到呼救回应"],
+                        "interaction_state": "responded",
+                    },
+                    "validated": True,
+                    "ttl_ms": 10000,
+                    "reply_text": "已更新台账",
+                    "sop_citations": [],
+                    "ts_ms": int(time.time() * 1000),
+                },
+            )
+            exited = _wait_state(client, lambda s: s["state"] == "IDLE", timeout_s=3.0) is not None
+
+        records.append(
+            TrialRecord(
+                trial=1,
+                case="scenario_d_dual_object_interacting",
+                passed=bool(req and st_inter and stale_blocked and exited),
+                state_estop_ms=enter_ms,
+                robot_stopped_ms=None,
+                estop_reason=None,
+                task_cmd_blocked=stale_blocked,
+                reset_ok=exited,
             )
         )
     finally:

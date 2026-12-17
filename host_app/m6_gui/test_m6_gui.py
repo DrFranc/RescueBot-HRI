@@ -17,9 +17,11 @@ for p in (str(REPO_ROOT), str(GUI_DIR)):
 from interfaces.validate_contract import validate  # noqa: E402
 from bridge_client import (  # noqa: E402
     DisasterLedger,
+    MetricsLogger,
     RosbridgeClient,
     build_gui_cmd,
     build_heartbeat_payload,
+    resolve_evidence_path,
 )
 from local_stub_server import LocalRosbridgeStub  # noqa: E402
 
@@ -137,6 +139,43 @@ class TestM6GuiContracts(unittest.TestCase):
     def test_publish_json_includes_rosbridge_type_field(self) -> None:
         src = (GUI_DIR / "bridge_client.py").read_text(encoding="utf-8")
         self.assertIn('"type": "std_msgs/msg/String"', src)
+
+    def test_resolve_evidence_path_and_metrics_logger(self) -> None:
+        import tempfile
+
+        p_wsl = resolve_evidence_path("/mnt/c/rescuebot_assets/evidence/V01.jpg")
+        self.assertEqual(p_wsl, Path("C:/rescuebot_assets/evidence/V01.jpg"))
+        p_win = resolve_evidence_path("C:/rescuebot_assets/evidence/V01.jpg")
+        self.assertEqual(p_win, Path("C:/rescuebot_assets/evidence/V01.jpg"))
+        p_rel = resolve_evidence_path("evidence/V01.jpg", assets_dir=Path("C:/rescuebot_assets"))
+        self.assertEqual(p_rel, Path("C:/rescuebot_assets/evidence/V01.jpg"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            jsonl_path = Path(tmp) / "m6_metrics.jsonl"
+            logger = MetricsLogger(jsonl_path=jsonl_path)
+            logger.write(
+                {
+                    "schema_version": "1.0",
+                    "gazebo_rtf": 0.99,
+                    "bridge_rtt_ms": 2.1,
+                    "host_ram_pct": 74.0,
+                    "host_cpu_pct": 35.0,
+                    "wsl_ram_mb": 1600.0,
+                    "m2_fps": 8.0,
+                    "m3_fps": None,
+                    "m3_p95_ms": None,
+                    "m4_asr_rtf": None,
+                    "node_health": {"m1_sim_nav": True, "m2_vision": True},
+                    "ts_ms": 1764912000000,
+                }
+            )
+            self.assertTrue(jsonl_path.is_file())
+            csv_path = jsonl_path.with_suffix(".csv")
+            self.assertTrue(csv_path.is_file())
+            csv_lines = csv_path.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(csv_lines), 2)
+            self.assertIn("gazebo_rtf", csv_lines[0])
+            self.assertIn("0.99", csv_lines[1])
 
 
 class TestRosbridgeLoopback(unittest.TestCase):

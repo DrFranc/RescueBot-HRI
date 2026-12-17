@@ -264,6 +264,8 @@ class ArbitratorCore:
         self._nav_action_available: bool = False
         self._nav_ever_ready: bool = False
         self._client_heartbeats: Dict[str, float] = {}
+        self._last_m2_det_mono: Optional[float] = None
+        self._m2_det_stamps: Deque[float] = deque(maxlen=128)
 
         # Dual-object interaction tracking
         self._pending_target: Optional[PendingTarget] = None
@@ -741,6 +743,9 @@ class ArbitratorCore:
     def on_detection(self, payload: dict) -> StepOutput:
         """Handle /hazard/detections from M2 to trigger dual-object INTERACTING."""
         out = StepOutput()
+        now_mono = self._mono()
+        self._last_m2_det_mono = now_mono
+        self._m2_det_stamps.append(now_mono)
         # L3 visual detection must NEVER preempt L0 ESTOP, L2 PAUSED, or an active INTERACTING session
         if self.estop_locked or self.state in ("PAUSED", "INTERACTING"):
             return out
@@ -1147,8 +1152,20 @@ class ArbitratorCore:
 
     def build_metrics_payload(self) -> dict:
         now_mono = self._mono()
+        while self._m2_det_stamps and (now_mono - self._m2_det_stamps[0]) > 5.0:
+            self._m2_det_stamps.popleft()
+        computed_m2_fps: Optional[float] = self._extra_metrics["m2_fps"]
+        if computed_m2_fps is None and len(self._m2_det_stamps) >= 2:
+            span = self._m2_det_stamps[-1] - self._m2_det_stamps[0]
+            if span > 0.05:
+                computed_m2_fps = round((len(self._m2_det_stamps) - 1) / span, 2)
+
         node_health = {
             "m1_sim_nav": not self.has_node_fault(now_mono),
+            "m2_vision": (
+                self._last_m2_det_mono is not None
+                and (now_mono - self._last_m2_det_mono) <= 5.0
+            ),
             "host_bridge": self._is_host_heartbeat_fresh(now_mono),
             "m3_gesture": (
                 "m3_gesture" in self._client_heartbeats
@@ -1174,7 +1191,7 @@ class ArbitratorCore:
             "host_ram_pct": self._extra_metrics["host_ram_pct"],
             "host_cpu_pct": self._extra_metrics["host_cpu_pct"],
             "wsl_ram_mb": self._extra_metrics["wsl_ram_mb"],
-            "m2_fps": self._extra_metrics["m2_fps"],
+            "m2_fps": computed_m2_fps,
             "m3_fps": self._extra_metrics["m3_fps"],
             "m3_p95_ms": self._extra_metrics["m3_p95_ms"],
             "m4_asr_rtf": self._extra_metrics["m4_asr_rtf"],
