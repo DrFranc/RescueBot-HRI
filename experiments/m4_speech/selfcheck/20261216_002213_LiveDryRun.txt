@@ -1,0 +1,94 @@
+Python 3.13.14 assets C:\rescuebot_assets
+Preflight C:\rescuebot_assets\m4_logs\preflight-20261216-002214-7c4dd1e7.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:22:19,682 [INFO] download models from model hub: ms
+2026-12-16 00:22:19,687 [WARNING] trust_remote_code: False
+2026-12-16 00:22:19,693 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:22:19,693 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:22:19,698 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:22:19,698 [INFO] excludes: None
+2026-12-16 00:22:19,699 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:22:19,700 [INFO] download models from model hub: ms
+2026-12-16 00:22:19,709 [WARNING] trust_remote_code: False
+2026-12-16 00:22:20,325 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:22:20,328 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:22:20,928 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:22:20,928 [INFO] excludes: None
+2026-12-16 00:22:20,989 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+{'name': 'V01.wav', 'sha256': 'a22b297544c358a140911fc6ca2c6b219148b105e9a0d9545494cbdeba9ec013', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 2.98, 'peak_dbfs': -3.53, 'intervals_ms': [[300, 2960]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 8994.375, 'result': 'PASS', 'reasons': []}
+{'name': 'V02.wav', 'sha256': 'c5ea991e46c0697db25c733a842dd4a4fb3845f2151cee9af6e43056f66fb6b8', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 3.82, 'peak_dbfs': -2.83, 'intervals_ms': [[300, 3800]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 9834.375, 'result': 'PASS', 'reasons': []}
+M4 logs C:\rescuebot_assets\m4_live\20261216_002221_184666
+Case normal samples C:\rescuebot_assets\victim_audio
+JSONL: C:\rescuebot_assets\m4_live\20261216_002221_184666\m4-20261216-002221-0fa79472.jsonl
+PASS mock_publisher dry-run [('victim_sim', 'ok')] ROS=False mic=False speaker=False
+M4 C:\rescuebot_assets\m4_live\20261216_002221_184666\m4-20261216-002221-0fa79472.jsonl
+C:\rescuebot_assets\m4_live\20261216_002222_784243\summary.csv
+C:\rescuebot_assets\m4_live\20261216_002222_784243\summary.md
+Python 3.13.14 assets C:\rescuebot_assets
+Preflight C:\rescuebot_assets\m4_logs\preflight-20261216-002224-40e3b81e.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:22:29,909 [INFO] download models from model hub: ms
+2026-12-16 00:22:29,919 [WARNING] trust_remote_code: False
+2026-12-16 00:22:29,930 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:22:29,930 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:22:29,940 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:22:29,940 [INFO] excludes: None
+2026-12-16 00:22:29,941 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:22:29,943 [INFO] download models from model hub: ms
+2026-12-16 00:22:29,960 [WARNING] trust_remote_code: False
+2026-12-16 00:22:31,055 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:22:31,060 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:22:31,732 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:22:31,732 [INFO] excludes: None
+2026-12-16 00:22:31,798 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+{'name': 'V01.wav', 'sha256': 'a22b297544c358a140911fc6ca2c6b219148b105e9a0d9545494cbdeba9ec013', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 2.98, 'peak_dbfs': -3.53, 'intervals_ms': [[300, 2960]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 8994.375, 'result': 'PASS', 'reasons': []}
+{'name': 'V02.wav', 'sha256': 'c5ea991e46c0697db25c733a842dd4a4fb3845f2151cee9af6e43056f66fb6b8', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 3.82, 'peak_dbfs': -2.83, 'intervals_ms': [[300, 3800]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 9834.375, 'result': 'PASS', 'reasons': []}
+M4 logs C:\rescuebot_assets\m4_live\20261216_002231_980303
+Case missing samples C:\rescuebot_assets\m4_live\20261216_002231_980303\fixtures\empty
+JSONL: C:\rescuebot_assets\m4_live\20261216_002231_980303\m4-20261216-002232-ba476294.jsonl
+PASS mock_publisher dry-run [('victim_sim', 'timeout_no_response')] ROS=False mic=False speaker=False
+M4 C:\rescuebot_assets\m4_live\20261216_002231_980303\m4-20261216-002232-ba476294.jsonl
+C:\rescuebot_assets\m4_live\20261216_002233_156036\summary.csv
+C:\rescuebot_assets\m4_live\20261216_002233_156036\summary.md
+Python 3.13.14 assets C:\rescuebot_assets
+Preflight C:\rescuebot_assets\m4_logs\preflight-20261216-002234-791be19d.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:22:40,625 [INFO] download models from model hub: ms
+2026-12-16 00:22:40,631 [WARNING] trust_remote_code: False
+2026-12-16 00:22:40,636 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:22:40,637 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:22:40,642 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:22:40,642 [INFO] excludes: None
+2026-12-16 00:22:40,642 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:22:40,643 [INFO] download models from model hub: ms
+2026-12-16 00:22:40,652 [WARNING] trust_remote_code: False
+2026-12-16 00:22:41,289 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:22:41,291 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:22:41,776 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:22:41,777 [INFO] excludes: None
+2026-12-16 00:22:41,840 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+{'name': 'V01.wav', 'sha256': 'a22b297544c358a140911fc6ca2c6b219148b105e9a0d9545494cbdeba9ec013', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 2.98, 'peak_dbfs': -3.53, 'intervals_ms': [[300, 2960]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 8994.375, 'result': 'PASS', 'reasons': []}
+{'name': 'V02.wav', 'sha256': 'c5ea991e46c0697db25c733a842dd4a4fb3845f2151cee9af6e43056f66fb6b8', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 3.82, 'peak_dbfs': -2.83, 'intervals_ms': [[300, 3800]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 9834.375, 'result': 'PASS', 'reasons': []}
+M4 logs C:\rescuebot_assets\m4_live\20261216_002242_049571
+Case lowsnr samples C:\rescuebot_assets\m4_live\20261216_002242_049571\fixtures\lowsnr\victim_audio
+JSONL: C:\rescuebot_assets\m4_live\20261216_002242_049571\m4-20261216-002242-b1d93546.jsonl
+PASS mock_publisher dry-run [('victim_sim', 'low_snr_rejected')] ROS=False mic=False speaker=False
+M4 C:\rescuebot_assets\m4_live\20261216_002242_049571\m4-20261216-002242-b1d93546.jsonl
+C:\rescuebot_assets\m4_live\20261216_002243_441255\summary.csv
+C:\rescuebot_assets\m4_live\20261216_002243_441255\summary.md
+exit=0

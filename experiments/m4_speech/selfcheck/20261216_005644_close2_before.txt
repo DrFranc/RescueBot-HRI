@@ -1,0 +1,68 @@
+test_b04_measured_buffers (test_continuous_evidence.ContinuousEvidence.test_b04_measured_buffers) ... ERROR
+test_no_lost_segments_or_silent_reordering (test_continuous_evidence.ContinuousEvidence.test_no_lost_segments_or_silent_reordering) ... ERROR
+test_priority_and_censoring (test_continuous_evidence.ContinuousEvidence.test_priority_and_censoring) ... ERROR
+test_threshold_documentation (test_continuous_evidence.ContinuousEvidence.test_threshold_documentation) ...
+  test_threshold_documentation (test_continuous_evidence.ContinuousEvidence.test_threshold_documentation) (name='EVIDENCE.md') ... FAIL
+  test_threshold_documentation (test_continuous_evidence.ContinuousEvidence.test_threshold_documentation) (name='README.md') ... FAIL
+
+======================================================================
+ERROR: test_b04_measured_buffers (test_continuous_evidence.ContinuousEvidence.test_b04_measured_buffers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_continuous_evidence.py", line 38, in test_b04_measured_buffers
+    data = [r for r in rows("B_continuous_actions.csv") if r["overlaps"]=="B04"]
+                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_continuous_evidence.py", line 11, in rows
+    with (HERE/"results"/name).open(encoding="utf-8-sig", newline="") as f:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '%USERPROFILE%\\Desktop\\极其人\\RescueBot-HRI\\experiments\\m4_speech\\results\\B_continuous_actions.csv'
+
+======================================================================
+ERROR: test_no_lost_segments_or_silent_reordering (test_continuous_evidence.ContinuousEvidence.test_no_lost_segments_or_silent_reordering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_continuous_evidence.py", line 24, in test_no_lost_segments_or_silent_reordering
+    after = rows("B_continuous_actions.csv")
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_continuous_evidence.py", line 11, in rows
+    with (HERE/"results"/name).open(encoding="utf-8-sig", newline="") as f:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '%USERPROFILE%\\Desktop\\极其人\\RescueBot-HRI\\experiments\\m4_speech\\results\\B_continuous_actions.csv'
+
+======================================================================
+ERROR: test_priority_and_censoring (test_continuous_evidence.ContinuousEvidence.test_priority_and_censoring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_continuous_evidence.py", line 18, in test_priority_and_censoring
+    self.assertLess(doc.index("### 连续回放"), doc.index("窗口受句间隔限制，800 ms 档以删失为主，不用于判断漏检"))
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^
+ValueError: substring not found
+
+======================================================================
+FAIL: test_threshold_documentation (test_continuous_evidence.ContinuousEvidence.test_threshold_documentation) (name='EVIDENCE.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_continuous_evidence.py", line 48, in test_threshold_documentation
+    self.assertTrue("模拟模式检查的是 11000 ms 硬预算，10500 ms 是真实声卡的验收线。" in (HERE/name).read_text(encoding="utf8"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_threshold_documentation (test_continuous_evidence.ContinuousEvidence.test_threshold_documentation) (name='README.md')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_continuous_evidence.py", line 48, in test_threshold_documentation
+    self.assertTrue("模拟模式检查的是 11000 ms 硬预算，10500 ms 是真实声卡的验收线。" in (HERE/name).read_text(encoding="utf8"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+FAILED (failures=2, errors=3)
+exit=1

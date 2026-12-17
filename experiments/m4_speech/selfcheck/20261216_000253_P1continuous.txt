@@ -1,0 +1,34 @@
+C:\rescuebot_assets\m4_experiments\estop-20261216-000256-ebba86b2.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:03:01,870 [INFO] download models from model hub: ms
+2026-12-16 00:03:01,877 [WARNING] trust_remote_code: False
+2026-12-16 00:03:01,883 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:03:01,883 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:03:01,890 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:03:01,890 [INFO] excludes: None
+2026-12-16 00:03:01,890 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:03:01,891 [INFO] download models from model hub: ms
+2026-12-16 00:03:01,901 [WARNING] trust_remote_code: False
+2026-12-16 00:03:02,520 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:03:02,524 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:03:03,300 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:03:03,300 [INFO] excludes: None
+2026-12-16 00:03:03,378 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+{'vad_ms': [450, 1610], 'snr_db': 33.093, 'status': 'ok', 'hit': False, 'rolling_db': None, 'rolling_status': 'low_snr_rejected', 'rolling_hit': False, 'ids': ['A19']}
+{'vad_ms': [2440, 3740], 'snr_db': 31.913, 'status': 'ok', 'hit': False, 'rolling_db': 29.631, 'rolling_status': 'ok', 'rolling_hit': False, 'ids': ['A20']}
+{'vad_ms': [4330, 5620], 'snr_db': 35.218, 'status': 'ok', 'hit': False, 'rolling_db': 35.415, 'rolling_status': 'ok', 'rolling_hit': False, 'ids': ['A21']}
+{'vad_ms': [6280, 7690], 'snr_db': 31.114, 'status': 'ok', 'hit': True, 'rolling_db': 34.621, 'rolling_status': 'ok', 'rolling_hit': True, 'ids': ['A22']}
+{'vad_ms': [8260, 9960], 'snr_db': 30.639, 'status': 'ok', 'hit': False, 'rolling_db': 29.156, 'rolling_status': 'ok', 'rolling_hit': False, 'ids': ['A23']}
+{'vad_ms': [10670, 12210], 'snr_db': 27.964, 'status': 'ok', 'hit': True, 'rolling_db': 26.68, 'rolling_status': 'ok', 'rolling_hit': True, 'ids': ['A24']}
+{'vad_ms': [13380, 14910], 'snr_db': 36.183, 'status': 'ok', 'hit': True, 'rolling_db': 34.815, 'rolling_status': 'ok', 'rolling_hit': True, 'ids': ['A25']}
+{'vad_ms': [15920, 17490], 'snr_db': 32.939, 'status': 'ok', 'hit': True, 'rolling_db': 31.93, 'rolling_status': 'ok', 'rolling_hit': True, 'ids': ['A26']}
+{'vad_ms': [18000, 19830], 'snr_db': 36.149, 'status': 'ok', 'hit': True, 'rolling_db': 37.154, 'rolling_status': 'ok', 'rolling_hit': True, 'ids': ['A27']}
+{'vad_ms': [20140, 22400], 'snr_db': 28.095, 'status': 'ok', 'hit': False, 'rolling_db': 34.938, 'rolling_status': 'ok', 'rolling_hit': False, 'ids': ['A28']}
+{'vad_ms': [22740, 24850], 'snr_db': 26.806, 'status': 'ok', 'hit': False, 'rolling_db': 24.434, 'rolling_status': 'ok', 'rolling_hit': False, 'ids': ['A29']}
+{'vad_ms': [25340, 27120], 'snr_db': 31.53, 'status': 'ok', 'hit': False, 'rolling_db': 34.738, 'rolling_status': 'ok', 'rolling_hit': False, 'ids': ['A30']}
+exit=0

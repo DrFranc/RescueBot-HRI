@@ -1,0 +1,9 @@
+test_frozen_audio_located_by_hash (test_replay.Replay.test_frozen_audio_located_by_hash) ... ok
+{'target': 'V01', 'trial': 1, 'cold': False, 'status': 'timeout_no_response', 'final_count': 1, 'm6': ['IDLE', 'INTERACTING', 'IDLE'], 'rejected': [], 'gui': 'no_response', 'm5': 'no_response', 'elapsed_ms': 0.175, 'pcm_seconds': [], 'mock_sink_elapsed_ms': 13.6, 'passed': True}
+test_missing_replay_preserves_contract (test_replay.Replay.test_missing_replay_preserves_contract) ... ok
+test_selfcheck_paths_never_log_user_speech (test_replay.Replay.test_selfcheck_paths_never_log_user_speech) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.069s
+
+OK

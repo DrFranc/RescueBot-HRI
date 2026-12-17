@@ -1,0 +1,18 @@
+test_alignment_and_ledger_distinction (test_live_summary.LiveSummary.test_alignment_and_ledger_distinction) ... ok
+test_bad_log_not_summarized_as_success (test_live_summary.LiveSummary.test_bad_log_not_summarized_as_success) ... ok
+test_duplicate_without_anchor_stays_unmatched (test_live_summary.LiveSummary.test_duplicate_without_anchor_stays_unmatched) ... ok
+test_latest_and_incomplete (test_live_summary.LiveSummary.test_latest_and_incomplete) ... ok
+test_match_first_lock_never_wrong_reason (test_live_summary.LiveSummary.test_match_first_lock_never_wrong_reason) ... ok
+test_mixed_captures_ledger_snapshot (test_live_summary.LiveSummary.test_mixed_captures_ledger_snapshot) ... ok
+test_no_timestamp_substitution_for_publish (test_live_summary.LiveSummary.test_no_timestamp_substitution_for_publish) ... ok
+test_passive_observer_command_not_gui_write (test_live_summary.LiveSummary.test_passive_observer_command_not_gui_write) ... ok
+test_repeated_id_timestamp_resolves_observer_states (test_live_summary.LiveSummary.test_repeated_id_timestamp_resolves_observer_states) ... ok
+test_same_session_new_request_and_duplicate_final (test_live_summary.LiveSummary.test_same_session_new_request_and_duplicate_final) ... ok
+test_scoped_audio_and_reconnect (test_live_summary.LiveSummary.test_scoped_audio_and_reconnect) ... ok
+test_sessionless_lock_requires_asr_and_reason (test_live_summary.LiveSummary.test_sessionless_lock_requires_asr_and_reason) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.064s
+
+OK
+exit=0

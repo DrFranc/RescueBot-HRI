@@ -1,0 +1,7 @@
+test_rehearsal_plan_and_original_default (test_r1_count.R1Count.test_rehearsal_plan_and_original_default) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit=0

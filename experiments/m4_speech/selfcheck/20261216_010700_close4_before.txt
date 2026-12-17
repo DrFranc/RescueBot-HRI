@@ -1,0 +1,33 @@
+test_latest_and_history_have_same_blockers (test_prepush.BranchPrivacy.test_latest_and_history_have_same_blockers) ... ERROR
+test_old_paths_counted_but_block_current_tree (test_prepush.BranchPrivacy.test_old_paths_counted_but_block_current_tree) ... ERROR
+test_removed_file_still_flagged (test_prepush.BranchPrivacy.test_removed_file_still_flagged) ... ERROR
+
+======================================================================
+ERROR: test_latest_and_history_have_same_blockers (test_prepush.BranchPrivacy.test_latest_and_history_have_same_blockers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_prepush.py", line 7, in test_latest_and_history_have_same_blockers
+    import prepush_audit as gate
+ModuleNotFoundError: No module named 'prepush_audit'
+
+======================================================================
+ERROR: test_old_paths_counted_but_block_current_tree (test_prepush.BranchPrivacy.test_old_paths_counted_but_block_current_tree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_prepush.py", line 24, in test_old_paths_counted_but_block_current_tree
+    import prepush_audit as gate
+ModuleNotFoundError: No module named 'prepush_audit'
+
+======================================================================
+ERROR: test_removed_file_still_flagged (test_prepush.BranchPrivacy.test_removed_file_still_flagged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_prepush.py", line 32, in test_removed_file_still_flagged
+    import prepush_audit as gate
+ModuleNotFoundError: No module named 'prepush_audit'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+FAILED (errors=3)
+exit=1

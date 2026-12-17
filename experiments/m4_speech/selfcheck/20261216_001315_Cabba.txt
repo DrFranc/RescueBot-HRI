@@ -1,0 +1,4 @@
+Star Y360 WASAPI 13, volume (0.25, 0) mic=False
+experiments/m4_speech/run_tts_bench.py --play --abba --output-device 13
+C:\rescuebot_assets\m4_experiments\Cabba-20261216-001316-d44651cd.jsonl
+exit 0

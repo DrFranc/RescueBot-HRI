@@ -1,0 +1,41 @@
+﻿sid,setting_ms,pause_ms,tail_ms,pending,outcome,finals,split_at_pause,expected,segments,different_after_split,conflicting,latency_ms
+B01,800,380.0,3000.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,1382.0227999999997
+B01,300,380.0,3000.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,955.8964000000001
+B02,300,120.0,1760.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,821.4059000000002
+B02,800,120.0,1760.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,1333.3458
+B03,800,60.0,1540.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,1192.4245999999998
+B03,300,60.0,1540.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,686.4665
+B04,300,240.0,1720.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,932.6318000000001
+B04,800,240.0,1720.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,1363.0365000000002
+B05,800,160.0,2740.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,1353.6455999999998
+B05,300,160.0,2740.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,834.8346000000001
+B06,300,120.0,1080.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,815.4133000000002
+B06,800,120.0,1080.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,1310.6122999999998
+B07,800,120.0,860.0,True,censored,0,False,navigate_to/zone_C,,False,False,
+B07,300,120.0,860.0,False,complete,1,False,navigate_to/zone_C,navigate_to/zone_C,False,False,812.194
+B08,300,1420.0,740.0,False,complete,2,True,navigate_to/zone_C,reject | reject,False,False,967.5514999999996
+B08,800,1420.0,740.0,True,censored,1,True,navigate_to/zone_C,reject,False,False,
+B09,800,120.0,2280.0,False,complete,1,False,navigate_to/zone_C,navigate_to/zone_C,False,False,1411.9385000000002
+B09,300,120.0,2280.0,False,complete,1,False,navigate_to/zone_C,navigate_to/zone_C,False,False,920.5515999999998
+B10,300,840.0,900.0,False,complete,2,True,navigate_to/zone_A,navigate_to/zone_A | return_home,True,True,646.6997999999999
+B10,800,840.0,900.0,True,censored,0,False,navigate_to/zone_A,,False,False,
+B11,800,160.0,780.0,True,censored,0,False,navigate_to/zone_A,,False,False,
+B11,300,160.0,780.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,822.3665000000001
+B12,300,180.0,940.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,670.2134999999998
+B12,800,180.0,940.0,False,complete,1,False,navigate_to/zone_A,navigate_to/zone_A,False,False,1153.701
+B13,800,360.0,1060.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,1091.2115
+B13,300,360.0,1060.0,False,complete,2,True,navigate_to/zone_B,reject | return_home,True,False,516.3427999999999
+B14,300,40.0,620.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,743.2628
+B14,800,40.0,620.0,True,censored,0,False,navigate_to/zone_B,,False,False,
+B15,800,260.0,1360.0,False,complete,1,False,navigate_to/zone_B,navigate_to/zone_B,False,False,1144.1972
+B15,300,260.0,1360.0,False,complete,2,False,navigate_to/zone_B,reject | navigate_to/zone_B,False,False,609.5735
+B16,300,240.0,600.0,False,complete,1,False,navigate_to/zone_C,navigate_to/zone_C,False,False,684.2175000000002
+B16,800,240.0,600.0,True,censored,0,False,navigate_to/zone_C,,False,False,
+B17,800,60.0,720.0,True,censored,0,False,navigate_to/zone_C,,False,False,
+B17,300,60.0,720.0,False,complete,1,False,navigate_to/zone_C,navigate_to/zone_C,False,False,779.5753
+B18,300,40.0,560.0,False,complete,1,False,navigate_to/zone_C,return_home,False,False,637.0108
+B18,800,40.0,560.0,True,censored,0,False,navigate_to/zone_C,,False,False,
+B19,800,100.0,400.0,True,censored,0,False,pause,,False,False,
+B19,300,100.0,400.0,True,censored,0,False,pause,,False,False,
+B20,300,680.0,2929.3125,False,complete,2,True,pause,resume | pause,True,True,569.6044999999999
+B20,800,680.0,2929.3125,False,complete,1,False,pause,pause,False,False,1183.7952999999998

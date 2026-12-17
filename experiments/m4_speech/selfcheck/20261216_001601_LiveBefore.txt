@@ -1,0 +1,22 @@
+test_capture (unittest.loader._FailedTest.test_capture) ... ERROR
+
+======================================================================
+ERROR: test_capture (unittest.loader._FailedTest.test_capture)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_capture
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\experiments\m4_speech\test_capture.py", line 8, in <module>
+    from live_capture import select_device, observe_once, sanitize, flags
+ModuleNotFoundError: No module named 'live_capture'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+exit=1

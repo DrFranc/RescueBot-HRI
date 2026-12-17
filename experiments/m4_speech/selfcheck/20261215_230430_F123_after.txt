@@ -1,0 +1,27 @@
+test_commander (test_core.TestCore.test_commander) ... ok
+test_estop_aborts_even_without_interrupt_flag (test_core.TestCore.test_estop_aborts_even_without_interrupt_flag) ... ok
+test_one_final_and_exact_ids (test_core.TestCore.test_one_final_and_exact_ids) ... ok
+test_queue_replace_cancel (test_core.TestCore.test_queue_replace_cancel) ... ok
+test_rejections_do_not_leak_speech (test_core.TestCore.test_rejections_do_not_leak_speech) ... ok
+test_short_prompt_and_custom_timeouts (test_core.TestCore.test_short_prompt_and_custom_timeouts) ... ok
+test_shortened_deadline (test_core.TestCore.test_shortened_deadline) ... ok
+test_model_assets_if_installed (test_environment.Environment.test_model_assets_if_installed) ... ok
+test_audio_error_then_next_request (test_recovery.Recovery.test_audio_error_then_next_request) ... ok
+test_barge_preserves_inquiry_and_offers_commander (test_recovery.Recovery.test_barge_preserves_inquiry_and_offers_commander) ... ok
+test_cached_inquiry_stream_metrics (test_recovery.Recovery.test_cached_inquiry_stream_metrics) ... ok
+test_late_publish_keeps_process (test_recovery.Recovery.test_late_publish_keeps_process) ... ok
+test_reconnect_backoff_and_resubscribe (test_recovery.Recovery.test_reconnect_backoff_and_resubscribe) ... ok
+test_restart_idle_and_old_packet (test_recovery.Recovery.test_restart_idle_and_old_packet) ... ok
+test_restart_supersedes_inflight (test_recovery.Recovery.test_restart_supersedes_inflight) ... ok
+test_interruption_during_prompt (test_runtime.Runtime.test_interruption_during_prompt) ... ok
+test_mock_bridge_end_to_end (test_runtime.Runtime.test_mock_bridge_end_to_end) ... ok
+test_victim_aggregated_once_and_thresholds_separate (test_runtime.Runtime.test_victim_aggregated_once_and_thresholds_separate) ... ok
+test_energy_from_samples (test_runtime.Signals.test_energy_from_samples) ... ok
+test_no_asr_when_vad_empty (test_runtime.Signals.test_no_asr_when_vad_empty) ... ok
+test_split_and_paths (test_runtime.Signals.test_split_and_paths) ... ok
+test_trim_only_sapi_trailing_silence (test_runtime.Signals.test_trim_only_sapi_trailing_silence) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.688s
+
+OK

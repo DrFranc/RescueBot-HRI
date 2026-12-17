@@ -1,0 +1,30 @@
+Python 3.13.14 assets C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets
+Preflight C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\m4_logs\preflight-20261216-010407-aaf7751b.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 01:04:20,658 [INFO] download models from model hub: ms
+2026-12-16 01:04:20,664 [WARNING] trust_remote_code: False
+2026-12-16 01:04:20,673 [INFO] Loading pretrained params from C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 01:04:20,673 [INFO] ckpt: C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 01:04:20,678 [INFO] scope_map: ['module.', 'None']
+2026-12-16 01:04:20,678 [INFO] excludes: None
+2026-12-16 01:04:20,679 [INFO] Loading ckpt: C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 01:04:20,680 [INFO] download models from model hub: ms
+2026-12-16 01:04:20,690 [WARNING] trust_remote_code: False
+2026-12-16 01:04:21,281 [INFO] Loading pretrained params from C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\models\SenseVoiceSmall\model.pt
+2026-12-16 01:04:21,284 [INFO] ckpt: C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\models\SenseVoiceSmall\model.pt
+2026-12-16 01:04:21,839 [INFO] scope_map: ['module.', 'None']
+2026-12-16 01:04:21,839 [INFO] excludes: None
+2026-12-16 01:04:21,904 [INFO] Loading ckpt: C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+{'name': 'V01.wav', 'sha256': 'a22b297544c358a140911fc6ca2c6b219148b105e9a0d9545494cbdeba9ec013', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 2.98, 'peak_dbfs': -3.53, 'intervals_ms': [[300, 2960]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 8994.375, 'result': 'PASS', 'reasons': []}
+{'name': 'V02.wav', 'sha256': 'c5ea991e46c0697db25c733a842dd4a4fb3845f2151cee9af6e43056f66fb6b8', 'rate': 16000, 'channels': 1, 'subtype': 'PCM_16', 'duration_s': 3.82, 'peak_dbfs': -2.83, 'intervals_ms': [[300, 3800]], 'outside_ms': 320.0, 'prompt_ms': 5214.375, 'projected_ms': 9834.375, 'result': 'PASS', 'reasons': []}
+M4 logs C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\m4_live\20261216_010422_100359
+Rosbridge ws://192.0.2.1:9090 connect False
+Case normal samples C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\victim_audio
+JSONL: C:\rescuebot_assets\m4_transfer\20261216_0100\isolated\assets\m4_live\20261216_010422_100359\m4-20261216-010422-8c4c8e6c.jsonl
+PASS mock_publisher dry-run [('victim_sim', 'ok')] ROS=False mic=False speaker=False
+exit=0

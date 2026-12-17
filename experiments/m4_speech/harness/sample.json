@@ -1,0 +1,26 @@
+[
+  {
+    "topic": "/hri/tts_text",
+    "payload": {
+      "schema_version": "1.0",
+      "session_id": "mock-tts",
+      "target_role": "commander",
+      "text": "准备开始测试。",
+      "priority": "normal",
+      "interrupt_current": false,
+      "cancel_only": false,
+      "ts_ms": 1797300000000
+    }
+  },
+  {
+    "topic": "/hri/victim_audio_req",
+    "payload": {
+      "schema_version": "1.0",
+      "session_id": "mock-m4-01",
+      "target_id": "V01",
+      "inquiry_text": "这里是救援探测机器人，请问您能听到吗？需要什么帮助，周围环境是否安全？",
+      "timeout_ms": 8000,
+      "ts_ms": 1797300000100
+    }
+  }
+]

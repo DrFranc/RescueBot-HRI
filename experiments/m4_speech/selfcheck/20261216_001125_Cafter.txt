@@ -1,0 +1,7 @@
+test_balanced_order (test_abba.OrderTest.test_balanced_order) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0

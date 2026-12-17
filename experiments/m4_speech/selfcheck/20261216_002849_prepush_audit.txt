@@ -1,0 +1,12 @@
+LOCAL ONLY - no push, PR, message or upload
+KST 2026-12-16 00:28:48.102850
+origin/main=ec928ef204d596b5fa80d138555cc60d3a0588e3
+audited HEAD=382e2bd0ca73ee0d421566001ad09399d4a0c936
+paths exclusively in two M4 folders=185
+max bytes=143509
+ASR strings compared (non-script, >=4 normalized chars)=36
+Checked extensions, file size, user paths, secret patterns, transcript fields, long non-script ASR matches, JSON syntax, Python syntax, local Markdown links and A/B/C/D and stream log hashes.
+Short words (1-3 chars), scripts and synthetic fixtures can coincide. No raw audio or weights allowed.
+Current branch snapshot only. No history rewriting.
+issues=1
+experiments/m4_speech/selfcheck/20261216_002816_prepush_audit.txt transcript keys

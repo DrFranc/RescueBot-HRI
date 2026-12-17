@@ -1,0 +1,69 @@
+test_new_target_only_one_response (test_isolation.Isolation.test_new_target_only_one_response) ... FAIL
+test_new_target_replaces_active_ignores_stale (test_isolation.Isolation.test_new_target_replaces_active_ignores_stale) ... FAIL
+test_ordinary_speech_still_interruptible (test_isolation.Isolation.test_ordinary_speech_still_interruptible) ... ok
+test_ptt_block_prompt_response_tail (test_isolation.Isolation.test_ptt_block_prompt_response_tail) ... FAIL
+
+======================================================================
+FAIL: test_new_target_only_one_response (test_isolation.Isolation.test_new_target_only_one_response)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_isolation.py", line 78, in test_new_target_only_one_response
+    self.assertEqual([c.args[1]["target_id"] for c in send.await_args_list],["V02"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['V01'] != ['V02']
+
+First differing element 0:
+'V01'
+'V02'
+
+- ['V01']
+?     ^
+
++ ['V02']
+?     ^
+
+
+======================================================================
+FAIL: test_new_target_replaces_active_ignores_stale (test_isolation.Isolation.test_new_target_replaces_active_ignores_stale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_isolation.py", line 63, in test_new_target_replaces_active_ignores_stale
+    self.assertIsNotNone(new)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_ptt_block_prompt_response_tail (test_isolation.Isolation.test_ptt_block_prompt_response_tail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 119, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "%USERPROFILE%\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "%USERPROFILE%\Desktop\极其人\RescueBot-HRI\host_app\m4_speech\test_isolation.py", line 48, in test_ptt_block_prompt_response_tail
+    self.assertEqual(checks,[(0,0,0,["ptt_blocked"])]*3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(1, 1, 0, []), (1, 1, 0, []), (1, 1, 0, [])] != [(0, 0, 0, ['ptt_blocked']), (0, 0, 0, ['pt[36 chars]d'])]
+
+First differing element 0:
+(1, 1, 0, [])
+(0, 0, 0, ['ptt_blocked'])
+
+- [(1, 1, 0, []), (1, 1, 0, []), (1, 1, 0, [])]
++ [(0, 0, 0, ['ptt_blocked']),
++  (0, 0, 0, ['ptt_blocked']),
++  (0, 0, 0, ['ptt_blocked'])]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.746s
+
+FAILED (failures=3)
+exit=1

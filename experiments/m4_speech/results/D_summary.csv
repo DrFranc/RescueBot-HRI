@@ -1,0 +1,4 @@
+﻿kind,trials,failed,at_least_300,n,p50_ms,max_ms,p95_ms
+cancel_only,20,0,0,20,16.43705,32.3529,
+interrupt_current,20,0,0,20,16.219299999999997,31.8774,
+estop,20,0,0,20,16.1357,33.8009,

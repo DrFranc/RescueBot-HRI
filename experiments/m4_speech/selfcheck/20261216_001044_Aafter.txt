@@ -1,0 +1,23 @@
+test_action_is_not_agreement (test_rescore.ScoreTests.test_action_is_not_agreement) ... ok
+test_short_utterance_not_overweighted (test_rescore.ScoreTests.test_short_utterance_not_overweighted) ... ok
+test_voice_span_only (test_rescore.ScoreTests.test_voice_span_only) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+clean None False 5 23
+clean None True 7 22
+machine 10 False 3 27
+machine 10 True 3 27
+machine 5 False 8 25
+machine 5 True 7 25
+machine 0 False 17 0
+machine 0 True 13 0
+wind 10 False 2 28
+wind 10 True 2 28
+wind 5 False 5 24
+wind 5 True 3 24
+wind 0 False 10 3
+wind 0 True 9 2
+exit=0

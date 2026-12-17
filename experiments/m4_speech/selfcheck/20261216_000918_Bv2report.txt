@@ -1,0 +1,9 @@
+Bv2-20261216-000612-ddc96e7c.jsonl 577c7d08a5d42fdf3e90ed98c8a19f8ae974c1b0b369206cde5756fb095c1a3d
+{'ms': 300, 'n': 20, 'multi': 5, 'pause_cut': 4, 'no_final': 1, 'censored': 1, 'missed': 0, 'sufficient_tail': 8, 'changed': 3, 'conflicts': 2, 'latency_n': 19, 'p50_ms': 779.5753}
+{'ms': 800, 'n': 20, 'multi': 0, 'pause_cut': 1, 'no_final': 8, 'censored': 9, 'missed': 0, 'sufficient_tail': 4, 'changed': 0, 'conflicts': 0, 'latency_n': 11, 'p50_ms': 1310.6122999999998}
+B08 300 navigate_to/zone_C reject | reject complete
+B08 800 navigate_to/zone_C reject censored
+B10 300 navigate_to/zone_A navigate_to/zone_A | return_home complete
+B13 300 navigate_to/zone_B reject | return_home complete
+B20 300 pause resume | pause complete
+exit=0

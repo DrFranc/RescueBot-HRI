@@ -1,0 +1,353 @@
+{
+  "log": "R1-20261215-231638-5d8c3bed.jsonl",
+  "device": "扬声器 (Star Y360)",
+  "index": 13,
+  "commit": "c04713375cf6e790ad5c483abce5ca8893d5a88a",
+  "rosbridge": false,
+  "mic": false,
+  "cold_definition": "First request in process after PCM warmup",
+  "max_ms": 9400.2734,
+  "passed": 20,
+  "trials": [
+    {
+      "target": "V01",
+      "trial": 1,
+      "cold": true,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8547.3862,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 1,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9322.5109,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 2,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8519.4766,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 2,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9289.88,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 3,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8395.7176,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 3,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9280.9993,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 4,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8417.2796,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 4,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9390.5447,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 5,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8565.5437,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 5,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9303.2058,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 6,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8576.8852,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 6,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9364.1244,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 7,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8457.1521,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 7,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9400.2734,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 8,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8565.1055,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 8,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9296.322,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 9,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8567.2014,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 9,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9320.838,
+      "passed": true
+    },
+    {
+      "target": "V01",
+      "trial": 10,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 8432.7468,
+      "passed": true
+    },
+    {
+      "target": "V02",
+      "trial": 10,
+      "cold": false,
+      "status": "ok",
+      "final_count": 1,
+      "m6": [
+        "IDLE",
+        "INTERACTING",
+        "IDLE"
+      ],
+      "rejected": [],
+      "gui": "responded",
+      "m5": "responded",
+      "elapsed_ms": 9286.4529,
+      "passed": true
+    }
+  ]
+}

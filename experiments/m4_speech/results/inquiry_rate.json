@@ -1,0 +1,122 @@
+{
+  "raw_log": "controls-20261215-230638-22306662.jsonl",
+  "baseline": "victim-check-20261215-221615-17d2987e.jsonl",
+  "commit": "85b7be862f0fbc46daad66c5b0b9989bf2692248",
+  "acoustic_measurement": false,
+  "rows": [
+    {
+      "rate": 0,
+      "trim": false,
+      "n": 10,
+      "pcm_s": 10.33,
+      "pcm_range_s": [
+        10.33,
+        10.33
+      ],
+      "segment_median_ms": [
+        5.399,
+        3.948,
+        2.936,
+        3.273
+      ],
+      "mean_cer": 0.0,
+      "estimated_s": 15.3662878,
+      "over_11": true
+    },
+    {
+      "rate": 0,
+      "trim": true,
+      "n": 10,
+      "pcm_s": 7.8364375,
+      "pcm_range_s": [
+        7.8364375,
+        7.8364375
+      ],
+      "segment_median_ms": [
+        5.902,
+        4.407,
+        2.958,
+        3.603
+      ],
+      "mean_cer": 0.0,
+      "estimated_s": 12.8727253,
+      "over_11": true
+    },
+    {
+      "rate": 2,
+      "trim": false,
+      "n": 10,
+      "pcm_s": 8.3215,
+      "pcm_range_s": [
+        8.3215,
+        8.3215
+      ],
+      "segment_median_ms": [
+        5.966,
+        4.149,
+        3.409,
+        4.042
+      ],
+      "mean_cer": 0.0,
+      "estimated_s": 13.3577878,
+      "over_11": true
+    },
+    {
+      "rate": 2,
+      "trim": true,
+      "n": 10,
+      "pcm_s": 6.3819375,
+      "pcm_range_s": [
+        6.3819375,
+        6.3819375
+      ],
+      "segment_median_ms": [
+        6.135,
+        4.202,
+        3.332,
+        3.923
+      ],
+      "mean_cer": 0.0,
+      "estimated_s": 11.418225300000001,
+      "over_11": true
+    },
+    {
+      "rate": 4,
+      "trim": false,
+      "n": 10,
+      "pcm_s": 6.6945,
+      "pcm_range_s": [
+        6.6945,
+        6.6945
+      ],
+      "segment_median_ms": [
+        7.416,
+        4.738,
+        3.444,
+        4.069
+      ],
+      "mean_cer": 0.0,
+      "estimated_s": 11.7307878,
+      "over_11": true
+    },
+    {
+      "rate": 4,
+      "trim": true,
+      "n": 10,
+      "pcm_s": 5.214375,
+      "pcm_range_s": [
+        5.214375,
+        5.214375
+      ],
+      "segment_median_ms": [
+        6.34,
+        4.255,
+        3.438,
+        4.039
+      ],
+      "mean_cer": 0.0,
+      "estimated_s": 10.2506628,
+      "over_11": false
+    }
+  ]
+}

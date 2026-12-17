@@ -1,0 +1,11 @@
+test_cancelled_request_waits_for_soundcard_close_and_tail (test_isolation.Isolation.test_cancelled_request_waits_for_soundcard_close_and_tail) ... ok
+test_new_target_only_one_response (test_isolation.Isolation.test_new_target_only_one_response) ... ok
+test_new_target_replaces_active_ignores_stale (test_isolation.Isolation.test_new_target_replaces_active_ignores_stale) ... ok
+test_ordinary_speech_still_interruptible (test_isolation.Isolation.test_ordinary_speech_still_interruptible) ... ok
+test_ptt_block_prompt_response_tail (test_isolation.Isolation.test_ptt_block_prompt_response_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.702s
+
+OK
+exit=0

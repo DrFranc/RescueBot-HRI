@@ -1,0 +1,27 @@
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:57:28,950 [INFO] download models from model hub: ms
+2026-12-16 00:57:28,957 [WARNING] trust_remote_code: False
+2026-12-16 00:57:28,970 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:57:28,970 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:57:28,978 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:57:28,978 [INFO] excludes: None
+2026-12-16 00:57:28,979 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:57:28,980 [INFO] download models from model hub: ms
+2026-12-16 00:57:28,993 [WARNING] trust_remote_code: False
+2026-12-16 00:57:30,030 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:57:30,035 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:57:30,544 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:57:30,544 [INFO] excludes: None
+2026-12-16 00:57:30,606 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+input Bcontinuous-20261216-001003-5ac02f4b.jsonl 861c8e0bfeeeb8fc9ef7a246caf84b689b0bdb5446424ed62f1c342b3eb9c04e review 5724d66680ce2eedba9a22aa2514070bcbf120f92ee8d7d577918427e81821f4
+take 1 start_s 93.54 samples 1250069 sha256 f3e029860fc17c2dd80c05456754cc3e22c5fbd77af35c7fef5fad4ac0a066f3
+{'take': 1, 'setting': 300, 'segment': 4, 'onset_ms': 15150, 'end_ms': 18320, 'overlaps': 'B04', 'status': 'low_snr_rejected', 'raw_start_ms': 14650.0, 'raw_end_ms': 18400.0, 'available_ms': 18400.0, 'outside_samples': 9280, 'speech_power': 0.01263160912474846, 'noise_power': 0.004774711403333741, 'snr_db': 2.163, 'action': 'reject', 'reference': 'navigate_to/zone_B', 'missed_initial_go': ''}
+{'take': 1, 'setting': 800, 'segment': 4, 'onset_ms': 15150, 'end_ms': 18320, 'overlaps': 'B04', 'status': 'ok', 'raw_start_ms': 14650.0, 'raw_end_ms': 18820.0, 'available_ms': 18900.0, 'outside_samples': 16000, 'speech_power': 0.01263160912474846, 'noise_power': 0.0027707323980550543, 'snr_db': 5.513, 'action': 'navigate_to/zone_B', 'reference': 'navigate_to/zone_B', 'missed_initial_go': ''}
+take 3 start_s 6.56 samples 85760 sha256 4782dc7ee69994c4863ebcf88bdd33fc846bcaff0c692aea3ecc6c50d76f3536
+Matched segments/status/timing/recognition against original: 44
+exit=0

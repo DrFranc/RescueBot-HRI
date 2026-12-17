@@ -1,0 +1,104 @@
+stage=P0 interpreter=C:\rescuebot_envs\m4\Scripts\python.exe HEAD=ec928ef204d596b5fa80d138555cc60d3a0588e3
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 interfaces/validate_contract.py --self-test
+OK /hazard/detections
+OK /hri/gesture_event
+OK /hri/asr_text
+OK /hri/tts_text
+OK /hri/victim_audio_req
+OK /hri/task_cmd
+OK /hri/task_cmd
+OK /hri/gui_cmd
+OK /system/heartbeat
+OK /system/state
+OK /system/metrics
+OK zones.json
+OK 12 CONTRACT.md JSON examples (10 topics), plus zones.json on disk
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 interfaces/mock_publisher.py --topic /hri/victim_audio_req --dry-run
+OK /hri/victim_audio_req {"schema_version":"1.0","session_id":"mock-01fda5d25e52494bb2d7f3f8377d5359-victim","target_id":"V01","inquiry_text":"联调测试询问。","timeout_ms":8000,"ts_ms":1797339239539}
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 interfaces/mock_publisher.py --topic /hri/tts_text --dry-run
+OK /hri/tts_text {"schema_version":"1.0","session_id":"mock-004a7859441c4bbc936be7ca0bbeebc6-commander","target_role":"commander","text":"联调测试播报。","priority":"normal","interrupt_current":false,"cancel_only":false,"ts_ms":1797339239730}
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 -m unittest discover -s host_app/m4_speech -p test_*.py -v
+test_model_assets_if_installed (test_environment.Environment.test_model_assets_if_installed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.366s
+
+OK
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 -m unittest discover -s experiments/m4_speech -p test_*.py -v
+test_fixtures (test_fixtures.MockInputs.test_fixtures) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 -m unittest discover -s ros2_ws/src/m6_arbitrator/test -v
+test_dual_object_interacting_entry_and_5_condition_exit (test_arbitrator_core.TestArbitratorCore.test_dual_object_interacting_entry_and_5_condition_exit) ... ok
+test_interacting_pause_and_l2_preemption_boundaries (test_arbitrator_core.TestArbitratorCore.test_interacting_pause_and_l2_preemption_boundaries) ... ok
+test_interacting_protection_timeout_exits_safely (test_arbitrator_core.TestArbitratorCore.test_interacting_protection_timeout_exits_safely) ... ok
+test_l0_heartbeat_timeout_and_non_host_bridge_isolation (test_arbitrator_core.TestArbitratorCore.test_l0_heartbeat_timeout_and_non_host_bridge_isolation) ... ok
+test_l0_open_palm_lock_blocks_task_cmd_and_requires_gui_reset (test_arbitrator_core.TestArbitratorCore.test_l0_open_palm_lock_blocks_task_cmd_and_requires_gui_reset) ... ok
+test_l0_sensor_node_fault_timeout (test_arbitrator_core.TestArbitratorCore.test_l0_sensor_node_fault_timeout) ... ok
+test_l0_voice_estop_rules (test_arbitrator_core.TestArbitratorCore.test_l0_voice_estop_rules) ... ok
+test_l1_forward_obstacle_clamps_positive_linear_x_only (test_arbitrator_core.TestArbitratorCore.test_l1_forward_obstacle_clamps_positive_linear_x_only) ... ok
+test_l1_safety_level_preserved_across_l2_l3_transitions (test_arbitrator_core.TestArbitratorCore.test_l1_safety_level_preserved_across_l2_l3_transitions) ... ok
+test_nav_action_startup_grace_and_runtime_fault (test_arbitrator_core.TestArbitratorCore.test_nav_action_startup_grace_and_runtime_fault) ... ok
+test_nav_goal_tracker_races_and_aborted_fallback (test_arbitrator_core.TestArbitratorCore.test_nav_goal_tracker_races_and_aborted_fallback) ... ok
+test_node_steady_time_and_wsl_launcher_hygiene (test_arbitrator_core.TestArbitratorCore.test_node_steady_time_and_wsl_launcher_hygiene) ... ok
+test_open_space_all_inf_scan_allows_estop_reset (test_arbitrator_core.TestArbitratorCore.test_open_space_all_inf_scan_allows_estop_reset) ... ok
+test_task_cmd_runtime_filters_unvalidated_and_expired (test_arbitrator_core.TestArbitratorCore.test_task_cmd_runtime_filters_unvalidated_and_expired) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.012s
+
+OK
+exit=0
+
+$ C:\rescuebot_envs\m4\Scripts\python.exe -B -X utf8 -m unittest discover -s experiments/m5_brain -v
+test_blank_and_english_estop_bypass_cloud (test_brain.BrainSafetyTests.test_blank_and_english_estop_bypass_cloud) ... ok
+test_empty_assets_directory_uses_sop_seed (test_brain.BrainSafetyTests.test_empty_assets_directory_uses_sop_seed) ... ok
+test_estop_blocks_motion_and_status_reports_state (test_brain.BrainSafetyTests.test_estop_blocks_motion_and_status_reports_state) ... ok
+test_last_target_uses_verified_waypoint (test_brain.BrainSafetyTests.test_last_target_uses_verified_waypoint) ... ok
+test_nonfinal_and_no_response (test_brain.BrainSafetyTests.test_nonfinal_and_no_response) ... ok
+test_offline_navigation_uses_zone_ids (test_brain.BrainSafetyTests.test_offline_navigation_uses_zone_ids) ... ok
+test_out_of_bounds_is_rejected_even_if_cloud_proposes_it (test_brain.BrainSafetyTests.test_out_of_bounds_is_rejected_even_if_cloud_proposes_it) ... ok
+test_patrol_order_and_lowercase_alias (test_brain.BrainSafetyTests.test_patrol_order_and_lowercase_alias) ... ok
+test_patrol_with_return_clause (test_brain.BrainSafetyTests.test_patrol_with_return_clause) ... ok
+test_reason_only_cloud_and_hazard_do_not_replace_victim (test_brain.BrainSafetyTests.test_reason_only_cloud_and_hazard_do_not_replace_victim) ... ok
+test_sop_reply_cites_public_source (test_brain.BrainSafetyTests.test_sop_reply_cites_public_source) ... ok
+test_victim_cannot_trigger_motion_and_stale_session_is_ignored (test_brain.BrainSafetyTests.test_victim_cannot_trigger_motion_and_stale_session_is_ignored) ... ok
+test_zones_are_reloaded_after_m1_update (test_brain.BrainSafetyTests.test_zones_are_reloaded_after_m1_update) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.035s
+
+OK
+exit=0
+SKIP (P2 entry point pending): host_app/m4_speech/main.py --dry-run --input experiments/m4_speech/harness/sample.json
+
+$ git status --short --untracked-files=all
+?? experiments/m4_speech/ENVIRONMENT.md
+?? experiments/m4_speech/check_stage.py
+?? experiments/m4_speech/selfcheck/20261215_215341_P0.txt
+?? experiments/m4_speech/selfcheck/20261215_215359_P0.txt
+?? experiments/m4_speech/test_fixtures.py
+?? host_app/m4_speech/inspect_env.py
+?? host_app/m4_speech/requirements-lock.txt
+?? host_app/m4_speech/test_environment.py
+exit=0
+
+$ git diff --stat main
+
+exit=0
+
+failures=0 log=20261215_215359_P0.txt

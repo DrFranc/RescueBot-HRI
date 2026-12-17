@@ -1,0 +1,66 @@
+test_reference_precedes_start (test_stream_review.StreamReview.test_reference_precedes_start) ... ok
+test_rejected_text_never_counts (test_stream_review.StreamReview.test_rejected_text_never_counts) ... ok
+test_temporal_neighbors_in_same_take (test_stream_review.StreamReview.test_temporal_neighbors_in_same_take) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+C:\rescuebot_assets\m4_experiments\estop-20261216-000136-928786ed.jsonl
+Notice: ffmpeg is not installed. torchaudio is used to load audio
+If you want to use ffmpeg backend to load audio, please install it by:
+	sudo apt install ffmpeg # ubuntu
+	# brew install ffmpeg # mac
+funasr version: 1.3.26.
+2026-12-16 00:01:43,084 [INFO] download models from model hub: ms
+2026-12-16 00:01:43,095 [WARNING] trust_remote_code: False
+2026-12-16 00:01:43,105 [INFO] Loading pretrained params from C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:01:43,105 [INFO] ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt
+2026-12-16 00:01:43,116 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:01:43,116 [INFO] excludes: None
+2026-12-16 00:01:43,117 [INFO] Loading ckpt: C:\rescuebot_assets\models\speech_fsmn_vad_zh-cn-16k-common-pytorch\model.pt, status: <All keys matched successfully>
+funasr version: 1.3.26.
+2026-12-16 00:01:43,118 [INFO] download models from model hub: ms
+2026-12-16 00:01:43,134 [WARNING] trust_remote_code: False
+2026-12-16 00:01:43,904 [INFO] Loading pretrained params from C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:01:43,908 [INFO] ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt
+2026-12-16 00:01:44,696 [INFO] scope_map: ['module.', 'None']
+2026-12-16 00:01:44,696 [INFO] excludes: None
+2026-12-16 00:01:44,774 [INFO] Loading ckpt: C:\rescuebot_assets\models\SenseVoiceSmall\model.pt, status: <All keys matched successfully>
+A19 done
+A20 done
+A21 done
+A22 done
+A23 done
+A24 done
+A25 done
+A26 done
+A27 done
+A28 done
+A29 done
+A30 done
+# 指挥员急停短句回放
+
+取同一原始录音中上一句结束后 300 ms 到下一句开始前 300 ms。每条按 100 ms 分块，末块保留原长，不补零。使用默认降噪和 800 ms 判停。各条件重复 5 次，共 12 条原句。回放没有接入真实麦克风、按键或 ROS。
+
+现行方案取 VAD 区间前后各最多 500 ms。候选方案只取 VAD 起点前连续 500 ms 的原始信号，不足则拒绝。两者共用同一次转写和 VAD，信噪比公式、3 dB 门限不变。命中要求最终句放行且正文含 M6 关键词。新增放行指原方案未放行的同一段，不能直接判为误放。
+
+|整段机器声 SNR|急停命中 现行 / 候选（25）|其他误触 现行 / 候选（35）|无最终句（60）|新增放行段|
+|---|---|---|---|---|
+|原声|10 / 10|0 / 0|25|0|
+|0|15 / 15|0 / 0|10|0|
+|5|25 / 25|0 / 0|10|0|
+|10|15 / 15|0 / 0|20|0|
+
+|原声样本|尾部 ms|现行放行次数|现行命中|候选命中|无最终句|
+|---|---|---|---|---|---|
+|A22|1000|0|0|0|5|
+|A24|1340|5|5|5|0|
+|A25|1240|5|5|5|0|
+|A26|780|0|0|0|5|
+|A27|800|0|0|0|5|
+
+无最终句与低信噪拒绝分列。短尾可能不足以触发判停。同一句反复回放无法代表不同说话人。
+
+estop-20261216-000136-928786ed.jsonl
+exit=0
