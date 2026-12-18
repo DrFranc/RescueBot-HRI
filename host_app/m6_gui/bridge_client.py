@@ -340,12 +340,14 @@ class RosbridgeClient:
     async def _connection_supervisor(self) -> None:
         while not self._stop_event.is_set():
             try:
-                # Mandatory proxy=None, compression=None per CONTRACT.md §2.1 & §7
+                # Mandatory proxy=None, compression=None per CONTRACT.md §2.1 & §7;
+                # raise max_size to 16 MiB so 640x480 RGB8 Base64 /camera/image_raw (~1.23 MB) does not trigger 1009
                 async with connect(
                     self.url,
                     open_timeout=5,
                     proxy=None,
                     compression=None,
+                    max_size=16 * 1024 * 1024,
                 ) as ws:
                     self.connected = True
                     self._enqueue(("__connection__", True))

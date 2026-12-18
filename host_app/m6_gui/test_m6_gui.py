@@ -229,6 +229,77 @@ class TestRosbridgeLoopback(unittest.TestCase):
             client.stop()
             stub.stop()
 
+    def test_receive_large_camera_frame_over_1mib_without_1009(self) -> None:
+        import asyncio
+        import base64
+        import json
+        import threading
+        from websockets.asyncio.server import serve
+
+        raw_rgb = bytes(640 * 480 * 3)
+        b64_payload = base64.b64encode(raw_rgb).decode("ascii")
+        self.assertGreater(len(b64_payload), 1024 * 1024)
+
+        frame_packet = json.dumps(
+            {
+                "op": "publish",
+                "topic": "/camera/image_raw",
+                "msg": {"width": 640, "height": 480, "encoding": "rgb8", "data": b64_payload},
+            }
+        )
+
+        port_holder = [0]
+        ready = threading.Event()
+        stop = threading.Event()
+
+        def _run_server() -> None:
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+
+            async def _handler(ws) -> None:
+                await ws.send(frame_packet)
+                while not stop.is_set():
+                    await asyncio.sleep(0.05)
+
+            async def _main() -> None:
+                async with serve(_handler, "127.0.0.1", 0, compression=None, max_size=16 * 1024 * 1024) as srv:
+                    port_holder[0] = list(srv.sockets)[0].getsockname()[1]
+                    ready.set()
+                    while not stop.is_set():
+                        await asyncio.sleep(0.05)
+
+            try:
+                loop.run_until_complete(_main())
+            finally:
+                loop.close()
+
+        t = threading.Thread(target=_run_server, daemon=True)
+        t.start()
+        ready.wait(timeout=5.0)
+        client = RosbridgeClient(url=f"ws://127.0.0.1:{port_holder[0]}", heartbeat_hz=5.0)
+        client.start()
+        try:
+            deadline = time.monotonic() + 3.0
+            got_frame = False
+            while time.monotonic() < deadline:
+                try:
+                    topic, data = client.incoming.get(timeout=0.1)
+                except queue.Empty:
+                    continue
+                if topic == "__error__":
+                    self.fail(f"Unexpected websocket error (e.g. 1009): {data}")
+                if topic == "/camera/image_raw" and isinstance(data, dict):
+                    self.assertEqual(data.get("width"), 640)
+                    self.assertEqual(data.get("height"), 480)
+                    self.assertEqual(len(data.get("data", "")), len(b64_payload))
+                    got_frame = True
+                    break
+            self.assertTrue(got_frame, "Did not receive >1 MiB 640x480 /camera/image_raw frame")
+        finally:
+            stop.set()
+            client.stop()
+            t.join(timeout=2.0)
+
 
 if __name__ == "__main__":
     unittest.main()
