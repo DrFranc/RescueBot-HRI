@@ -23,6 +23,7 @@ def generate_launch_description() -> LaunchDescription:
                     {
                         "address": "127.0.0.1",
                         "port": 9090,
+                        "max_message_size": 16777216,
                         "use_sim_time": use_sim_time,
                     }
                 ],
