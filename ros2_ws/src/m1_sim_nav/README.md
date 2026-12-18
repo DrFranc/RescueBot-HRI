@@ -27,7 +27,7 @@ source "$build_root/install/setup.bash"
 ros2 launch m1_sim_nav ruins.launch.py
 ```
 
-**仅 M1 独立导航自测**。先退出正式仿真及 M6，再显式开启临时速度转发。在另一终端加载相同环境后运行验收命令，给候选和轨迹指定新的输出路径。脚本先沿固定观测路线补扫，使用 Nav2 的本地碰撞检查执行短距转向和直行，再回到 home 开始 `NavigateToPose` 逐点验收。全局规划始终禁止穿越未知区。正式联调前可按同样路线补扫，直至待访问航点在 `/map` 中为已知自由区。
+**仅 M1 独立导航自测**。先退出正式仿真及 M6，再显式开启临时速度转发。在另一终端加载相同环境后运行验收命令，给候选和轨迹指定新的输出路径。脚本先沿固定观测路线补扫，使用 Nav2 的本地碰撞检查执行短距转向和直行，再回到 home 开始 `NavigateToPose` 逐点验收。在线 SLAM 正式联调启用 `allow_unknown: true`，允许全局规划器穿过未知区生成初路径并在实时激光建图遇到障碍时动态重规划（全程由局部代价地图与 M6 L1 防撞兜底）。
 
 ```bash
 ros2 launch m1_sim_nav ruins.launch.py enable_local_relay:=true
