@@ -117,7 +117,7 @@ planner_server:
       plugin: nav2_navfn_planner/NavfnPlanner
       tolerance: 0.10
       use_astar: true
-      allow_unknown: false
+      allow_unknown: true
 
 smoother_server:
   ros__parameters:
