@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.cmd text eol=crlf
+*.dae linguist-generated=true
+site.svg linguist-generated=true
