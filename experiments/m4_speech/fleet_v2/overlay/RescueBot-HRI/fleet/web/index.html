@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>废墟智援 2.0 · 空地协同救援指挥中心</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/map.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="crest" viewBox="0 0 40 40" aria-hidden="true">
+      <path fill="#f4741f" d="M15 2h10v13h13v10H25v13H15V25H2V15h13z"/>
+      <path fill="#12171c" d="M18.6 11h2.8v7.6H29v2.8h-7.6V29h-2.8v-7.6H11v-2.8h7.6z"/>
+    </svg>
+    <div><h1>废墟智援</h1><p>空地协同指挥中心</p></div>
+  </div>
+  <div class="connection" id="connection"><i class="led"></i><b id="mode">等待数据</b><small id="backend">连接仿真中</small></div>
+  <section class="stats" aria-label="任务概况">
+    <div class="clock" title="本轮运行时间"><small>任务用时</small><b id="elapsed">--:--:--</b></div>
+    <div title="已发现人员标记"><small>发现人员</small><b id="total">—</b></div>
+    <div title="已人工核查"><small>已核查</small><b id="verified">—</b></div>
+    <div title="物资已送达"><small>已送达</small><b id="delivered">—</b></div>
+  </section>
+  <nav aria-label="系统">
+    <button id="analysis" class="utility" title="任务分析与调度详情" aria-label="任务分析"><i data-i="graph"></i><span>任务分析</span></button>
+    <button id="report" class="utility" title="生成救援报告" aria-label="救援报告"><i data-i="file"></i><span>救援报告</span></button>
+    <button id="overview" class="utility" title="打开 Gazebo 三维窗口" aria-label="Gazebo 三维"><i data-i="cube"></i><span>三维场景</span></button>
+    <i class="rule"></i>
+    <button id="guide" class="icon" title="操作指南"><i data-i="help"></i></button>
+    <button id="fullscreen" class="icon" title="切换全屏"><i data-i="full"></i></button>
+    <button id="shutdown" class="icon" title="结束仿真并退出"><i data-i="power"></i></button>
+  </nav>
+  <div class="safety">
+    <button id="reset" hidden>人工复位</button>
+    <button id="estop" title="立即停止全部设备"><i data-i="stop"></i><span>全局急停</span></button>
+  </div>
+</header>
+<div id="alarm" role="alert" hidden></div>
+
+<main>
+  <aside class="machines">
+    <div class="heading">
+      <h2>设备编组</h2>
+      <button class="counter plain" id="health" title="设备状态与异常处置"><i class="led"></i><span id="online">等待连接</span><i data-i="next"></i></button>
+    </div>
+    <div class="joint">
+      <button data-action="start" data-device="all" class="launch"><i data-i="play"></i>联合搜救</button>
+      <button data-action="return" data-device="all" title="让所有可用设备返航"><i data-i="home"></i>全体返航</button>
+    </div>
+    <div id="devices" aria-label="选择要操作的设备"></div>
+    <section class="control" id="control" aria-labelledby="focusTitle">
+      <div class="chosen">
+        <b id="focusTitle">设备调度</b><button id="fault" class="plain" title="模拟或恢复设备故障">模拟故障</button>
+      </div>
+      <div class="zone">
+        <select id="zone" aria-label="目标区域">
+          <option value="A">A 区 办公楼</option><option value="B">B 区 危化仓库</option>
+          <option value="C">C 区 露天废墟</option><option value="D">D 区 设备通道</option>
+        </select>
+        <button id="zoneSend" class="solid">前往</button>
+        <button id="gotoPoint" title="在地图上点选目的地"><i data-i="pin"></i>定点</button>
+      </div>
+      <div class="motion">
+        <button data-action="pause"><i data-i="pause"></i>暂停</button>
+        <button data-action="resume"><i data-i="play"></i>继续</button>
+        <button data-action="return"><i data-i="back"></i>返航</button>
+      </div>
+    </section>
+  </aside>
+
+  <section class="map" id="mapPanel" aria-label="搜救态势">
+    <div class="mapspace" id="mapspace">
+      <canvas id="stage" aria-hidden="true" hidden></canvas>
+      <canvas id="atlas" tabindex="0" aria-label="救援地图。滚轮缩放，拖动平移，右键拖动旋转，长按拖动框选，右键单击添加险情"></canvas>
+      <div class="mapHead">
+        <h2>搜救态势</h2>
+        <div class="tools">
+          <div class="switch" role="group" aria-label="切换地图视图">
+            <button id="view3d" aria-pressed="false" hidden title="三维沙盘，按真实探索结果点亮">三维</button>
+            <button id="parkView" aria-pressed="true" title="在已探索范围内显示园区正射影像">影像</button>
+            <button id="gridView" aria-pressed="false" title="只看传感器融合栅格">栅格</button>
+          </div>
+          <button id="add" class="incident"><i data-i="plus"></i>模拟险情</button>
+          <button id="layers" class="icon" title="地图图层"><i data-i="layers"></i></button>
+          <button id="expand" class="icon" title="展开地图"><i data-i="expand"></i></button>
+        </div>
+      </div>
+      <div class="survey" id="survey">
+        <small>已探索</small>
+        <b id="coverage">—</b>
+        <span class="meter"><i id="bar"></i><i id="barAir"></i></span>
+        <dl>
+          <div><dt><i class="free"></i>地面确认</dt><dd id="partGround">—</dd></div>
+          <div><dt><i class="aerial"></i>空中初扫</dt><dd id="partAir">—</dd></div>
+          <div><dt><i class="unknown"></i>未探索</dt><dd id="partNone">—</dd></div>
+        </dl>
+        <ul>
+          <li><i class="wall"></i>障碍</li>
+          <li><i class="risk"></i>风险区</li>
+          <li><i class="dashed"></i>规划路线</li>
+        </ul>
+      </div>
+      <output id="coordinates">长按框选，右键添加险情</output>
+      <div id="lens" hidden>
+        <div class="lensHead"><b id="lensName"></b><button class="icon" id="lensFly" title="镜头移入此处"><i data-i="expand"></i></button><button class="icon" id="lensClose" title="关闭局部放大"><i data-i="x"></i></button></div>
+        <div id="lensGlass" title="滚轮缩放，拖动平移，右键拖动旋转"></div>
+      </div>
+      <div id="orders" role="toolbar" aria-label="全队命令">
+        <button id="boxTool" data-order="boxTool" aria-pressed="false" title="框选指挥（B）。也可在地图上长按左键再拖动"><i data-i="marquee"></i><span>框选指挥</span></button>
+        <button data-order="rally" class="launch" title="全队紧急救援"><i data-i="target"></i><span>紧急救援</span></button>
+        <button data-order="patrol" title="无人机低空快速巡逻，搜寻无反应人员"><i data-i="low"></i><span>低空巡逻</span></button>
+        <button data-order="pause" title="全体设备暂停"><i data-i="pause"></i><span>全体暂停</span></button>
+        <button data-order="resume" title="全体设备继续"><i data-i="play"></i><span>全体继续</span></button>
+      </div>
+      <div id="orderBox" role="dialog" aria-label="核对命令" hidden></div>
+      <div class="zoombox">
+        <button id="north" class="icon only3d" title="正北朝上"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff5a4d" stroke="none" d="M12 2l4.4 10H7.6z"/><path fill="currentColor" stroke="none" d="M12 22l-4.4-10h8.8z"/></svg></button>
+        <button id="turnLeft" class="icon only3d" aria-pressed="false" title="沙盘环绕展示。也可以直接拖动沙盘底座旋转"><i data-i="spin"></i></button>
+        <button id="followUnit" class="icon" title="镜头跟随当前设备" aria-pressed="false"><i data-i="follow"></i></button>
+        <button id="plus" class="icon" title="放大"><i data-i="plus"></i></button>
+        <button id="minus" class="icon" title="缩小"><i data-i="minus"></i></button>
+        <button id="fit" class="icon" title="复位地图视角"><i data-i="fit"></i></button>
+      </div>
+      <div id="callouts" aria-live="polite"></div>
+      <div id="mapTip" class="mapTip" hidden></div>
+      <div id="placeBar" hidden><i data-i="pin"></i><span></span><button class="plain" id="cancelPlace">取消</button></div>
+      <div id="layerBox" class="drop" hidden></div>
+      <div id="injectBox" class="drop" hidden>
+        <div class="droptitle"><b>布置模拟险情</b><button class="icon" data-close title="取消"><i data-i="x"></i></button></div>
+        <p id="injectLocation"></p>
+        <div id="kinds"></div>
+      </div>
+      <div id="boot">
+        <div class="lineup" aria-hidden="true"><img src="/g1.png" alt=""><img src="/uav.png" alt=""><img src="/g2.png" alt=""></div>
+        <h2 id="bootTitle">正在接入搜救编队</h2>
+        <ol id="bootSteps"></ol>
+        <p id="bootLog"></p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="feeds">
+      <div class="heading">
+        <h2>实时视野</h2>
+        <div class="tools">
+          <button class="plain" id="feedFit" title="切换画面适应方式" aria-pressed="false"><i data-i="ratio"></i><span>铺满画面</span></button>
+          <button class="plain" id="wall" title="四路画面同时放大" aria-pressed="false"><i data-i="wall"></i><span>监控墙</span></button>
+        </div>
+      </div>
+      <div id="cameras"></div>
+    </section>
+    <section class="ledger">
+      <div class="heading">
+        <h2>救援台账</h2>
+        <div class="tools"><button class="plain" id="filter" title="切换查看人员或全部险情">全部目标</button><button class="prioritize" data-action="prioritize" title="优先调度未回应人员"><i data-i="target"></i>优先核查</button></div>
+      </div>
+      <div class="records">
+        <div id="rows" role="list"></div>
+        <div id="empty"><i data-i="radar"></i><span>等待发现目标</span><small>设备识别到人员或险情后，会列在这里</small></div>
+      </div>
+    </section>
+  </aside>
+
+  <section class="events">
+    <div class="heading">
+      <h2>指挥与对话</h2>
+      <div class="tabs" id="logTabs" role="group" aria-label="筛选消息">
+        <button class="plain" data-log="" aria-pressed="true">全部</button><button class="plain" data-log="talk" aria-pressed="false">对话</button><button class="plain" data-log="task" aria-pressed="false">任务</button><button class="plain" data-log="alert" aria-pressed="false">预警</button>
+      </div>
+      <div class="tools">
+        <span id="speechState" aria-live="polite">语音连接中</span>
+        <button id="follow" class="icon" title="跳至最新消息"><i data-i="down"></i></button>
+      </div>
+    </div>
+    <div id="logView" tabindex="0" role="log" aria-label="指挥和任务日志"></div>
+    <form id="sendText" autocomplete="off">
+      <button type="button" id="voice"><i data-i="mic"></i><span>语音输入</span></button>
+      <div class="textInput">
+        <button type="button" hidden id="focusChip" title="清除指令关联的目标"><span id="focusLabel"></span><i data-i="x"></i></button>
+        <input id="text" placeholder="输入指令，例如「一号车去办公楼」" aria-label="自然语言指令" maxlength="256">
+        <button id="send" class="icon" title="发送指令"><i data-i="send"></i></button>
+        <div id="voiceStage" hidden>
+          <span class="wave" aria-hidden="true"></span>
+          <b id="stageText"></b>
+          <ol id="stageSteps"><li>收音</li><li>识别</li><li>执行</li></ol>
+          <time id="stageTime"></time>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+<div id="veil" hidden></div>
+<section id="modal" role="dialog" aria-labelledby="modalTitle" hidden>
+  <div class="heading"><h2 id="modalTitle"></h2><button data-close class="icon" title="关闭"><i data-i="x"></i></button></div>
+  <div id="body"></div>
+  <div id="buttons"></div>
+</section>
+<div id="approval" hidden>
+  <section role="alertdialog" aria-labelledby="approvalTitle" aria-describedby="proposalText">
+    <h2 id="approvalTitle">核对调度指令</h2>
+    <p id="proposalText"></p>
+    <span class="fuse"><i id="fuse"></i></span>
+    <small>请核对设备和目标。约 20 秒内未确认，指令自动作废。</small>
+    <div class="actionRow"><button id="decline">取消</button><button class="solid" id="approve">确认执行</button></div>
+  </section>
+</div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<noscript>请在启用 JavaScript 的本机浏览器中打开指挥中心。</noscript>
+</body>
+</html>
